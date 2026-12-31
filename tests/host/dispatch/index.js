@@ -336,3 +336,29 @@ test('receipt resolves a lost response after trigger completion, new work needs 
   denied(await f.dispatch(), 'IDEMPOTENCY_CONFLICT')
   assert.deepEqual(f.plans, ['work'])
 })
+
+test('spent messages yield to a task and spent siblings yield to a new message', async t => {
+  const f = await setup(t, { ...policy, quota: 10 })
+  const old = ok(await f.send(pub('a'), 'old'))
+  for (const id of ['one', 'two', 'three']) ok(await f.reply('a', old.messageId, id, ['b']))
+  const { batchId } = ok(await f.dispatch())
+  const progress = async () => ok(await f.progress(batchId)).tasks
+  const [a, b] = await progress()
+  ok(await f.wake(a.deliveryId))
+  const grant = ok(await f.claim('a', a.deliveryId))
+  assert.equal(grant.work.taskId, a.taskId)
+  const fresh = await f.delivery(ok(await f.send(priv('b'), 'next')).messageId)
+  const chains = await f.rows('chains')
+  ok(await f.claim('b', fresh))
+  assert.deepEqual((await progress()).map(t => t.status), ['claimed', 'cancelled'])
+  denied(await f.claim('b', b.deliveryId), 'BUDGET_EXCEEDED')
+  denied(await f.retry(b.deliveryId))
+  const retired = await f.rows('retirements')
+  assert.equal(retired.length, 5)
+  assert.equal((await f.rows('events')).filter(e => e.status === 'cancelled').length, 5)
+  for (const { chainId } of retired) {
+    const match = c => c.budget.chainId === chainId
+    assert.deepEqual((await f.rows('chains')).find(match), chains.find(match))
+  }
+  ok(await f.result('a', grant.claimId, 'succeeded'))
+})

@@ -7,6 +7,7 @@ const manifest = evidence + '/SHA256SUMS'
 const read = path => readFileSync(path, 'utf8').replaceAll('\r\n', '\n')
 const files = dir => readdirSync(dir).map(name => dir + '/' + name)
 const paths = [
+  'tests/review/G4-independent.mjs', 'tests/review/G4-probes.mjs',
   ...['src/host/dispatch', 'tests/host/dispatch', 'src/host/messaging', evidence].flatMap(files),
   ...['store', 'identity', 'access', 'runtime', 'lifecycle', 'memory'].flatMap(name =>
     files('src/host/' + name).filter(path => path.endsWith('.js'))),

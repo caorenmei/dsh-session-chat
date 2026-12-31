@@ -1,6 +1,6 @@
 # Host messaging · M4.1
 
-ESM for one trusted Host/profile. Run `node --test tests/host/messaging` from the repository root. [Evidence](../../../evidence/v04/M4.1/README.md) covers message deliveries. Independent Gate 4 review is pending.
+ESM for one trusted Host/profile. Run `node --test tests/host/messaging` from the repository root. [Evidence](../../../evidence/v04/M4.1/README.md) covers message deliveries. Gate 4 awaits independent re-review.
 
 ## Host integration
 
@@ -38,6 +38,16 @@ The memory adapter must associate every read with the correct execution and with
 - Use a Host scheduler after acceptance. There is no background loop. transport(sessionId, wake, requestId) must enqueue only the Wake object as payload, using the other arguments solely for routing and transport correlation. Return true for confirmed handoff. False or an exception leaves an attempt charged and pending. Explicit retry uses a fresh transport ID. A crash after reservation may spend an attempt without handoff. Never re-enter lifecycle or await worker execution in transport. The outer fence stays held during this bounded call, outside SQLite. Queue heads serialize by group and exact recipient binding. Production transport must serialize across groups per session and avoid preempting busy turns.
 - Recovery rechecks identity, binding, original source, grant and chain. It does not authorize another execution. Paused and pending_rebind preserve the queue and allow outstanding recovery and result only for still-effective claimants. Removal and rejoin cannot revive old authority. Unknown is terminal. No result starts follow-on work. External effects have no exactly-once guarantee.
 - Supply a complete BudgetPolicy. No numeric defaults. A root needs a policy to initialize the mandatory Commit budget with zero usage. Each reply spends one hop and the new delivery count. Each reply, wake attempt and first grant spends one rate event and its configured quota price. A private reply to the owner spends zero deliveries. Host now() defaults to Date.now and id() to randomUUID. Only rate resets on fixed half-open window rollover. Backward time, a changed policy, an invalid counter or crossing a window during authorization blocks charging. Recovery, receipts and results spend nothing.
+
+## Queue advancement and private history
+
+Acceptance records the full fan-out without reserving future grants. Other deliveries, replies and lost handoffs can spend the same budget later. The scheduler should try later IDs even when an older ID fails. A lone blocked attempt can remain queued until another request advances the queue.
+
+During an authorized wake or first claim, queue.js checks earlier queued deliveries for the same group and exact binding. A grant in flight or an earlier runnable item blocks advancement. The Host can retire an ungranted predecessor on an independent chain only after validating its source, root, policy, counters and clock. Permanent insufficiency means used plus a mandatory cost strictly exceeds a non-resetting limit. Under the current contract direct first claim needs policy.costs.claim quota, zero new hops and zero new deliveries. Thus only quota.limit - quota.used < policy.costs.claim qualifies. Equality is funded. Wake is optional and charged separately. An ambiguous handoff cannot be repeated when prior charges already rule out a grant. Rate windows, suspension, missing or changed policy and unverified records never justify retirement.
+
+The same transaction marks each spent predecessor cancelled, cancels pending hints and inserts messaging.retirements keyed by delivery ID with BUDGET_EXCEEDED, chain, operation, remaining and required quota. Confirmed notifications, attempts, receipts, original messages and spent counters remain intact. Retirement creates no grant, execution result or refund. If the successor reservation or grant fails, retirement rolls back too.
+
+Private history and receipt replay join the reply author to the owner parent's sole target and original inbox recipient in the same group and chain. Both session and binding ID must match. Contradictions return FORBIDDEN even to an owner reading the inconsistent reply. Valid owner history survives membership changes.
 
 ## M4.2 handoff
 

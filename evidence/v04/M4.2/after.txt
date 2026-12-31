@@ -1,0 +1,37 @@
+$ node --test --test-reporter=spec tests/review/G4-independent.mjs
+messaging {"b":"i7","fresh":"i15","oldClaim":{"ok":false,"code":"BUDGET_EXCEEDED"},"wake":{"ok":true,"value":{"notified":true,"attempts":1}},"claim":{"ok":true,"value":{"claimId":"i18","access":"first","work":{"message":{"groupId":"g","messageId":"i13","sender":{"kind":"owner"},"requestId":"new","chainId":"i14","scope":{"visibility":"private","recipient":{"kind":"session","sessionId":"b"}},"body":"hello"}}}},"rows":[["i15","claimed"],["i6","succeeded"],["i7","cancelled"]],"quota":[{"limit":5,"used":3},{"limit":5,"used":4}],"hints":[{"deliveryId":"i6","hint":"claim"},{"deliveryId":"i7","hint":"claim"},{"deliveryId":"i15","hint":"claim"}]}
+dispatch {"b":"i7","fresh":"i17","oldClaim":{"ok":false,"code":"BUDGET_EXCEEDED"},"wake":{"ok":true,"value":{"notified":true,"attempts":1}},"claim":{"ok":true,"value":{"claimId":"i21","access":"first","work":{"message":{"groupId":"g","messageId":"i15","sender":{"kind":"owner"},"requestId":"new","chainId":"i16","scope":{"visibility":"private","recipient":{"kind":"session","sessionId":"b"}},"body":"hello"}}}},"rows":[["i17","claimed"],["i6","succeeded"],["i7","cancelled"]],"quota":[{"limit":5,"used":3},{"limit":5,"used":4}],"hints":[{"deliveryId":"i6","hint":"claim"},{"deliveryId":"i7","hint":"claim"},{"deliveryId":"i17","hint":"claim"}]}
+✔ messaging fresh private message after shared public quota runs low (459.4707ms)
+✔ dispatch fresh private message after shared public quota runs low (416.0789ms)
+✔ dispatch from retried admin message survives completion without a second plan (457.554ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1478.1491
+exit 0
+$ node --test --test-reporter=spec tests/review/G4-probes.mjs
+M4.1 old then fresh wake/claim [ 'BUDGET_EXCEEDED', 'BUDGET_EXCEEDED', true, true ] pending [] quotas [ { limit: 5, used: 3 }, { limit: 5, used: 5 } ]
+M4.1 after single field fault { parent: 'FORBIDDEN', replyBody: undefined, receipt: false }
+M4.2 old then fresh wake/claim [ 'BUDGET_EXCEEDED', 'BUDGET_EXCEEDED', true, true ] pending [] quotas [ { limit: 5, used: 3 }, { limit: 5, used: 5 } ]
+M4.2 after single field fault { parent: 'FORBIDDEN', replyBody: undefined, receipt: false }
+✔ M4.1 private isolation, routing, race and pending recovery (558.9258ms)
+✔ M4.1 exhausted message must not permanently strand a fresh human chain (436.4547ms)
+✔ M4.1 contradictory private author generation must deny history and receipt (492.348ms)
+✔ M4.2 private isolation, routing, race and pending recovery (500.6792ms)
+✔ M4.2 exhausted message must not permanently strand a fresh human chain (438.0579ms)
+✔ M4.2 contradictory private author generation must deny history and receipt (533.2677ms)
+✔ M4.2 invalid last target, competing plans, late retry rollback and terminal isolation (724.4519ms)
+✔ M4.2 missing sibling task blocks recovery, result, replay and publication (402.9844ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4232.7718
+exit 0

@@ -4,7 +4,7 @@ import { triggerFacts } from '../messaging/index.js'
 import { ancestry, bucket, charge, checked, digest, replay, requireFact, snapshot }
   from '../messaging/ledger.js'
 import { enqueue, event, load, loadBatch, trigger } from './history.js'
-import { retireHint } from './delivery.js'
+import { retireHint } from '../messaging/queue.js'
 
 function receipt(key, content, committed) {
   return { key, contentDigest: digest(content), committed }

@@ -84,6 +84,7 @@ export function ancestry(tx, message, before) {
   const { humanRootMessageId } = pin
   const path = []
   let id = message.messageId
+  let replyAuthor
   let later = Infinity
   while (id) {
     const record = messageRecord(tx, id, groupId)
@@ -91,12 +92,15 @@ export function ancestry(tx, message, before) {
     requireFact(m.chainId === chainId && record.sequence < later &&
       (!path.length || (m.scope.visibility === 'public' && path.at(-1).scope.visibility === 'public') ||
         (path.length === 1 && m.sender.kind === 'owner' && m.scope.visibility === 'private' &&
-          path[0].scope.visibility === 'private' && path[0].sender.sessionId === m.scope.recipient.sessionId)))
+          path[0].scope.visibility === 'private' && equal(replyAuthor, record.targets[0]))))
     const originals = before.inbox.filter(i => !i.retryOf && i.source.messageId === id)
     requireFact(originals.length === record.targets.length && originals.every(i =>
       i.groupId === groupId && i.chainId === chainId) &&
       record.targets.every(t => originals.some(i => equal(i.recipient, t))) &&
       before.receipts.some(r => r.committed.messageId === id))
+    // A private reply has no inbox of its own. Join its author to the
+    // parent target above, which must match the original inbox generation.
+    replyAuthor = record.author
     later = record.sequence
     path.push(m)
     id = m.parentMessageId
@@ -114,14 +118,21 @@ export function initial(policy, chainId, humanRootMessageId, nowMs) {
     windowStartMs: nowMs, windowDurationMs: policy.windowDurationMs })
 }
 
-export function charge(chain, policy, operation, deliveryCount, nowMs) {
-  const error = 'BUDGET_EXCEEDED'
+export function validatedBudget(chain, policy, nowMs, error) {
   checked('BudgetPolicy', policy, error)
   requireFact(equal(policy, chain?.policy) && Number.isSafeInteger(nowMs) &&
     Number.isSafeInteger(chain.lastMs) && nowMs >= chain.lastMs, error)
-  const before = structuredClone(checked('AutomationBudget', chain.budget, error))
+  const before = checked('AutomationBudget', chain.budget, error)
   requireFact(chain.lastMs >= before.windowStartMs &&
     chain.lastMs - before.windowStartMs < before.windowDurationMs, error)
+  requireFact(before.windowDurationMs === policy.windowDurationMs &&
+    ['quota', 'deliveries', 'hops', 'rate'].every(k => before[k].limit === policy[k]), error)
+  return before
+}
+
+export function charge(chain, policy, operation, deliveryCount, nowMs) {
+  const error = 'BUDGET_EXCEEDED'
+  const before = structuredClone(validatedBudget(chain, policy, nowMs, error))
   const elapsed = nowMs - before.windowStartMs
   if (elapsed >= policy.windowDurationMs) {
     before.windowStartMs = nowMs - (elapsed % policy.windowDurationMs)

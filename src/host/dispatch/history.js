@@ -17,28 +17,6 @@ export function enqueue(tx, c, item, hint) {
   event(tx, c, deliveryId, item.status)
 }
 
-function order(tx, item) {
-  if (item.source.messageId && !item.retryOf)
-    return { afterMessage: tx.get(bucket('messages'), item.source.messageId).sequence, ordinal: 0 }
-  const value = tx.get(bucket('order'), item.deliveryId)
-  requireFact(Number.isSafeInteger(value?.afterMessage) && Number.isSafeInteger(value.ordinal))
-  return value
-}
-
-export function head(tx, item, before) {
-  const current = order(tx, item)
-  for (const other of before.inbox) {
-    if (other.groupId !== item.groupId || !equal(other.recipient, item.recipient) ||
-        other.deliveryId === item.deliveryId) continue
-    requireFact(other.status !== 'claimed', 'CLAIM_DENIED')
-    if (other.status === 'queued') {
-      const next = order(tx, other)
-      requireFact(next.afterMessage > current.afterMessage ||
-        (next.afterMessage === current.afterMessage && next.ordinal > current.ordinal), 'CLAIM_DENIED')
-    }
-  }
-}
-
 export function trigger(tx, before, admin, messageId, claimId) {
   const id = tx.get(bucket('grantIds'), claimId)
   const grant = before.claims.find(g => g.claimId === claimId)

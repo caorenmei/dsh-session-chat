@@ -1,35 +1,41 @@
-Node v25.9.0 win32 SQLite 3.51.3
-node --test --test-reporter=spec tests/host/messaging
-✔ owner routing, public projection and untrusted input (346.1717ms)
-✔ private endpoints, human thread only and zero fan-out reply (438.0808ms)
-✔ public explicit multi-hop and durable concurrent replay (356.6052ms)
-✔ hint-only handoff, concurrent claim, first terminal and unknown (401.9703ms)
-✔ paused retains grant and queue without new activity (379.7335ms)
-✔ pending_rebind retains grant and queue without new activity (438.9841ms)
-✔ removal serialized with claim, removal first = true (486.9776ms)
-✔ removal serialized with claim, removal first = false (490.3674ms)
-✔ late SQLite callback failure rolls back receipt, counters, fan-out and hints (283.4886ms)
-✔ no defaults and policy drift cannot create work or prevent existing recovery (342.5161ms)
-✔ atomic budget boundary {"hops":1} (310.7725ms)
-✔ atomic budget boundary {"deliveries":2} (323.4998ms)
-✔ atomic budget boundary {"quota":5} (336.673ms)
-✔ atomic budget boundary {"rate":1} (381.763ms)
-✔ no preemption, fresh grant IDs, no charge on failure or recovery (386.2492ms)
-✔ memory read versions match actual M3.3 observations and cannot be replaced (386.6346ms)
-✔ a wrong target context or missing binding file rejects every recipient (300.7336ms)
-✔ missing immutable ancestry blocks all effects including recovery (357.8893ms)
-✔ clock rollover during authorization and exhausted notification quota fail closed (306.6053ms)
-✔ dispatch lookup requires original exact admin route including direct private (400.0029ms)
-✔ stored request comparison spans operations and preserves optional fields (340.7049ms)
-✔ revocation denies even terminal replay and prior private reply receipts (499.101ms)
-✔ a lost transport response spends one attempt and never resends content (336.7564ms)
-✔ overdrawn stored counter cannot be reset by window rollover or a reply (334.3559ms)
-✔ worker restart recovers the same grant and terminal response without new authority (313.1141ms)
-ℹ tests 25
+$ node --test --test-reporter=spec tests/host/messaging
+✔ owner routing, public projection and untrusted input (399.5497ms)
+✔ private endpoints, human thread only and zero fan-out reply (440.6678ms)
+✔ public explicit multi-hop and durable concurrent replay (365.6434ms)
+✔ hint-only handoff, concurrent claim, first terminal and unknown (460.9998ms)
+✔ paused retains grant and queue without new activity (385.0047ms)
+✔ pending_rebind retains grant and queue without new activity (506.1716ms)
+✔ removal serialized with claim, removal first = true (509.7097ms)
+✔ removal serialized with claim, removal first = false (518.3725ms)
+✔ late SQLite callback failure rolls back receipt, counters, fan-out and hints (270.4497ms)
+✔ no defaults and policy drift cannot create work or prevent existing recovery (386.1887ms)
+✔ atomic budget boundary {"hops":1} (357.6439ms)
+✔ atomic budget boundary {"deliveries":2} (325.7728ms)
+✔ atomic budget boundary {"quota":5} (352.4773ms)
+✔ atomic budget boundary {"rate":1} (367.9587ms)
+✔ no preemption, fresh grant IDs, no charge on failure or recovery (331.6759ms)
+✔ memory read versions match actual M3.3 observations and cannot be replaced (379.3463ms)
+✔ a wrong target context or missing binding file rejects every recipient (271.0711ms)
+✔ missing immutable ancestry blocks all effects including recovery (307.2683ms)
+✔ clock rollover during authorization and exhausted notification quota fail closed (311.7057ms)
+✔ dispatch lookup requires original exact admin route including direct private (400.5967ms)
+✔ stored request comparison spans operations and preserves optional fields (312.2506ms)
+✔ revocation denies even terminal replay and prior private reply receipts (503.0835ms)
+✔ a lost transport response spends one attempt and never resends content (318.7277ms)
+✔ overdrawn stored counter cannot be reset by window rollover or a reply (311.9728ms)
+✔ worker restart recovers the same grant and terminal response without new authority (332.5712ms)
+✔ spent public delivery yields after restart, failed handoff = false (447.8497ms)
+✔ spent public delivery yields after restart, failed handoff = true (441.1797ms)
+✔ reply spends last quota before wake, direct advancement waits through pause (423.3925ms)
+✔ rate waits preserve FIFO at exact claim price and full hop and delivery caps (415.6468ms)
+✔ private reply generation must match original inbox on read and replay after reopen (576.3318ms)
+✔ unverified prior policy and a failed successor insert cannot retire a head (360.4069ms)
+ℹ tests 31
 ℹ suites 0
-ℹ pass 25
+ℹ pass 31
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 9430.8338
+ℹ duration_ms 12252.9446
+exit 0

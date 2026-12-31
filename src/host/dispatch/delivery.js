@@ -1,6 +1,7 @@
+import { advance, pendingHint, retireHint } from '../messaging/queue.js'
 import { isDeepStrictEqual as equal } from 'node:util'
 import { bucket, charge, checked, requireFact, snapshot } from '../messaging/ledger.js'
-import { event, head, load } from './history.js'
+import { event, load } from './history.js'
 
 // M4.1 delivery protocol with a shared FIFO and a source-specific HostChain.
 function price(tx, c, item, operation) {
@@ -10,17 +11,17 @@ function price(tx, c, item, operation) {
 export async function notify(c, deliveryId, transport) {
   requireFact(!c.self && typeof transport === 'function')
   c.active()
-  const { item } = await c.run(tx => load(tx, c, deliveryId))
-  requireFact(item.status === 'queued')
+  const { item, retired } = await c.run(tx => ({ ...load(tx, c, deliveryId),
+    retired: tx.get(bucket('retirements'), deliveryId) }))
+  requireFact(item.status === 'queued', retired ? 'BUDGET_EXCEEDED' : 'FORBIDDEN')
   const recipientId = item.recipient.sessionId
   requireFact(equal((await c.verify(recipientId)).current, item.recipient))
   const automation = await c.run(tx => price(tx, c, item, 'wake'))
   const attempt = await c.apply({ operation: 'wake', automation }, { deliveryId, recipientId }, tx => {
     const live = load(tx, c, deliveryId)
     requireFact(equal(item, live.item))
-    head(tx, item, live.history.before)
-    const hint = checked('OutboxItem', tx.get(bucket('outbox'), deliveryId))
-    requireFact(hint.status === 'pending')
+    advance(tx, c, item, live.history.before, load, event)
+    const hint = pendingHint(tx, deliveryId, automation)
     checked('HostChain', { ...live.history, state: c.state, wake: hint.wake, item, automation })
     hint.attempts++
     const requestId = c.id()
@@ -36,12 +37,6 @@ export async function notify(c, deliveryId, transport) {
     tx.put(bucket('outbox'), deliveryId, { ...hint, status: 'notified' })
   })
   return { notified, attempts: hint.attempts }
-}
-
-export function retireHint(tx, deliveryId) {
-  const hint = checked('OutboxItem', tx.get(bucket('outbox'), deliveryId))
-  requireFact(hint.wake.deliveryId === deliveryId)
-  if (hint.status === 'pending') tx.put(bucket('outbox'), deliveryId, { ...hint, status: 'cancelled' })
 }
 
 export async function claim(c, { deliveryId }) {
@@ -61,7 +56,7 @@ export async function claim(c, { deliveryId }) {
     const value = { claimId: grant.claimId, access: first ? 'first' : 'recovered', work }
     checked('HostChain', { ...history, read: { access, output: { ok: true, value } } })
     if (first) {
-      head(tx, item, history.before)
+      advance(tx, c, item, history.before, load, event)
       tx.insert(bucket('claims'), deliveryId, grant)
       tx.insert(bucket('grantIds'), grant.claimId, deliveryId)
       tx.put(bucket('inbox'), deliveryId, { ...item, status: 'claimed' })
