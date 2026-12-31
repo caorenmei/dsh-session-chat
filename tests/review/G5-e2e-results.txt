@@ -1,0 +1,227 @@
+3c5b96c8ac564a1c8fc67b64e46a81d4da9bfdf0
+v25.9.0
+Review-only staged tree, offline npm, redirected home/cache/tmp
+PS> npm.cmd run build
+
+> @dsh-groups/plugin@0.4.0 build
+> node scripts/build.mjs
+
+Host and Web entries validated (source build)
+exit 0
+PS> npm.cmd test
+
+> @dsh-groups/plugin@0.4.0 test
+> node --test tests/bootstrap/bootstrap.test.mjs e s t
+
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 164.4065
+exit 0
+PS> npm.cmd run check
+
+> @dsh-groups/plugin@0.4.0 check
+> node scripts/build.mjs && node --test tests/bootstrap/bootstrap.test.mjs
+
+Host and Web entries validated (source build)
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.9668
+exit 0
+PS> node --test tests/integration/live.test.js
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups pending wake UNKNOWN_HANDOFF
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 669.2469
+exit 0
+PS> node --test tests/host/dispatch/recovery.test.js
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 620.4341
+exit 0
+PS> node --test tests/host/access tests/host/identity tests/host/store tests/host/runtime tests/host/lifecycle tests/host/memory tests/host/messaging tests/host/dispatch tests/host/tools tests/client/ui.test.mjs tests/integration/live.test.js
+ℹ Node v25.9.0, Electron -, SQLite 3.51.3
+ℹ exit=1 signal=null bytes=32768->32768 journal=12824
+ℹ exit=1 signal=null bytes=32768->32768 journal=8720
+ℹ exit=1 signal=null bytes=32768->8839168 journal=17920
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups pending wake UNKNOWN_HANDOFF
+ℹ tests 179
+ℹ suites 0
+ℹ pass 179
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16554.9932
+exit 0
+node evidence/v04/M4.2/check.mjs
+exit 0
+41 files verified
+node evidence/v04/M6.1/check.mjs
+exit 0
+92 files SHA-256 verified
+node tests/client/inventory.mjs
+exit 1
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
+  '3d5d280468dbea97fab96601c2582b27ba566fc2cdd42b9ad5477fc4c946d359  evidence/v04/M5.1/README.md\n' +
++   'c577aa6bdc6894e6bb8de90d3def313f866875a15d6b4aa91e1cf011b29e937c  src/client/index.js\n' +
++   '993c8fde004e761cbf13bca19c88b8332853993740eee26bd29855800bead473  src/client/port.d.ts\n' +
+-   'b79b9a7c1975a8ae2fbc6bc0fa89ca1c65e5e63d5e8258f7d57926238d6185fb  src/client/index.js\n' +
+-   '3b6ee21c24fc4c87f8eff12f1c2420c6d44ff3e043eea387331c9a729c66c917  src/client/port.d.ts\n' +
+node tests/e2e/verify.mjs
+exit 0
+PASS Web + restart, different administrator, signed membership, 3 claims/results, 4 distinct queue request IDs
+[["c322b6d7-5729-4cb7-ba11-f412c7749eae","1c86534e-f52c-4979-9cdb-694d5cf0bfdb"],["c03f1608-e585-4195-8a8e-69806ce74e43","a248bb81-69d6-48ab-bff1-d797b7c8feef"],["8efb87f7-3f61-4335-b073-96efc5ef69aa","897487db-955d-405b-ba5b-de32204b0f37"],["32b6a6a8-e910-4c73-aa99-8c8cff999743","897487db-955d-405b-ba5b-de32204b0f37"]]
+Exact npm test rerun (initial argument splitter appended stray e s t)
+
+> @dsh-groups/plugin@0.4.0 test
+> node --test tests/bootstrap/bootstrap.test.mjs
+
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+✔ private package, entry points, files and one Host patch stay aligned (3.1663ms)
+✔ scripts run this suite and validate both production entries (0.3044ms)
+✔ Host import exposes the production injection contract without globals (39.9015ms)
+✔ assembly awaits setup, resolves only standard on demand and releases resources (1.448ms)
+✔ unloading during startup prevents late readiness and further registration (0.2399ms)
+✔ failed initializer cancels startup before Cordis disposes the context (0.3233ms)
+✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (1.8244ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 158.7523
+exit 0
+node --test ../G5-e2e-probes.mjs from staged cwd
+quota old claim BUDGET_EXCEEDED
+quota send drain [] explicit drain [ 'BUDGET_EXCEEDED' ] transport calls 1 inbox [ [ 'i11', 'queued' ], [ 'i6', 'queued' ] ]
+quota direct guarded wake of successor { ok: true, value: { notified: true, attempts: 1 } }
+rejoin old claim FORBIDDEN
+rejoin send drain [] explicit drain [ 'FORBIDDEN' ] transport calls 1 inbox [ [ 'i13', 'queued' ], [ 'i6', 'queued' ] ]
+rejoin direct guarded wake of successor { ok: true, value: { notified: true, attempts: 1 } }
+claimed-rejoin old claim FORBIDDEN
+claimed-rejoin send drain [] explicit drain [] transport calls 1 inbox [ [ 'i15', 'queued' ], [ 'i6', 'claimed' ] ]
+claimed-rejoin direct guarded wake of successor { ok: true, value: { notified: true, attempts: 1 } }
+recovery []
+reprice old claim BUDGET_EXCEEDED
+reprice send drain [] explicit drain [ 'BUDGET_EXCEEDED' ] transport calls 2 inbox [ [ 'i12', 'queued' ], [ 'i6', 'queued' ] ]
+reprice direct guarded wake of successor { ok: true, value: { notified: true, attempts: 1 } }
+✔ quota (374.0328ms)
+✔ rejoin (529.2376ms)
+✔ claimed-rejoin (493.0859ms)
+✔ reprice (359.6462ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1905.0649
+Baseline review-only Web run, fresh home, Chrome localhost-only DNS with dead loopback proxy for nonlocal traffic. tests/e2e/run.mjs, verify.mjs, inspect.mjs
+D:\Users\caoren\source\repos\dsh-ai-chat\tests\review\G5-e2e-run\.tmp\v04-m61-iQGdeO
+seed D:\Users\caoren\source\repos\dsh-ai-chat\tests\review\G5-e2e-run\evidence\v04\M6.1\seed.ndjson
+restart D:\Users\caoren\source\repos\dsh-ai-chat\tests\review\G5-e2e-run\evidence\v04\M6.1\restart.ndjson
+run exit 0
+PASS Web + restart, different administrator, signed membership, 3 claims/results, 4 distinct queue request IDs
+[["d973a1cf-8fc7-4c39-9310-7ebb510669ea","9eefe961-a9f1-479b-9db1-3c070b584a2a"],["e4f93170-4db8-4bcc-b308-5d45ffd4901d","181a2f20-c9d9-4d53-8f07-8772af5d9ab5"],["38135a60-74e6-492f-950a-798976e60cb2","6aa30586-bb1c-4e5a-a1b5-6f81bb9aadcf"],["bdc80b30-5232-463e-b801-804db342f9d1","6aa30586-bb1c-4e5a-a1b5-6f81bb9aadcf"]]
+verify exit 0
+{"home":"D:\\Users\\caoren\\source\\repos\\dsh-ai-chat\\tests\\review\\G5-e2e-run\\.tmp\\v04-m61-iQGdeO","groupId":"6d14e09de4009473b6120713272549c9","revision":10,"counts":{"messages":3,"outbox":3,"inbox":3,"claims":3,"results":3,"attempts":4},"state":"deleted","cleanup":"complete","remaining":["tombstone.json"]}
+inspect exit 0
+evidence/v04/M4.2/SHA256SUMS f33ada0f0b54ce4ca7a683f2967ce2787c1e97a84e605c46012dfd5ac2388506 current mismatches none
+evidence/v04/M5.1/SHA256SUMS 676b8f8c18f673058bb195bfeb657f88f191a044edca5db1ed4497d7a98d5500 current mismatches src/client/index.js,src/client/port.d.ts
+evidence/v04/M5.2/SHA256SUMS d8696c0f4e943611e9a0172874a4a89fb56c9867acfece662f4973b09fc2ef40 current mismatches src/client/index.js,src/client/port.d.ts
+evidence/v04/M5.3/SHA256SUMS 16bf8db50e995e84d1664af6ee93c768870891c6ff55e00048131e7130bd8ad4 current mismatches src/client/index.js,src/client/port.d.ts
+evidence/v04/M5.4/SHA256SUMS 95c428103f1e3488ca6796f7ac986a23ba85cd548353fa12fcd7098eb07a835b current mismatches src/client/index.js,src/client/port.d.ts
+evidence/v04/M6.1/SHA256SUMS 8e7174d48ea5e9607e5dc8ff8d578f54725ac15b5e07d26f599dd3382359d130 current mismatches none
+dispatch.patch matches true
+evidence/v04/M6.1 seed 89 Chrome/159.0.8154.108 initial,empty,created,members,switch,outsider,public,private,member,pane,pause,pending,rebound,cold failures 0 raw token matches 0 private DOM hits 0
+turn result lengths [
+  0, 1, 2, 3, 0,
+  1, 2, 3, 0
+] tools [ 'group_claim', 'group_reply', 'group_result', 'group_self_check' ]
+evidence/v04/M6.1 restart 46 Chrome/159.0.8154.108 restart-initial,restart-restored,restart-pane,restart-revoked,restart-removed,restart-deleted failures 0 raw token matches 0 private DOM hits 0
+turn result lengths [ 0, 1, 2, 3 ] tools [ 'group_claim', 'group_reply', 'group_result', 'group_self_check' ]
+tests/review/G5-e2e-live seed 89 Chrome/159.0.8154.108 initial,empty,created,members,switch,outsider,public,private,member,pane,pause,pending,rebound,cold failures 0 raw token matches 0 private DOM hits 0
+turn result lengths [
+  0, 1, 2, 3, 0,
+  1, 2, 3, 0
+] tools [ 'group_claim', 'group_reply', 'group_result', 'group_self_check' ]
+tests/review/G5-e2e-live restart 47 Chrome/159.0.8154.108 restart-initial,restart-restored,restart-pane,restart-revoked,restart-removed,restart-deleted failures 0 raw token matches 0 private DOM hits 0
+turn result lengths [ 0, 1, 2, 3 ] tools [ 'group_claim', 'group_reply', 'group_result', 'group_self_check' ]
+Historical M5 inventory reconstructed in staged tree with HEAD~ client and unchanged M5 evidence/tests
+evidence/v04/M5.1 8 files verified
+evidence/v04/M5.2 8 files verified
+evidence/v04/M5.3 8 files verified
+evidence/v04/M5.4 23 files verified
+Browser sequence verified
+Extended run after cold capture remove member, add same session, public mention rejoin-four, explicit wake, then original restart. Runner exit is harness completion only.
+D:\Users\caoren\source\repos\dsh-ai-chat\tests\review\G5-e2e-run\.tmp\v04-m61-1No4ws
+seed D:\Users\caoren\source\repos\dsh-ai-chat\tests\review\G5-e2e-run\evidence\v04\M6.1\seed.ndjson
+restart D:\Users\caoren\source\repos\dsh-ai-chat\tests\review\G5-e2e-run\evidence\v04\M6.1\restart.ndjson
+exit 0
+baseline  deleted complete
+181a2f20-c9d9-4d53-8f07-8772af5d9ab5 session-aa6948a7-dbea-4abe-9059-7cb30d30cabc cb4a8c83-7241-45be-ab2b-90d7ac350559 succeeded notified 1
+6aa30586-bb1c-4e5a-a1b5-6f81bb9aadcf session-aa6948a7-dbea-4abe-9059-7cb30d30cabc cb4a8c83-7241-45be-ab2b-90d7ac350559 succeeded notified 2
+9eefe961-a9f1-479b-9db1-3c070b584a2a session-aa6948a7-dbea-4abe-9059-7cb30d30cabc cb4a8c83-7241-45be-ab2b-90d7ac350559 succeeded notified 1
+audit/event buckets, count, synthetic private plaintext hits [ [ 'messaging.events', 6, 0 ] ]
+verified retained tombstone for group 6d14e09de4009473b6120713272549c9
+rejoin {
+  add: [ 'succeeded', 'succeeded', 'notified' ],
+  send: [ 'queued', 'succeeded', 'succeeded', 'notified' ],
+  wake: 'error'
+} deleted complete
+5da58b8c-9f8d-4a80-9376-c7d2d7a8abfc session-e2959ff5-8d37-4a46-a83d-23d412960ba8 8735d6af-f42d-445d-b838-2b09a35df263 queued pending 0
+5f713f39-cc40-49f5-9ca2-19f4ca567298 session-e2959ff5-8d37-4a46-a83d-23d412960ba8 323166df-0780-4e12-bad9-c8d18e8b60e0 succeeded notified 1
+75203434-258e-40e5-b5f1-16e651639e64 session-e2959ff5-8d37-4a46-a83d-23d412960ba8 323166df-0780-4e12-bad9-c8d18e8b60e0 succeeded notified 1
+c7cc36e8-cd21-4746-9f30-36dc91e70164 session-e2959ff5-8d37-4a46-a83d-23d412960ba8 323166df-0780-4e12-bad9-c8d18e8b60e0 queued notified 1
+audit/event buckets, count, synthetic private plaintext hits [ [ 'messaging.events', 4, 0 ] ]
+verified retained tombstone for group 1d5ca4561e36f85d913cbffccbbccc10
+iQGdeO [Object: null prototype] { audit_rows: 11, private_hits: 0 }
+1No4ws [Object: null prototype] { audit_rows: 13, private_hits: 0 }

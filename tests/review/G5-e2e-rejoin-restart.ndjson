@@ -1,0 +1,43 @@
+{"ms":0,"stage":"restart","home":"D:\\Users\\caoren\\source\\repos\\dsh-ai-chat\\tests\\review\\G5-e2e-run\\.tmp\\v04-m61-1No4ws","exe":"C:\\Users\\caoren\\AppData\\Local\\Programs\\DeepSeek Harness\\DeepSeek Harness.exe","args":["--expose-internals","--require","D:\\Users\\caoren\\source\\repos\\dsh-ai-chat\\tests\\review\\G5-e2e-run\\spikes\\v04\\integration\\local.cjs","C:\\Users\\caoren\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\app.asar\\dsh\\node_modules\\@deepseek-ai\\dsh-desktop-host\\lib\\cli.js","--profile","web","--host","127.0.0.1","--port","0","--no-open"],"start":1798717355267,"runner":"v25.9.0"}
+{"ms":3310,"stream":"stdout","line":"M13 {\"step\":\"host\",\"version\":\"0.4.0-rc.2\",\"stage\":\"restart\"}"}
+{"ms":3312,"stream":"stdout","line":"M13 {\"step\":\"ready\"}"}
+{"ms":3468,"stream":"stdout","line":"Groups restored administrators 1"}
+{"ms":3595,"stream":"stderr","line":"Groups unresolved startup hints 1"}
+{"ms":3595,"stream":"stdout","line":"@dsh-groups/plugin host bootstrap ready"}
+{"ms":3597,"stream":"stdout","line":"dsh web: http://127.0.0.1:56063/?token=[redacted]"}
+{"ms":3617,"chrome":29320,"exe":"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe","args":["--headless=new","--no-first-run","--no-default-browser-check","--disable-background-networking","--proxy-server=http://127.0.0.1:1","--disable-quic","--disable-sync","--disable-extensions","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1","--remote-debugging-port=0","--user-data-dir=D:\\Users\\caoren\\source\\repos\\dsh-ai-chat\\tests\\review\\G5-e2e-run\\.tmp\\v04-m61-1No4ws\\cdp-restart","--window-size=1440,960","about:blank"]}
+{"ms":3928,"protocolVersion":"1.3","product":"Chrome/159.0.8154.108","revision":"@f26d35916422bec2c3e3f8447eb6ecd068c43095","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","jsVersion":"15.9.128.73"}
+{"ms":4240,"path":"/","status":200}
+{"ms":4436,"path":"/plugins/","status":200}
+{"ms":6299,"path":"/dsh-groups/v04","status":200}
+{"ms":6549,"label":"restart-initial","dom":{"text":"新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n群组\n更多\n工作区\nwork\n新会话\nM61 member\n刚刚\n更多\n探索未至之境\n预览版\nwork\n标准模式\n描述你想要构建的内容, / 调用指令, @ 文件或对话\n工作区内修改\noffline","buttons":["","","新会话\nCtrl\n+\nAlt\n+\nN","插件","自动化任务","","群组","","更多","","","","","更多","","work","标准模式","","工作区内修改","offline","","","","",""],"path":"/","ready":"complete"}}
+{"ms":6661,"clicked":false}
+{"ms":7274,"selector":"button","text":"群组","ok":true}
+{"ms":7925,"path":"/dsh-groups/v04","status":200}
+{"ms":9570,"path":"/dsh-groups/v04","status":200}
+{"ms":9733,"label":"restart-restored","dom":{"text":"新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n群组\n更多\n工作区\nwork\n新会话\nM61 member\n刚刚\n更多\n群组\n创建群组\n\n选择群组可打开最新有效普通成员会话。选择“群聊与管理”可留在本页。\n\n1d5ca4561e36f85d913cbffccbbccc10 · 运行中\n群聊与管理\n1d5ca4561e36f85d913cbffccbbccc10 · 群聊室\n打开最新成员会话\n\n所有者 public-one\n\n所有者 cold-three\n\n所有者 rejoin-four\n\n排队中 · 已完成 · 已完成 · 已发送领取提示\n重试待发送提示\n公开发送\n@ 118f9dd5-2c28-4ae9-9b67-4813a8e84a77 · 118f9dd5-2c28-4ae9-9b67-4813a8e84a77\n@ M61 member · session-e2959ff5-8d37-4a46-a83d-23d412960ba8\n私信 · 118f9dd5-2c28-4ae9-9b67-4813a8e84a77 · 118f9dd5-2c28-4ae9-9b67-4813a8e84a77\n私信 · M61 member · session-e2959ff5-8d37-4a46-a83d-23d412960ba8\n发送\n成员\n118f9dd5-2c28-4ae9-9b67-4813a8e84a77 · 管理员\nM61 member · 成员移除\n添加成员\n暂停\n永久删除管理员会话\n删除群组\n目录会话\n118f9dd5-2c28-4ae9-9b67-4813a8e84a77 · 已点亮\nM61 member · 已点亮","buttons":["","","新会话\nCtrl\n+\nAlt\n+\nN","插件","自动化任务","","群组","","更多","","","","","更多","创建群组","1d5ca4561e36f85d913cbffccbbccc10 · 运行中","群聊与管理","打开最新成员会话","重试待发送提示","发送","M61 member","移除","添加成员","暂停","永久删除管理员会话","删除群组","118f9dd5-2c28-4ae9-9b67-4813a8e84a77 · 已点亮","M61 member · 已点亮"],"path":"/","ready":"complete"}}
+{"ms":9857,"selector":".dsg-panel button","text":"打开最新成员会话","ok":true}
+{"ms":10746,"selector":"[data-dsg]","ok":true}
+{"ms":11203,"path":"/dsh-groups/v04","status":200}
+{"ms":11607,"label":"restart-pane","dom":{"text":"新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n群组\n更多\n工作区\nwork\nM61 member\n刚刚\n更多\nM61 member\n会话面板\n群组\n对话\n轨迹\n{\"deliveryId\":\"75203434-258e-40e5-b5f1-16e651639e64\",\"hint\":\"claim\"}\n19:42\n已完成\n已完成，用时 1秒\n\noffline done\n\n19:42\n{\"deliveryId\":\"5f713f39-cc40-49f5-9ca2-19f4ca567298\",\"hint\":\"claim\"}\n19:42\n已完成\n已完成，用时 1秒\n\noffline done\n\n19:42\n{\"deliveryId\":\"c7cc36e8-cd21-4746-9f30-36dc91e70164\",\"hint\":\"claim\"}\n19:42\n已完成\n已完成，用时 1秒\n\nstopped before claim\n\n19:42\n发消息或创建任务, / 调用指令, @ 文件或对话\noffline\n3 轮 9 步\n群组\n群组\n\n1d5ca4561e36f85d913cbffccbbccc10 · 成员 · 运行中","buttons":["","","新会话\nCtrl\n+\nAlt\n+\nN","插件","自动化任务","","群组","","更多","","","","","更多","会话面板","群组","","对话","轨迹","","","已完成，用时 1秒","","","","","","","已完成，用时 1秒","","","","","","","已完成，用时 1秒","","","","","","","offline","","3 轮 9 步","","","","",""],"path":"/","ready":"complete"}}
+{"ms":11811,"path":"/dsh-groups/v04","status":200}
+{"ms":12161,"path":"/dsh-groups/v04","status":200}
+{"ms":12840,"path":"/dsh-groups/v04","status":200}
+{"ms":14471,"path":"/dsh-groups/v04","status":200}
+{"ms":14779,"label":"restart-revoked","dom":{"text":"新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n群组\n更多\n工作区\nwork\nM61 member\n刚刚\n更多\nM61 member\n标准模式\n会话面板\n\n群身份已失效或无法验证，已关闭群组页。\n\n对话\n轨迹\n环境\nwork\nwork\nD:\\Users\\caoren\\source\\repos\\dsh-ai-chat\\tests\\review\\G5-e2e-run\\.tmp\\v04-m61-1No4ws\n{\"deliveryId\":\"75203434-258e-40e5-b5f1-16e651639e64\",\"hint\":\"claim\"}\n19:42\n已完成\n已完成，用时 1秒\n\noffline done\n\n19:42\n{\"deliveryId\":\"5f713f39-cc40-49f5-9ca2-19f4ca567298\",\"hint\":\"claim\"}\n19:42\n已完成\n已完成，用时 1秒\n\noffline done\n\n19:42\n{\"deliveryId\":\"c7cc36e8-cd21-4746-9f30-36dc91e70164\",\"hint\":\"claim\"}\n19:42\n已完成\n已完成，用时 1秒\n\nstopped before claim\n\n19:42\n发消息或创建任务, / 调用指令, @ 文件或对话\n工作区内修改\noffline\n3 轮 9 步","buttons":["","","新会话\nCtrl\n+\nAlt\n+\nN","插件","自动化任务","","群组","","更多","","","","","更多","会话面板","","","对话","轨迹","","环境","","","","已完成，用时 1秒","","","","","","","已完成，用时 1秒","","","","","","","已完成，用时 1秒","","","","","","工作区内修改","offline","","3 轮 9 步","","","",""],"path":"/","ready":"complete"}}
+{"ms":14866,"selector":"button","text":"群组","ok":true}
+{"ms":15772,"selector":".dsg-panel button","text":"添加成员","ok":true}
+{"ms":16084,"path":"/dsh-groups/v04","status":200}
+{"ms":16632,"options":"添加成员 · 1d5ca4561e36f85d913cbffccbbccc10\nM61 nonmember · session-f62beb79-71a7-42f9-b157-3e0629348065\nM61 member · session-e2959ff5-8d37-4a46-a83d-23d412960ba8\n取消\n确认"}
+{"ms":16652,"selector":".dsg-dialog button","text":"确认","ok":true}
+{"ms":17027,"path":"/dsh-groups/v04","status":200}
+{"ms":17514,"selector":".dsg-panel button","text":"移除","ok":true}
+{"ms":17862,"path":"/dsh-groups/v04","status":200}
+{"ms":18383,"label":"restart-removed","dom":{"text":"新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n群组\n更多\n工作区\nwork\nM61 member\n刚刚\n更多\n群组\n创建群组\n\n选择群组可打开最新有效普通成员会话。选择“群聊与管理”可留在本页。\n\n1d5ca4561e36f85d913cbffccbbccc10 · 运行中\n群聊与管理\n1d5ca4561e36f85d913cbffccbbccc10 · 群聊室\n\n规范目录内没有合格的普通成员，仍可查看群聊室。\n\n所有者 public-one\n\n所有者 cold-three\n\n所有者 rejoin-four\n\n排队中 · 已完成 · 已完成 · 已发送领取提示\n重试待发送提示\n公开发送\n@ 118f9dd5-2c28-4ae9-9b67-4813a8e84a77 · 118f9dd5-2c28-4ae9-9b67-4813a8e84a77\n私信 · 118f9dd5-2c28-4ae9-9b67-4813a8e84a77 · 118f9dd5-2c28-4ae9-9b67-4813a8e84a77\n发送\n成员\n118f9dd5-2c28-4ae9-9b67-4813a8e84a77 · 管理员\n添加成员\n暂停\n永久删除管理员会话\n删除群组\n目录会话\n118f9dd5-2c28-4ae9-9b67-4813a8e84a77 · 已点亮\nM61 member · 未点亮","buttons":["","","新会话\nCtrl\n+\nAlt\n+\nN","插件","自动化任务","","群组","","更多","","","","","更多","创建群组","1d5ca4561e36f85d913cbffccbbccc10 · 运行中","群聊与管理","重试待发送提示","发送","添加成员","暂停","永久删除管理员会话","删除群组","118f9dd5-2c28-4ae9-9b67-4813a8e84a77 · 已点亮","M61 member · 未点亮"],"path":"/","ready":"complete"}}
+{"ms":18468,"selector":".dsg-panel button","text":"删除群组","ok":true}
+{"ms":19210,"path":"/dsh-groups/v04","status":200}
+{"ms":19341,"selector":".dsg-dialog button","text":"确认","ok":true}
+{"ms":19446,"path":"/dsh-groups/v04","status":200}
+{"ms":20204,"label":"restart-deleted","dom":{"text":"新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n群组\n更多\n工作区\nwork\nM61 member\n刚刚\n更多\n群组\n创建群组\n\n选择群组可打开最新有效普通成员会话。选择“群聊与管理”可留在本页。\n\n1d5ca4561e36f85d913cbffccbbccc10 · 已删除\n\n已清理\n\n目录会话\n\n暂无关联会话","buttons":["","","新会话\nCtrl\n+\nAlt\n+\nN","插件","自动化任务","","群组","","更多","","","","更多","创建群组","1d5ca4561e36f85d913cbffccbbccc10 · 已删除"],"path":"/","ready":"complete"}}
+{"ms":20391,"chromeClosed":29320,"result":[0,null]}
+{"ms":20421,"pid":7324,"code":null,"signal":"SIGTERM","announced":true,"failed":false}
