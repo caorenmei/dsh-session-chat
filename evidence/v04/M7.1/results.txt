@@ -1,4 +1,15 @@
-Windows 10.0.19045.0, Node v25.9.0, npm 11.12.1, npm_config_offline=true, M71_REQUIRE_DSH=1
+>>> git rev-parse HEAD
+5d9956b414d849ad0cc13ca75d0d3b8eb1779639
+exit 0
+>>> node --version
+v25.9.0
+exit 0
+>>> npm --version
+11.12.1
+exit 0
+>>> node tools/release/pack.mjs
+.tmp\v04-m73-qd4AsZ\dsh-groups-plugin-0.4.0.tgz 21b4416d4fa353441eb93b184e52486f41923ffa9dad68e8d652cce681d5e7a4 41 verified files
+exit 0
 >>> npm run build
 
 > @dsh-groups/plugin@0.4.0 build
@@ -16,105 +27,22 @@ Host and Web entries validated (source build)
 @dsh-groups/plugin host disposed
 @dsh-groups/plugin host disposed
 @dsh-groups/plugin host disposed
-✖ private package, entry points, files and one Host patch stay aligned (3.4455ms)
-✔ scripts run this suite and validate both production entries (0.5394ms)
-✔ Host import exposes the production injection contract without globals (65.9805ms)
-✔ assembly awaits setup, resolves only standard on demand and releases resources (2.0978ms)
-✔ unloading during startup prevents late readiness and further registration (0.4086ms)
-✔ failed initializer cancels startup before Cordis disposes the context (0.5322ms)
-✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (3.6419ms)
+✔ private package, entry points, files and one Host patch stay aligned (7.2491ms)
+✔ scripts run this suite and validate both production entries (0.2823ms)
+✔ Host import exposes the production injection contract without globals (41.0534ms)
+✔ assembly awaits setup, resolves only standard on demand and releases resources (1.4404ms)
+✔ unloading during startup prevents late readiness and further registration (0.25ms)
+✔ failed initializer cancels startup before Cordis disposes the context (0.2941ms)
+✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (1.9791ms)
 ℹ tests 7
 ℹ suites 0
-ℹ pass 6
-ℹ fail 1
+ℹ pass 7
+ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 210.1952
-
-✖ failing tests:
-
-test at tests\bootstrap\bootstrap.test.mjs:11:1
-✖ private package, entry points, files and one Host patch stay aligned (3.4455ms)
-  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
-  + actual - expected
-  
-    [
-      'cordis.patch.yml',
-      'src/bootstrap/index.js',
-      'src/bootstrap/assemble.js',
-      'src/client/index.js',
-  +   'src/host/access/associations.js',
-  +   'src/host/access/index.js',
-  +   'src/host/dispatch/commands.js',
-  +   'src/host/dispatch/delivery.js',
-  +   'src/host/dispatch/history.js',
-  +   'src/host/dispatch/index.js',
-  +   'src/host/identity/documents.js',
-  +   'src/host/identity/index.js',
-  +   'src/host/identity/keys.js',
-  +   'src/host/identity/runtime.js',
-  +   'src/host/integration/index.js',
-  +   'src/host/integration/local.js',
-  +   'src/host/integration/ui.js',
-  +   'src/host/integration/work.js',
-  +   'src/host/integration/workflows.js',
-  +   'src/host/lifecycle/index.js',
-  +   'src/host/lifecycle/publication.js',
-  +   'src/host/lifecycle/work.js',
-  +   'src/host/memory/files.js',
-  +   'src/host/memory/index.js',
-  +   'src/host/messaging/delivery.js',
-  +   'src/host/messaging/gate.js',
-  +   'src/host/messaging/index.js',
-  +   'src/host/messaging/ledger.js',
-  +   'src/host/messaging/messages.js',
-  +   'src/host/messaging/queue.js',
-  +   'src/host/runtime/dsh.js',
-  +   'src/host/runtime/index.js',
-  +   'src/host/store/index.js',
-  +   'src/host/store/schema.js',
-  +   'src/host/tools/index.js',
-  +   'packages/contracts/package.json',
-  +   'packages/contracts/index.js',
-  +   'packages/contracts/index.d.ts',
-  +   'packages/contracts/schema.js'
-    ]
-  
-      at TestContext.<anonymous> (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/bootstrap/bootstrap.test.mjs:21:10)
-      at Test.runInAsyncScope (node:async_hooks:226:14)
-      at Test.run (node:internal/test_runner/test:1201:25)
-      at Test.start (node:internal/test_runner/test:1096:17)
-      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
-    generatedMessage: true,
-    code: 'ERR_ASSERTION',
-    actual: [
-      'cordis.patch.yml',                  'src/bootstrap/index.js',
-      'src/bootstrap/assemble.js',         'src/client/index.js',
-      'src/host/access/associations.js',   'src/host/access/index.js',
-      'src/host/dispatch/commands.js',     'src/host/dispatch/delivery.js',
-      'src/host/dispatch/history.js',      'src/host/dispatch/index.js',
-      'src/host/identity/documents.js',    'src/host/identity/index.js',
-      'src/host/identity/keys.js',         'src/host/identity/runtime.js',
-      'src/host/integration/index.js',     'src/host/integration/local.js',
-      'src/host/integration/ui.js',        'src/host/integration/work.js',
-      'src/host/integration/workflows.js', 'src/host/lifecycle/index.js',
-      'src/host/lifecycle/publication.js', 'src/host/lifecycle/work.js',
-      'src/host/memory/files.js',          'src/host/memory/index.js',
-      'src/host/messaging/delivery.js',    'src/host/messaging/gate.js',
-      'src/host/messaging/index.js',       'src/host/messaging/ledger.js',
-      'src/host/messaging/messages.js',    'src/host/messaging/queue.js',
-      'src/host/runtime/dsh.js',           'src/host/runtime/index.js',
-      'src/host/store/index.js',           'src/host/store/schema.js',
-      'src/host/tools/index.js',           'packages/contracts/package.json',
-      'packages/contracts/index.js',       'packages/contracts/index.d.ts',
-      'packages/contracts/schema.js'
-    ],
-    expected: [ 'cordis.patch.yml', 'src/bootstrap/index.js', 'src/bootstrap/assemble.js', 'src/client/index.js' ],
-    operator: 'deepStrictEqual',
-    diff: 'simple'
-  }
-exit 1
+ℹ duration_ms 168.8472
+exit 0
 >>> npm test
 
 > @dsh-groups/plugin@0.4.0 test
@@ -124,125 +52,39 @@ exit 1
 @dsh-groups/plugin host disposed
 @dsh-groups/plugin host disposed
 @dsh-groups/plugin host disposed
-✖ private package, entry points, files and one Host patch stay aligned (3.3264ms)
-✔ scripts run this suite and validate both production entries (0.5173ms)
-✔ Host import exposes the production injection contract without globals (43.6617ms)
-✔ assembly awaits setup, resolves only standard on demand and releases resources (1.46ms)
-✔ unloading during startup prevents late readiness and further registration (0.2784ms)
-✔ failed initializer cancels startup before Cordis disposes the context (0.3423ms)
-✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (2.1262ms)
+✔ private package, entry points, files and one Host patch stay aligned (7.3477ms)
+✔ scripts run this suite and validate both production entries (0.2883ms)
+✔ Host import exposes the production injection contract without globals (43.4754ms)
+✔ assembly awaits setup, resolves only standard on demand and releases resources (1.4614ms)
+✔ unloading during startup prevents late readiness and further registration (0.2478ms)
+✔ failed initializer cancels startup before Cordis disposes the context (0.2966ms)
+✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (2.0114ms)
 ℹ tests 7
 ℹ suites 0
-ℹ pass 6
-ℹ fail 1
+ℹ pass 7
+ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 172.6813
-
-✖ failing tests:
-
-test at tests\bootstrap\bootstrap.test.mjs:11:1
-✖ private package, entry points, files and one Host patch stay aligned (3.3264ms)
-  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
-  + actual - expected
-  
-    [
-      'cordis.patch.yml',
-      'src/bootstrap/index.js',
-      'src/bootstrap/assemble.js',
-      'src/client/index.js',
-  +   'src/host/access/associations.js',
-  +   'src/host/access/index.js',
-  +   'src/host/dispatch/commands.js',
-  +   'src/host/dispatch/delivery.js',
-  +   'src/host/dispatch/history.js',
-  +   'src/host/dispatch/index.js',
-  +   'src/host/identity/documents.js',
-  +   'src/host/identity/index.js',
-  +   'src/host/identity/keys.js',
-  +   'src/host/identity/runtime.js',
-  +   'src/host/integration/index.js',
-  +   'src/host/integration/local.js',
-  +   'src/host/integration/ui.js',
-  +   'src/host/integration/work.js',
-  +   'src/host/integration/workflows.js',
-  +   'src/host/lifecycle/index.js',
-  +   'src/host/lifecycle/publication.js',
-  +   'src/host/lifecycle/work.js',
-  +   'src/host/memory/files.js',
-  +   'src/host/memory/index.js',
-  +   'src/host/messaging/delivery.js',
-  +   'src/host/messaging/gate.js',
-  +   'src/host/messaging/index.js',
-  +   'src/host/messaging/ledger.js',
-  +   'src/host/messaging/messages.js',
-  +   'src/host/messaging/queue.js',
-  +   'src/host/runtime/dsh.js',
-  +   'src/host/runtime/index.js',
-  +   'src/host/store/index.js',
-  +   'src/host/store/schema.js',
-  +   'src/host/tools/index.js',
-  +   'packages/contracts/package.json',
-  +   'packages/contracts/index.js',
-  +   'packages/contracts/index.d.ts',
-  +   'packages/contracts/schema.js'
-    ]
-  
-      at TestContext.<anonymous> (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/bootstrap/bootstrap.test.mjs:21:10)
-      at Test.runInAsyncScope (node:async_hooks:226:14)
-      at Test.run (node:internal/test_runner/test:1201:25)
-      at Test.start (node:internal/test_runner/test:1096:17)
-      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
-    generatedMessage: true,
-    code: 'ERR_ASSERTION',
-    actual: [
-      'cordis.patch.yml',                  'src/bootstrap/index.js',
-      'src/bootstrap/assemble.js',         'src/client/index.js',
-      'src/host/access/associations.js',   'src/host/access/index.js',
-      'src/host/dispatch/commands.js',     'src/host/dispatch/delivery.js',
-      'src/host/dispatch/history.js',      'src/host/dispatch/index.js',
-      'src/host/identity/documents.js',    'src/host/identity/index.js',
-      'src/host/identity/keys.js',         'src/host/identity/runtime.js',
-      'src/host/integration/index.js',     'src/host/integration/local.js',
-      'src/host/integration/ui.js',        'src/host/integration/work.js',
-      'src/host/integration/workflows.js', 'src/host/lifecycle/index.js',
-      'src/host/lifecycle/publication.js', 'src/host/lifecycle/work.js',
-      'src/host/memory/files.js',          'src/host/memory/index.js',
-      'src/host/messaging/delivery.js',    'src/host/messaging/gate.js',
-      'src/host/messaging/index.js',       'src/host/messaging/ledger.js',
-      'src/host/messaging/messages.js',    'src/host/messaging/queue.js',
-      'src/host/runtime/dsh.js',           'src/host/runtime/index.js',
-      'src/host/store/index.js',           'src/host/store/schema.js',
-      'src/host/tools/index.js',           'packages/contracts/package.json',
-      'packages/contracts/index.js',       'packages/contracts/index.d.ts',
-      'packages/contracts/schema.js'
-    ],
-    expected: [ 'cordis.patch.yml', 'src/bootstrap/index.js', 'src/bootstrap/assemble.js', 'src/client/index.js' ],
-    operator: 'deepStrictEqual',
-    diff: 'simple'
-  }
-exit 1
->>> node tools/release/pack.mjs
-.tmp\v04-m71-ReeL3n\dsh-groups-plugin-0.4.0.tgz adb9cb6c0ef95ebfab871f9db8a32df7bc0352afb64b10b6d92be7b4119f6851 41 verified files
+ℹ duration_ms 169.4213
 exit 0
 >>> node --test tests/release/*.test.mjs
-.tmp\v04-m71-n1sS6h\dsh-groups-plugin-0.4.0.tgz adb9cb6c0ef95ebfab871f9db8a32df7bc0352afb64b10b6d92be7b4119f6851 DSH_HOME .tmp\v04-m71-7pygjA
-dsh: initialized profile web at D:\Users\caoren\source\repos\dsh-ai-chat\.tmp\v04-m71-7pygjA\profiles\web
+.tmp\v04-m73-uOVzNa\dsh-groups-plugin-0.4.0.tgz 21b4416d4fa353441eb93b184e52486f41923ffa9dad68e8d652cce681d5e7a4 DSH_HOME .tmp\v04-m73-0Bo3tI
+dsh: initialized profile web at D:\Users\caoren\source\repos\dsh-ai-chat\.tmp\v04-m73-0Bo3tI\profiles\web
 Progress: resolved 0, reused 1, downloaded 0, added 0
 Progress: resolved 1, reused 1, downloaded 0, added 1, done
-Done in 918ms using pnpm v11.28.5
+Done in 798ms using pnpm v11.28.5
 Manager registered @dsh-groups/plugin verified 41 files at node_modules\@dsh-groups\plugin
 DSH 0.4.0-rc.2 offline adapter ready
 Chrome opened Groups panel, owner POST 200 ready no_groups
-Chrome stopped 37360
-DSH stopped 38184 missing file diagnostics false
+Chrome stopped 40344
+DSH stopped 37976 exit null missing file diagnostics false
 Loopback listener closed
-✔ isolated offline DSH manager install and live Web load (10783.3311ms)
-D:\Users\caoren\source\repos\dsh-ai-chat\.tmp\v04-m71-MRqXYO\dsh-groups-plugin-0.4.0.tgz adb9cb6c0ef95ebfab871f9db8a32df7bc0352afb64b10b6d92be7b4119f6851 41 files
-✔ npm pack repeats exactly and both sidecar hashes match (2335.0089ms)
-✔ inventory rejects missing runtime, duplicates and non-product or private files (4.771ms)
-✔ extracted Host, integration, contracts and Web factory load from tar (45.4927ms)
+✔ isolated offline DSH manager install and live Web load (9976.8666ms)
+D:\Users\caoren\source\repos\dsh-ai-chat\.tmp\v04-m73-HfawcC\dsh-groups-plugin-0.4.0.tgz 21b4416d4fa353441eb93b184e52486f41923ffa9dad68e8d652cce681d5e7a4 41 files
+✔ npm pack repeats exactly and both sidecar hashes match (2086.5571ms)
+✔ inventory rejects missing runtime, duplicates and non-product or private files (4.6908ms)
+✔ extracted Host, integration, contracts and Web factory load from tar (41.0218ms)
 ℹ tests 4
 ℹ suites 0
 ℹ pass 4
@@ -250,7 +92,5 @@ D:\Users\caoren\source\repos\dsh-ai-chat\.tmp\v04-m71-MRqXYO\dsh-groups-plugin-0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 10924.4316
-exit 0
->>> DeepSeek Harness.exe tests/release/workflow.cjs (ELECTRON_RUN_AS_NODE=1)
+ℹ duration_ms 10101.2239
 exit 0

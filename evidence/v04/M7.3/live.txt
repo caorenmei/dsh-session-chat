@@ -1,23 +1,23 @@
-current .tmp\v04-m73-EQCOhv\dsh-groups-plugin-0.4.0.tgz adb9cb6c0ef95ebfab871f9db8a32df7bc0352afb64b10b6d92be7b4119f6851
-SIMULATED .tmp\v04-m73-EQCOhv\dsh-groups-plugin-0.4.0-rc.1.tgz f0e88491e8959e051eefe67c9466bbd2566818ab4c446301724e24c0f2e2c2a0
+>>> node tests/release/accept.mjs
+current .tmp\v04-m73-lOTjEF\dsh-groups-plugin-0.4.0.tgz 21b4416d4fa353441eb93b184e52486f41923ffa9dad68e8d652cce681d5e7a4
+SIMULATED .tmp\v04-m73-lOTjEF\dsh-groups-plugin-0.4.0-rc.1.tgz 4e0842beef42001f64ba4773f95cf77a93be5ffe86b1c5ea63e2918dcf88bd54
 synthetic overlapping claims rejected
-clean install .tmp\v04-m73-gmgYt6
+clean install .tmp\v04-m73-5AU1sb
 Progress: resolved 0, reused 1, downloaded 0, added 0
 Progress: resolved 1, reused 1, downloaded 0, added 1, done
-Done in 814ms using pnpm v11.28.5
-dsh: initialized profile web at D:\Users\caoren\source\repos\dsh-ai-chat\.tmp\v04-m73-gmgYt6\profiles\web
+Done in 804ms using pnpm v11.28.5
 manager 0.4.0 selected true 41 installed hashes match
 Progress: resolved 0, reused 1, downloaded 0, added 0
 Progress: resolved 2, reused 2, downloaded 0, added 1, done
-Done in 607ms using pnpm v11.28.5
+Done in 551ms using pnpm v11.28.5
 manager 0.4.0 selected true 41 installed hashes match
 DSH 0.4.0-rc.2 offline adapter ready
 public message and one delivery verified
 Groups panel, POST 200 ready, new Host, empty then created active group and admin
 admin handle true group tools 8
-Chrome stopped 10480
+Chrome stopped 1332
 M73 disposed Groups fibers 1
-DSH stopped 40320 exit 0 missing file diagnostics false
+DSH stopped 40172 exit 0 missing file diagnostics false
 Loopback listener closed
 stopped SQLite, same delivery, queued no duplicate claimed session
 manager 0.4.0 selected true 41 installed hashes match
@@ -27,9 +27,9 @@ Groups panel, POST 200 ready, new Host, same group, revision and admin
 admin handle true group tools 8
 pluginManager.setBundleEnabled @dsh-groups/plugin false
 retained page { status: 405, absent: true, buttons: 24 }
-Chrome stopped 17844
+Chrome stopped 35024
 M73 disposed Groups fibers 0
-DSH stopped 39504 exit 0 missing file diagnostics false
+DSH stopped 40292 exit 0 missing file diagnostics false
 Loopback listener closed
 stopped SQLite, same delivery, queued no duplicate claimed session
 manager 0.4.0 selected false 41 installed hashes match
@@ -40,9 +40,9 @@ Web loaded, Groups entry and panel absent, POST 405
 admin handle false group tools 0
 pluginManager.setBundleEnabled @dsh-groups/plugin true
 retained page { status: 200, absent: false, buttons: 29 }
-Chrome stopped 22104
+Chrome stopped 39332
 M73 disposed Groups fibers 1
-DSH stopped 30044 exit 0 missing file diagnostics false
+DSH stopped 38120 exit 0 missing file diagnostics false
 Loopback listener closed
 stopped SQLite, same delivery, queued no duplicate claimed session
 manager 0.4.0 selected true 41 installed hashes match
@@ -52,19 +52,18 @@ DSH 0.4.0-rc.2 offline adapter ready
 public message and one delivery verified
 Groups panel, POST 200 ready, new Host, same group, revision and admin
 admin handle true group tools 8
-Chrome stopped 38644
+Chrome stopped 40796
 M73 disposed Groups fibers 1
-DSH stopped 24836 exit 0 missing file diagnostics false
+DSH stopped 15540 exit 0 missing file diagnostics false
 Loopback listener closed
 stopped SQLite, same delivery, queued no duplicate claimed session
 manager 0.4.0 selected true 41 installed hashes match
 policy preserved, provisioning off
 isolated home removed
-SIMULATED version cycle .tmp\v04-m73-noo9mN
-dsh: initialized profile web at D:\Users\caoren\source\repos\dsh-ai-chat\.tmp\v04-m73-noo9mN\profiles\web
+SIMULATED version cycle .tmp\v04-m73-LdK3mg
 Progress: resolved 0, reused 1, downloaded 0, added 0
 Progress: resolved 1, reused 1, downloaded 0, added 1, done
-Done in 795ms using pnpm v11.28.5
+Done in 807ms using pnpm v11.28.5
 manager 0.4.0-rc.1 selected true 41 installed hashes match
 Progress: resolved 0, reused 1, downloaded 0, added 0
 Progress: resolved 2, reused 2, downloaded 0, added 1, done
@@ -74,39 +73,42 @@ DSH 0.4.0-rc.2 offline adapter ready
 public message and one delivery verified
 Groups panel, POST 200 ready, new Host, empty then created active group and admin
 admin handle true group tools 8
-Chrome stopped 37936
+Chrome stopped 40584
 M73 disposed Groups fibers 1
-DSH stopped 38288 exit 0 missing file diagnostics false
+DSH stopped 28472 exit 0 missing file diagnostics false
 Loopback listener closed
 stopped SQLite, same delivery, queued no duplicate claimed session
 Progress: resolved 0, reused 1, downloaded 0, added 0
 Progress: resolved 3, reused 3, downloaded 0, added 1, done
-Done in 603ms using pnpm v11.28.5
+Done in 614ms using pnpm v11.28.5
 manager 0.4.0 selected true 41 installed hashes match
 DSH 0.4.0-rc.2 offline adapter ready
 public message and one delivery verified
 Groups panel, POST 200 ready, new Host, same group, revision and admin
 admin handle true group tools 8
-Chrome stopped 39640
+Chrome stopped 38304
 M73 disposed Groups fibers 1
-DSH stopped 35620 exit 0 missing file diagnostics false
+DSH stopped 39192 exit 0 missing file diagnostics false
 Loopback listener closed
 stopped SQLite, same delivery, queued no duplicate claimed session
 manager 0.4.0 selected true 41 installed hashes match
 policy preserved, provisioning off
 Progress: resolved 0, reused 1, downloaded 0, added 0
 Progress: resolved 3, reused 3, downloaded 0, added 1, done
-Done in 576ms using pnpm v11.28.5
+Done in 599ms using pnpm v11.28.5
 manager 0.4.0-rc.1 selected true 41 installed hashes match
 DSH 0.4.0-rc.2 offline adapter ready
 public message and one delivery verified
 Groups panel, POST 200 ready, new Host, same group, revision and admin
 admin handle true group tools 8
-Chrome stopped 34884
+Chrome stopped 31788
 M73 disposed Groups fibers 1
-DSH stopped 38100 exit 0 missing file diagnostics false
+DSH stopped 35732 exit 0 missing file diagnostics false
 Loopback listener closed
 stopped SQLite, same delivery, queued no duplicate claimed session
 manager 0.4.0-rc.1 selected true 41 installed hashes match
 policy preserved, provisioning off
 isolated home removed
+dsh: initialized profile web at D:\Users\caoren\source\repos\dsh-ai-chat\.tmp\v04-m73-5AU1sb\profiles\web
+dsh: initialized profile web at D:\Users\caoren\source\repos\dsh-ai-chat\.tmp\v04-m73-LdK3mg\profiles\web
+exit 0

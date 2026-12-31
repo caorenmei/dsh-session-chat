@@ -1,4 +1,15 @@
-Windows 10.0.19045.0, Node v25.9.0, npm 11.12.1, offline, M71_REQUIRE_DSH=1
+>>> git rev-parse HEAD
+5d9956b414d849ad0cc13ca75d0d3b8eb1779639
+exit 0
+>>> node --version
+v25.9.0
+exit 0
+>>> npm --version
+11.12.1
+exit 0
+>>> node tools/release/pack.mjs
+.tmp\v04-m73-qd4AsZ\dsh-groups-plugin-0.4.0.tgz 21b4416d4fa353441eb93b184e52486f41923ffa9dad68e8d652cce681d5e7a4 41 verified files
+exit 0
 >>> npm run build
 
 > @dsh-groups/plugin@0.4.0 build
@@ -16,13 +27,13 @@ Host and Web entries validated (source build)
 @dsh-groups/plugin host disposed
 @dsh-groups/plugin host disposed
 @dsh-groups/plugin host disposed
-✔ private package, entry points, files and one Host patch stay aligned (11.3795ms)
-✔ scripts run this suite and validate both production entries (0.4355ms)
-✔ Host import exposes the production injection contract without globals (48.6538ms)
-✔ assembly awaits setup, resolves only standard on demand and releases resources (1.4046ms)
-✔ unloading during startup prevents late readiness and further registration (0.3617ms)
-✔ failed initializer cancels startup before Cordis disposes the context (0.3683ms)
-✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (2.0126ms)
+✔ private package, entry points, files and one Host patch stay aligned (7.2491ms)
+✔ scripts run this suite and validate both production entries (0.2823ms)
+✔ Host import exposes the production injection contract without globals (41.0534ms)
+✔ assembly awaits setup, resolves only standard on demand and releases resources (1.4404ms)
+✔ unloading during startup prevents late readiness and further registration (0.25ms)
+✔ failed initializer cancels startup before Cordis disposes the context (0.2941ms)
+✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (1.9791ms)
 ℹ tests 7
 ℹ suites 0
 ℹ pass 7
@@ -30,7 +41,7 @@ Host and Web entries validated (source build)
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 200.8781
+ℹ duration_ms 168.8472
 exit 0
 >>> npm test
 
@@ -41,13 +52,13 @@ exit 0
 @dsh-groups/plugin host disposed
 @dsh-groups/plugin host disposed
 @dsh-groups/plugin host disposed
-✔ private package, entry points, files and one Host patch stay aligned (8.0366ms)
-✔ scripts run this suite and validate both production entries (0.3584ms)
-✔ Host import exposes the production injection contract without globals (43.6535ms)
-✔ assembly awaits setup, resolves only standard on demand and releases resources (1.4274ms)
-✔ unloading during startup prevents late readiness and further registration (0.2522ms)
-✔ failed initializer cancels startup before Cordis disposes the context (0.3141ms)
-✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (2.1781ms)
+✔ private package, entry points, files and one Host patch stay aligned (7.3477ms)
+✔ scripts run this suite and validate both production entries (0.2883ms)
+✔ Host import exposes the production injection contract without globals (43.4754ms)
+✔ assembly awaits setup, resolves only standard on demand and releases resources (1.4614ms)
+✔ unloading during startup prevents late readiness and further registration (0.2478ms)
+✔ failed initializer cancels startup before Cordis disposes the context (0.2966ms)
+✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (2.0114ms)
 ℹ tests 7
 ℹ suites 0
 ℹ pass 7
@@ -55,28 +66,25 @@ exit 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 173.7052
-exit 0
->>> node tools/release/pack.mjs
-.tmp\v04-m73-rj8iJZ\dsh-groups-plugin-0.4.0.tgz adb9cb6c0ef95ebfab871f9db8a32df7bc0352afb64b10b6d92be7b4119f6851 41 verified files
+ℹ duration_ms 169.4213
 exit 0
 >>> node --test tests/release/*.test.mjs
-.tmp\v04-m73-CRkGRQ\dsh-groups-plugin-0.4.0.tgz adb9cb6c0ef95ebfab871f9db8a32df7bc0352afb64b10b6d92be7b4119f6851 DSH_HOME .tmp\v04-m73-MJ4XdI
-dsh: initialized profile web at D:\Users\caoren\source\repos\dsh-ai-chat\.tmp\v04-m73-MJ4XdI\profiles\web
+.tmp\v04-m73-uOVzNa\dsh-groups-plugin-0.4.0.tgz 21b4416d4fa353441eb93b184e52486f41923ffa9dad68e8d652cce681d5e7a4 DSH_HOME .tmp\v04-m73-0Bo3tI
+dsh: initialized profile web at D:\Users\caoren\source\repos\dsh-ai-chat\.tmp\v04-m73-0Bo3tI\profiles\web
 Progress: resolved 0, reused 1, downloaded 0, added 0
 Progress: resolved 1, reused 1, downloaded 0, added 1, done
-Done in 956ms using pnpm v11.28.5
+Done in 798ms using pnpm v11.28.5
 Manager registered @dsh-groups/plugin verified 41 files at node_modules\@dsh-groups\plugin
 DSH 0.4.0-rc.2 offline adapter ready
 Chrome opened Groups panel, owner POST 200 ready no_groups
-Chrome stopped 39892
-DSH stopped 35280 exit null missing file diagnostics false
+Chrome stopped 40344
+DSH stopped 37976 exit null missing file diagnostics false
 Loopback listener closed
-✔ isolated offline DSH manager install and live Web load (11528.6049ms)
-D:\Users\caoren\source\repos\dsh-ai-chat\.tmp\v04-m73-dsa79B\dsh-groups-plugin-0.4.0.tgz adb9cb6c0ef95ebfab871f9db8a32df7bc0352afb64b10b6d92be7b4119f6851 41 files
-✔ npm pack repeats exactly and both sidecar hashes match (2525.6946ms)
-✔ inventory rejects missing runtime, duplicates and non-product or private files (4.1738ms)
-✔ extracted Host, integration, contracts and Web factory load from tar (40.5977ms)
+✔ isolated offline DSH manager install and live Web load (9976.8666ms)
+D:\Users\caoren\source\repos\dsh-ai-chat\.tmp\v04-m73-HfawcC\dsh-groups-plugin-0.4.0.tgz 21b4416d4fa353441eb93b184e52486f41923ffa9dad68e8d652cce681d5e7a4 41 files
+✔ npm pack repeats exactly and both sidecar hashes match (2086.5571ms)
+✔ inventory rejects missing runtime, duplicates and non-product or private files (4.6908ms)
+✔ extracted Host, integration, contracts and Web factory load from tar (41.0218ms)
 ℹ tests 4
 ℹ suites 0
 ℹ pass 4
@@ -84,7 +92,5 @@ D:\Users\caoren\source\repos\dsh-ai-chat\.tmp\v04-m73-dsa79B\dsh-groups-plugin-0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 11675.2044
-exit 0
->>> DeepSeek Harness.exe tests/release/workflow.cjs
+ℹ duration_ms 10101.2239
 exit 0

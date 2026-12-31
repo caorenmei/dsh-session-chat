@@ -21,11 +21,11 @@
   "dshTarget": "0.4.0-rc.2",
   "node": "v25.9.0",
   "artifact": "dsh-groups-plugin-0.4.0-rc.1.tgz",
-  "sha256": "f0e88491e8959e051eefe67c9466bbd2566818ab4c446301724e24c0f2e2c2a0",
+  "sha256": "4e0842beef42001f64ba4773f95cf77a93be5ffe86b1c5ea63e2918dcf88bd54",
   "files": [
     {
       "path": "README.md",
-      "sha256": "a8a339749ca04b9292eb1b64b1a04649146096cfec9443ef0fefcbc8ac21e1b0"
+      "sha256": "1b08dd80be2a13209ca9365239c6820e6b8361d99d0d8d066e696f8c664b21e9"
     },
     {
       "path": "cordis.patch.yml",

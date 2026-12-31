@@ -1,1 +1,3 @@
+>>> "C:\Users\caoren\AppData\Local/Programs/DeepSeek Harness/DeepSeek Harness.exe" tests/release/workflow.cjs
 Workflow YAML parsed. Triggers, read permission and four commands verified locally.
+exit 0

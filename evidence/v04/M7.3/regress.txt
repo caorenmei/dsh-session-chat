@@ -1,21 +1,22 @@
-Fresh archive .tmp\v04-m73-nAKwex\dsh-groups-plugin-0.4.0.tgz adb9cb6c0ef95ebfab871f9db8a32df7bc0352afb64b10b6d92be7b4119f6851
+>>> node tests/release/regress.mjs
+Fresh archive .tmp\v04-m73-gwFi4m\dsh-groups-plugin-0.4.0.tgz 21b4416d4fa353441eb93b184e52486f41923ffa9dad68e8d652cce681d5e7a4
 Groups request failed UNAVAILABLE
 Groups request failed UNAVAILABLE
 Groups request failed UNAVAILABLE
 Groups request failed UNAVAILABLE
 Groups pending wake UNKNOWN_HANDOFF
-✔ default uses current exact ordinary candidates and rejects mixed states (1.7851ms)
-✔ HTTP ownership is authenticated before parsing input (1.0426ms)
-✔ private command, protected lookup, forged input, removal, suspended queues and ambiguous handoff (730.7101ms)
-✔ queue transport sends closed hints only and requires positive receipt (1.0898ms)
-✔ owner multi-target validation precedes every write and wake, including stale bindings (616.9511ms)
-✔ registered replies inherit visibility and owner inbox preserves the original endpoint (870.3694ms)
+✔ default uses current exact ordinary candidates and rejects mixed states (1.7999ms)
+✔ HTTP ownership is authenticated before parsing input (1.1392ms)
+✔ private command, protected lookup, forged input, removal, suspended queues and ambiguous handoff (705.2653ms)
+✔ queue transport sends closed hints only and requires positive receipt (0.7895ms)
+✔ owner multi-target validation precedes every write and wake, including stale bindings (611.6379ms)
+✔ registered replies inherit visibility and owner inbox preserves the original endpoint (855.114ms)
 missing 4 reopens, 3 distinct deliveries, 3 grants, 1 revoked, 2 results
 wrong signed binding 4 reopens, 3 distinct deliveries, 3 grants, 1 revoked, 2 results
 malformed 4 reopens, 3 distinct deliveries, 3 grants, 1 revoked, 2 results
-✔ R2 delayed callback and generation rollover / missing (1333.0892ms)
-✔ R2 delayed callback and generation rollover / wrong signed binding (1127.1069ms)
-✔ R2 delayed callback and generation rollover / malformed (934.1125ms)
+✔ R2 delayed callback and generation rollover / missing (1262.4589ms)
+✔ R2 delayed callback and generation rollover / wrong signed binding (1096.2574ms)
+✔ R2 delayed callback and generation rollover / malformed (918.6908ms)
 ℹ tests 9
 ℹ suites 0
 ℹ pass 9
@@ -23,4 +24,5 @@ malformed 4 reopens, 3 distinct deliveries, 3 grants, 1 revoked, 2 results
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 3609.3091
+ℹ duration_ms 3478.9727
+exit 0
