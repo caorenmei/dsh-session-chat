@@ -110,7 +110,9 @@ for (const file of [...docs,report,'evidence/v04/M7.1/README.md']) {
     } else assert.ok(existsSync(resolve(dirname(file),path)),path)
   }
   assert.doesNotMatch(body,/simulat|upgrade (?:acceptance|pass|verified)|升级验收通过/i)
+  assert.doesNotMatch(body,/(?:尚)?未发布\s*GitHub Release/i,file)
 }
+assert.ok(read(docs[0]).includes('已通过 GitHub Release 发布'))
 assert.ok(read(docs[1]).includes(sha256))
 assert.ok(read(report).includes(sha256) && read(report).includes('](desktop/summary.json)'))
 assert.doesNotMatch(read('README.md'),/\]\((?!https?:)/)
