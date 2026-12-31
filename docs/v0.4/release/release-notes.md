@@ -16,6 +16,7 @@
 - 质量门记录：[`reviews/v04/`](../../../reviews/v04)；Gate 0–4 与本地范围 Gate 5 通过记录、各轮失败/修复证据均保留。
 - M6.1 端到端证据：[`evidence/v04/M6.1/README.md`](../../../evidence/v04/M6.1/README.md)
 - M7.1 构件、离线安装与客户端加载：[`evidence/v04/M7.1/README.md`](../../../evidence/v04/M7.1/README.md)
+- M7.3 发布候选本地安装、重启、管理器禁用/重启用与模拟升级/回滚：[`evidence/v04/M7.3/README.md`](../../../evidence/v04/M7.3/README.md)
 - 用户手册：[`../user/guide.md`](../user/guide.md)
 
 ## 已记录的限制与发布前必须处理
@@ -23,7 +24,7 @@
 - 许可证待所有者选择；未擅自写入 license。
 - GitHub Actions 尚未在 GitHub 实际执行；CI 本地仅做 YAML 语法与脚本校验。
 - 未创建 GitHub 仓库/远端、未发布 release、未上传 npm、未发布任何制品。
-- Desktop 包装层、HMR/热重载、真实账号登录、已安装 profile 的插件禁用/重启用、真实严格沙箱与远端文件系统等价性、真实账号模型 planner 未验证或 blocked。
+- 已安装隔离 Web profile 的管理器禁用/重启用和本地模拟升级/回滚已验证；Desktop 包装层、HMR/热重载、真实账号登录、真实严格沙箱与远端文件系统等价性、真实账号模型 planner 未验证或 blocked。
 - M7.3 的干净安装/升级/回滚/重启与 Gate 6 裁决结果见后续证据与 [`reviews/v04/`](../../../reviews/v04)；在这些通过前不能宣称生产可用。
 - 早期开发构建产生的重叠领取授权不会自动合并；正式发布前需明确升级/清理策略。
 - 数据目录与集群外配置由宿主管理员负责；缺少 `BudgetPolicy` 或必要必须配置时插件 fail-closed。
