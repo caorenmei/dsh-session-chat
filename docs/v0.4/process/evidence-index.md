@@ -26,4 +26,13 @@
 
 - Gate 0：**PASS**，[最终裁决 `G0-r6-review.md`](../../reviews/v04/G0-r6-review.md)。此前五轮 FAIL 与修复证据保留：[初审](../../reviews/v04/G0.md)、[复审](../../reviews/v04/G0-rereview.md)、[R3](../../reviews/v04/G0-final-review.md)、[R4](../../reviews/v04/G0-r4-review.md)、[R5](../../reviews/v04/G0-r5-review.md)。M1 运行时、签名、UI、安装仍未验证。
 - Gate 1：**PASS**（工作树快照），[复审 `G1-rereview.md`](../../reviews/v04/G1-rereview.md)。首次 FAIL 见 [`G1-review.md`](../../reviews/v04/G1-review.md)；G1-1 真实运行时调用链和 G1-2 LF 清单均已关闭。M2.1 可启动；M2.2/M2.3 依赖 M2.1，M2.4 依赖 M2.3。
-- Gate 2–6：按 [`execution-plan.md`](execution-plan.md) 逐门产出。
+- Gate 2：**PASS**，[独立复核报告](../../reviews/v04/G2-review.md)。52 项测试、独立崩溃恢复和组合探针通过；冻结契约未变；M3.1 可启动，M4 等待 Gate 3。
+- Gate 3–6：按 [`execution-plan.md`](execution-plan.md) 逐门产出。
+
+## M2 实现（Gate 2 PASS，2026-12-31，提交 `99c29fd` / 复核 `7b7ed0b`）
+
+- M2.1 标准 Host+Client 骨架：`src/bootstrap/`、`src/client/`、根清单；7/7 测试、隔离 DSH 加载/卸载通过；[证据](../../evidence/v04/M2.1/README.md)。
+- M2.2 SQLite 事务存储、迁移与崩溃恢复：Node 25 与 DSH Node 24 各 13/13 测试，真实子进程崩溃恢复通过；[证据](../../evidence/v04/M2.2/README.md)。
+- M2.3 Ed25519 文件身份：15/15 测试、LF 清单通过；[证据](../../evidence/v04/M2.3/README.md)。
+- M2.4 27 项操作授权与可信只读 `group_self_check`：17/17 测试、LF 清单通过；[证据](../../evidence/v04/M2.4/README.md)。
+- Gate 2：**PASS**，[独立复核报告](../../reviews/v04/G2-review.md)，独立结果 `tests/review/G2-results.txt`。52 项单元测试、崩溃恢复与组合探针通过；生产 DSH 集成、跨服务并发、Desktop/HMR 与浏览器保留仍为后续门条件。**M3.1 可启动；M3.2/M3.3 依赖顺序；M4 等待 Gate 3。**
