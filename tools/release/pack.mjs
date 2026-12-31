@@ -13,7 +13,7 @@ const source = path => read(join(root,path)).replaceAll('\r\n','\n')
 
 export function scratch() {
   mkdirSync(join(root, '.tmp'), {recursive:true})
-  return mkdtempSync(join(root, '.tmp/v04-m71-'))
+  return mkdtempSync(join(root, '.tmp/v04-m73-'))
 }
 
 // Only ship the local modules reached by the bootstrap imports, the classic
@@ -36,7 +36,7 @@ export function inventory(paths) {
   assert.deepEqual([...paths].sort(), [...required].sort(), 'unexpected or missing package files')
 }
 
-export function verifyTree(dir) {
+export function verifyTree(dir, simulated = false) {
   const files = readdirSync(dir,{recursive:true,withFileTypes:true}).filter(d => !d.isDirectory()).map(d => {
     assert.ok(d.isFile())
     return relative(dir,join(d.parentPath,d.name)).split(sep).join('/')
@@ -44,7 +44,9 @@ export function verifyTree(dir) {
   inventory(files)
   return files.map(path => {
     const sha256 = hash(join(dir,path))
-    assert.equal(sha256,createHash('sha256').update(source(path)).digest('hex'),path)
+    const expected = simulated && path === 'package.json'
+      ? JSON.stringify({...pkg,version:'0.4.0-rc.1'},null,2)+'\n' : source(path)
+    assert.equal(sha256,createHash('sha256').update(expected).digest('hex'),path)
     return {path,sha256}
   })
 }

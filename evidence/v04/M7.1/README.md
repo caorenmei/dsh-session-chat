@@ -5,14 +5,14 @@
 | Check | Result | Observed |
 | --- | --- | --- |
 | Source build | PASS | Host and Web entries validated. |
-| Package check and test | BLOCKED | Both ran and failed 1 of 7 cases. [Bootstrap line 21](../../../tests/bootstrap/bootstrap.test.mjs#L21) pins the obsolete four files. Updating the expected inventory requires a change outside the authorized write set. All other cases passed. The scripts and assertions remain intact. |
+| Package check and test | PASS | [Follow-up run](../M7.3/results.txt) passed 7/7 each. The [bootstrap inventory fix](../../../tests/bootstrap/bootstrap.test.mjs#L21) is present in commit 46398b3. The original 6/7 capture remains unchanged. |
 | Offline npm pack | PASS | Repeated identical archive bytes. Preserved private package, root, client and metadata exports, bundle patch and Web registration. The 41 files include 31 Host modules, both bootstrap modules, classic client, four contracts files, patch, README and package metadata. |
 | Inventory and integrity | PASS | npm selection and tar listing matched the local import graph and explicit metadata. Regular files only, hashes compared after extraction. Negative cases include missing modules, extra tests, evidence, spikes, scratch, credentials, traversal and duplicates. This checks file selection, not arbitrary secrets embedded in approved code. |
-| Artifact tests | PASS | 4/4 including extracted modules, classic loader factory and real manager install with live Web load. |
+| Artifact tests | PASS | [Rerun](../M7.3/results.txt) passed 4/4 including the live manager install. The [updated evidence manifest](../M7.3/SHA256SUMS) covers the follow-up. The original M7.1 inventory applies at 46398b3. |
 | Isolated Web | PASS | DSH 0.4.0-rc.2 added the local file and registered the bundle. pnpm 11.28.5 downloaded zero packages. Installed hashes matched all 41 extracted files. Chrome opened Groups and rendered the empty panel. The same-origin owner POST returned 200, ready, no_groups. No missing-file diagnostics. Chrome and Host stopped, loopback connection refused afterward. |
-| GitHub Actions | PARTIAL | [Local YAML parse](yaml.txt) checked triggers, permission and commands. GitHub execution **not run**. The bootstrap mismatch is expected to fail CI. Portable pack tests run even on a prior failure. Live Windows DSH requires local software outside the hosted job. |
+| GitHub Actions | PARTIAL | [Local YAML parse](yaml.txt) checked triggers, permission and commands. Local commands passed in the follow-up. GitHub Actions has not run. |
 | Distribution terms | BLOCKED | License choice pending owner decision. No license added. |
-| M7.3 and Gate 6 | BLOCKED | No GitHub artifact acceptance, upgrade, rollback, restart, disable/enable, Desktop, HMR or real login. [G5 R2](../../../reviews/v04/G5-r2-review.md) requires identifying and safely reconciling legacy overlapping grants before upgrade qualification. |
+| M7.3 and Gate 6 | PARTIAL | [Local candidate acceptance](../M7.3/README.md) covers restart, manager disable/enable and simulated version transitions. GitHub artifact, historical upgrade and legacy grant reconciliation, Desktop, HMR, login and independent Gate 6 remain open. |
 
 ## Artifact and installation
 
