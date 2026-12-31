@@ -1,0 +1,1178 @@
+f7a1a655bb19c2aae67fff3fa019e856ed862b96
+>> node -v
+exit 0
+>> npm.cmd run build
+
+> @dsh-groups/plugin@0.4.0 build
+> node scripts/build.mjs
+
+Host and Web entries validated (source build)
+exit 0
+>> npm.cmd test
+
+> @dsh-groups/plugin@0.4.0 test
+> node --test tests/bootstrap/bootstrap.test.mjs e s t
+
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+✔ private package, entry points, files and one Host patch stay aligned (4.4933ms)
+✔ scripts run this suite and validate both production entries (0.4222ms)
+✔ Host import exposes the production injection contract without globals (45.3839ms)
+✔ assembly awaits setup, resolves only standard on demand and releases resources (1.4809ms)
+✔ unloading during startup prevents late readiness and further registration (0.2509ms)
+✔ failed initializer cancels startup before Cordis disposes the context (0.3001ms)
+✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (2.053ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 170.7157
+exit 0
+>> npm.cmd run check
+
+> @dsh-groups/plugin@0.4.0 check
+> node scripts/build.mjs && node --test tests/bootstrap/bootstrap.test.mjs
+
+Host and Web entries validated (source build)
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+✔ private package, entry points, files and one Host patch stay aligned (3.0352ms)
+✔ scripts run this suite and validate both production entries (0.2883ms)
+✔ Host import exposes the production injection contract without globals (40.6296ms)
+✔ assembly awaits setup, resolves only standard on demand and releases resources (1.5143ms)
+✔ unloading during startup prevents late readiness and further registration (0.2569ms)
+✔ failed initializer cancels startup before Cordis disposes the context (0.3182ms)
+✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (2.1166ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 160.4679
+exit 0
+>> node --test tests/integration/*.test.js tests/client/*.test.mjs tests/e2e/scheduling.test.js
+✔ switch rechecks the entire snapshot, expiry, ordering and channel disposal (8.7694ms)
+✔ contract projections and complete DSH slot lifecycle (4.314ms)
+✔ owner commands, admin protection, scoped public room and rejection (6.202ms)
+✔ paused, rebind, delete confirmation and inaccessible groups (8.5408ms)
+✔ loading, error, localized empty and narrow disclosure (2.9604ms)
+✔ Host newest canonical ordinary member only, no local fallback (3.3023ms)
+✔ lit multi-group confirmation, cancel, selection, view-only navigation (2.473ms)
+✔ unlit multi-group confirmation, cancel, selection, view-only navigation (1.5507ms)
+✔ unknown multi-group confirmation, cancel, selection, view-only navigation (1.7814ms)
+✔ invalidation blocks old callbacks and removes stale content (1.9563ms)
+✔ caller pane, admin, pending, negative identities, no roster or owner data (1.5995ms)
+✔ verified admin lights discovery but never supplies an ordinary default (1.4597ms)
+✔ explicitly invalid confirmations, missing mappings and stale destructive actions (1.3347ms)
+✔ unverified and conflict reasons, completed cleanup and management access (3.1736ms)
+✔ structured mentions stay pinned, private mode requires one endpoint, and failures retain drafts (4.2326ms)
+✔ owner private thread is on demand, scoped to group, absent from article and session pane (3.4524ms)
+Groups pending wake UNAVAILABLE
+✔ rejoin after cold hint, first grant = false (1089.7106ms)
+✔ rejoin after cold hint, first grant = true (1145.1368ms)
+✔ shared busy session / pause (940.2015ms)
+✔ shared busy session / delete (766.0425ms)
+✔ shared busy session / grant (774.509ms)
+✔ shared busy session / ambiguous (714.9275ms)
+✔ offline baseline public, private, pause, rebind and cold recovery (1068.4289ms)
+✔ cold inspection needs explicit local projection, registered ownership and stable header, never an execution caller (5.6672ms)
+✔ file discovery without retained groups isolates malformed names and bounds observation errors (3.2105ms)
+✔ messaging cold FIFO quota 2, lost ACK false (704.8641ms)
+✔ messaging cold FIFO quota 3, lost ACK false (805.5954ms)
+✔ messaging cold FIFO quota 2, lost ACK true (674.9657ms)
+✔ messaging cold FIFO quota 3, lost ACK true (776.8693ms)
+✔ messaging cold backlog advances even when this pass exhausts the head (498.4799ms)
+✔ messaging rate wait preserves FIFO, failed successor reservation rolls back (518.3889ms)
+✔ dispatch cold FIFO quota 2, lost ACK false (557.0928ms)
+✔ dispatch cold FIFO quota 3, lost ACK false (650.0383ms)
+✔ dispatch cold FIFO quota 2, lost ACK true (531.2685ms)
+✔ dispatch cold FIFO quota 3, lost ACK true (632.52ms)
+✔ dispatch cold backlog advances even when this pass exhausts the head (359.838ms)
+✔ dispatch rate wait preserves FIFO, failed successor reservation rolls back (382.7681ms)
+✔ mixed FIFO advances from spent messages to task and spent task to message (681.557ms)
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups pending wake UNKNOWN_HANDOFF
+✔ default uses current exact ordinary candidates and rejects mixed states (1.8723ms)
+✔ HTTP ownership is authenticated before parsing input (1.0336ms)
+✔ private command, protected lookup, forged input, removal, suspended queues and ambiguous handoff (898.6907ms)
+✔ queue transport sends closed hints only and requires positive receipt (0.7917ms)
+✔ owner multi-target validation precedes every write and wake, including stale bindings (884.8073ms)
+✔ registered replies inherit visibility and owner inbox preserves the original endpoint (1062.9594ms)
+Groups restored administrators 0
+@dsh-groups/plugin host disposed
+Groups restored administrators 0
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+✔ unload after Host registration but before ready drains SQLite, route and scoped registrations (102.288ms)
+✔ planner requires explicit bounds and lossless bounded JSON, aborts slow adapter (55.9022ms)
+✔ native turn and grant required, atomic rejection, idempotent batch, partial progress and warned retry (1177.3293ms)
+✔ agent slots, owner CAS and audit, suspension, rejoin and rebind continuity (1325.7294ms)
+✔ local scope checks exact target sandbox, cwd and hard links before publishing (8.8717ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 49
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8093.8762
+exit 0
+>> node --test tests/host/access tests/host/identity tests/host/store tests/host/runtime tests/host/lifecycle tests/host/memory tests/host/messaging tests/host/dispatch tests/host/dispatch/recovery.test.js tests/host/tools
+✔ matrix covers all operations for owner, admin, member, file-only and unknown (14.0428ms)
+✔ owner cannot remove admin, delete another session or repeat completed cleanup (0.2776ms)
+✔ cross-session memory, leave, forged actors and mismatched caller location fail (1.0296ms)
+✔ private endpoints only, no reply to session private, no visibility conversion (0.6705ms)
+✔ paused and pending only permit retained reads and outstanding grant recovery/results (1.3232ms)
+✔ delivery and grant must match current generation and stored references (0.754ms)
+✔ fresh authorization inside write fence, sync check before mutation and no reusable decision (0.8317ms)
+✔ reauthorize target sessions and deny switched transaction actors (0.3944ms)
+✔ M2.2 synchronous callback sees concurrent state and rolls back failed writes (61.2611ms)
+✔ public dispatch requires a stored trigger for this admin, private reply pins original binding (1.5088ms)
+✔ missing targets, extra fields and unverified membership cannot grant (0.3995ms)
+✔ private trigger, concurrent duplicate, exact replay, shared keys and durable receipt (585.1621ms)
+✔ whole plan rejected on bad target, duplicate, bounds, configuration, or planner failure (644.6409ms)
+✔ staged store fault rolls back budget, batch, tasks, receipts and notifications (584.522ms)
+✔ nonadmin, forged inputs, missing authority and trigger substitution cannot plan (580.6407ms)
+✔ budget absence or exhaustion cannot publish even one item (521.3623ms)
+✔ independent outcomes, queued cancellation, warning, linked retry and restart (961.3887ms)
+✔ paused preserves queue and results, blocks new planning, retry and wakes (753.6833ms)
+✔ pending_rebind preserves queue and results, blocks new planning, retry and wakes (869.0991ms)
+✔ revocation and rejoin cannot recover the old recipient generation (1239.5695ms)
+✔ multi-hop public trigger, mixed FIFO, unrelated chain and repeated message attempts (1026.0288ms)
+✔ changed task, ghost, unexpected delivery, wrong binding or chain block reuse (968.5556ms)
+✔ retry keeps immutable memory, charges once, cannot exceed chain delivery limit (677.6499ms)
+✔ unknown binding, missing root and repeated generated IDs leave no partial publication (525.9994ms)
+✔ cancel and claim serialize, owner alone can cancel the queued retry (659.7498ms)
+✔ receipt resolves a lost response after trigger completion, new work needs an outstanding grant (944.1505ms)
+✔ spent messages yield to a task and spent siblings yield to a new message (754.1099ms)
+✔ M6.1 cold notified hint needs a fresh transport ID, never another grant (741.3477ms)
+✔ explicit provisioning, independent Ed25519 verification, restart and external pin (38.2591ms)
+✔ missing, damaged and replaced keys never regenerate or grant, restoration retries (36.9855ms)
+✔ strict wire format, domain and signature mutations (28.2664ms)
+✔ native aliases converge and a replacement at the same path changes identity (15.0411ms)
+✔ runtime-only caller, minimal identity, same cwd discovery and multiple groups (40.7162ms)
+✔ wrong host with identical directory, case, copy, unowned and unresolved never grant (33.9513ms)
+✔ Host record loss, file changes and outages invalidate immediately without repairs (73.4206ms)
+✔ valid signatures cannot override independent Host claims (36.4272ms)
+✔ live pause causes, member archive, confirmed admin absence and pending rebind (46.9472ms)
+✔ fresh rejoin generation rejects delayed removal, isolated replay and whole backup (64.9784ms)
+✔ create guard, interruption, external edit during CAS and partial publication (20.1553ms)
+✔ Host commit refusal and terminal tombstone both block use (28.3443ms)
+✔ DSH resolver refuses unconfirmed hosts, stale handles, unknown ownership and false absence (27.0307ms)
+✔ mid-read edit, session move, Host revision race and disposal withhold results (34.8812ms)
+✔ one writer wins a generation and disposal during publication cannot accept (28.4264ms)
+✔ close before start permanently rejects startup (64.3423ms)
+✔ close during resume drains a late handle and rejects the shared barrier (208.1573ms)
+✔ close after resume but before fence exit prevents readiness (202.1212ms)
+✔ ready instance stays closed across disposal failure and retry (174.643ms)
+✔ owner-only create, closed inputs, mode, correlation, CAS and restart (189.9576ms)
+✔ independent pause causes, ignored late events and no archive deletion (409.9486ms)
+✔ permanent delete fails closed on refused (238.8514ms)
+✔ permanent delete fails closed on unchanged (223.2089ms)
+✔ permanent delete fails closed on foreign (203.8478ms)
+✔ missing alone, contradictory header, live agent and invalid file cannot prove absence (447.6644ms)
+✔ startup distinguishes unknown from permanent absence and reconciles archive (293.0167ms)
+✔ rebind only at original location, publication compensation, exactly one winner (1239.474ms)
+✔ journal recovers interrupted publication across SQLite reopen (662.7522ms)
+✔ external generation invalidated before commit rolls binding back (527.5168ms)
+✔ signed termination precedes release and cleanup, retries survive reopen (536.5613ms)
+✔ member archive and deletion affect only exact generation (775.7008ms)
+✔ command matrix including terminal rejection in new (47.076ms)
+✔ command matrix including terminal rejection in active (380.4316ms)
+✔ command matrix including terminal rejection in paused (496.122ms)
+✔ command matrix including terminal rejection in pending_rebind (423.7416ms)
+✔ command matrix including terminal rejection in deleted (386.0928ms)
+✔ work policy for every state and operation (0.2689ms)
+✔ real access, exact grant recovery and result through pause and pending (994.2071ms)
+✔ remove_member wins before claim and leaves queued work intact (426.5207ms)
+✔ delete_admin_session wins before claim and leaves queued work intact (371.5654ms)
+✔ delete_group wins rebind vs termination at one generation (236.1638ms)
+✔ rebind wins rebind vs termination at one generation (302.5604ms)
+✔ every returned permanent deletion is reconciled for the exact binding (710.085ms)
+✔ restart reconciles member loss and foreign admin restore refuses startup (349.7467ms)
+✔ late SQLite generation change defeats final CAS (216.713ms)
+✔ targeted owner work requires current signed recipient and valid outer fence (320.0341ms)
+✔ claim before removal preserves history while further access is denied (415.876ms)
+✔ unarchive alone cannot clear an owner pause (240.6681ms)
+✔ conflicting file blocks cleanup and stale signed files cannot restore a deleted group (363.0517ms)
+✔ canonical admin and remote self writes, explicit audited owner corrections (810.996ms)
+✔ rejects impersonation, extra fields, outsider, stale lifecycle and invalid identity (406.2762ms)
+✔ absent, empty, BOM and CRLF, fatal UTF-8, nonblank contract and byte bound (637.4376ms)
+✔ one CAS winner, durable revision, external edits and conditional replacement race (722.1133ms)
+✔ scope rejects unreadable, sandbox denial and hard-linked targets without fallback (571.8236ms)
+✔ pending from active preserves read-only memory until rebind (1152.0367ms)
+✔ pending from paused preserves read-only memory until rebind (1364.0536ms)
+✔ revocation retains bytes, rejoin requires explicit correction for old file (932.2092ms)
+✔ terminal cleanup CAS failure, restart, retry, exact replay and no resurrection (704.3523ms)
+✔ verified absence completes deletion directly (451.4321ms)
+✔ scope is pinned to target session and profile even for owner corrections (491.6976ms)
+✔ loss of fence after publication leaves intent and no false success or overwrite (420.7121ms)
+✔ owner routing, public projection and untrusted input (603.9479ms)
+✔ private endpoints, human thread only and zero fan-out reply (675.2298ms)
+✔ public explicit multi-hop and durable concurrent replay (543.2325ms)
+✔ hint-only handoff, concurrent claim, first terminal and unknown (648.6151ms)
+✔ paused retains grant and queue without new activity (646.114ms)
+✔ pending_rebind retains grant and queue without new activity (768.8476ms)
+✔ removal serialized with claim, removal first = true (807.8351ms)
+✔ removal serialized with claim, removal first = false (783.2542ms)
+✔ late SQLite callback failure rolls back receipt, counters, fan-out and hints (521.8171ms)
+✔ no defaults and policy drift cannot create work or prevent existing recovery (593.9465ms)
+✔ atomic budget boundary {"hops":1} (560.7632ms)
+✔ atomic budget boundary {"deliveries":2} (544.8756ms)
+✔ atomic budget boundary {"quota":5} (533.0003ms)
+✔ atomic budget boundary {"rate":1} (526.8195ms)
+✔ no preemption, fresh grant IDs, no charge on failure or recovery (583.3539ms)
+✔ memory read versions match actual M3.3 observations and cannot be replaced (600.4022ms)
+✔ a wrong target context or missing binding file rejects every recipient (406.0982ms)
+✔ missing immutable ancestry blocks all effects including recovery (843.0778ms)
+✔ clock rollover during authorization and exhausted notification quota fail closed (454.1442ms)
+✔ dispatch lookup requires original exact admin route including direct private (493.0189ms)
+✔ stored request comparison spans operations and preserves optional fields (406.5294ms)
+✔ revocation denies even terminal replay and prior private reply receipts (608.8686ms)
+✔ a lost transport response spends one attempt and never resends content (301.2814ms)
+✔ overdrawn stored counter cannot be reset by window rollover or a reply (277.0339ms)
+✔ worker restart recovers the same grant and terminal response without new authority (371.962ms)
+✔ spent public delivery yields after restart, failed handoff = false (454.9709ms)
+✔ spent public delivery yields after restart, failed handoff = true (496.9498ms)
+✔ reply spends last quota before wake, direct advancement waits through pause (471.7698ms)
+✔ rate waits preserve FIFO at exact claim price and full hop and delivery caps (373.9898ms)
+✔ private reply generation must match original inbox on read and replay after reopen (555.207ms)
+✔ unverified prior policy and a failed successor insert cannot retire a head (378.5979ms)
+✔ one startup plan, duplicates collapse, no ready or delete until final resume (3.9682ms)
+✔ conflicting groups or sessions and unsupported presets rejected before acquisition (0.352ms)
+✔ close before start or before the first restore turn prevents all inspection (0.686ms)
+✔ close at acquisition live check (sync) cancels shared startup before ready (0.6668ms)
+✔ close at final live check (sync) cancels shared startup before ready (0.3895ms)
+✔ close at acquisition live check (microtask) cancels shared startup before ready (0.3058ms)
+✔ close at final live check (microtask) cancels shared startup before ready (0.2253ms)
+✔ close during header confirmation stops recovery before resume (0.3782ms)
+✔ close during failed restore rollback preserves both failure and cancellation (0.5107ms)
+✔ close during resume drains late handle, blocks startup and deletion (0.5953ms)
+✔ foreign live blocks restore, rollback releases successful IDs on both sides (0.5354ms)
+✔ resume exception surfaces, cleanup failure retained and retried on unload (0.8447ms)
+✔ foreign replacement even with same id blocks delete and survives cleanup (0.9626ms)
+✔ foreign load during disposal blocks permanent delete (0.5854ms)
+✔ missing is an observation, never delete a later occupant or unmatched pair (0.4779ms)
+✔ unknown read or disappearing handle never proves absence (0.4956ms)
+✔ failed dispose retains handle and never invokes delete (0.4051ms)
+✔ failed delete leaves released record, explicit cold retry serialized exactly once (0.6402ms)
+✔ wrong ids, surviving header and lost response cannot claim success (0.7595ms)
+✔ close interrupts queued and pre-delete work (0.4529ms)
+✔ creation rejects existing sessions, failed registration rolls back, release preserves session (1.0704ms)
+✔ retiring deleted pair allows only a fresh id for the same group (0.3629ms)
+✔ close while creating disposes late handle without publishing an admin (0.2225ms)
+✔ DSH adapter requires exact missing error, standard header and rechecks live after preset resolution (0.6339ms)
+✔ runtime and SQLite (1.8832ms)
+ℹ Node v25.9.0, Electron -, SQLite 3.51.3
+✔ FIFO read-modify-write, drain close, reopen, audit cursor and record isolation (995.3163ms)
+✔ rollback on validation, swallowed constraint and async callbacks, revoke tx (56.8589ms)
+✔ unique sender/request across operations and unique committed object, original retained (73.4544ms)
+✔ exclusive ownership survives contention and releases on close (246.5615ms)
+✔ append-only audit and immutable receipts enforced by SQLite (80.1925ms)
+✔ v1 verified backup, atomic upgrade once (152.5783ms)
+✔ v1 verified backup, failed upgrade preserves v1 (206.7071ms)
+✔ refuse future versions, inconsistent markers, schema drift and corrupt files (462.2416ms)
+✔ damaged synced journal record fails before playback (227.9949ms)
+✔ hard exit commit (190.3699ms)
+ℹ exit=1 signal=null bytes=32768->32768 journal=12824
+✔ hard exit abort (178.942ms)
+ℹ exit=1 signal=null bytes=32768->32768 journal=8720
+✔ hard exit spill (247.0863ms)
+ℹ exit=1 signal=null bytes=32768->8839168 journal=17920
+✔ registered definition projects only own associations and never writes (3.4769ms)
+✔ forged input rejected before lookup, missing, owner or mismatched runtime unavailable (0.7824ms)
+✔ unrelated and missing IDs are identical, discovery failures and malformed answers fail closed (1.3601ms)
+✔ switching callers during evaluation discards the response (0.3749ms)
+✔ real M2.3 signed fixture, overlays, revocation, tombstone and unrelated folder (72.2738ms)
+✔ location resolution failure after caller identification remains unverified (0.2591ms)
+ℹ tests 163
+ℹ suites 0
+ℹ pass 163
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17239.6167
+exit 0
+>> node --test tests/review/G4-independent.mjs tests/review/G4-probes.mjs tests/review/G4-rereview-probes.mjs tests/review/G5-e2e-probes.mjs
+messaging {"b":"i7","fresh":"i15","oldClaim":{"ok":false,"code":"BUDGET_EXCEEDED"},"wake":{"ok":true,"value":{"notified":true,"attempts":1}},"claim":{"ok":true,"value":{"claimId":"i18","access":"first","work":{"message":{"groupId":"g","messageId":"i13","sender":{"kind":"owner"},"requestId":"new","chainId":"i14","scope":{"visibility":"private","recipient":{"kind":"session","sessionId":"b"}},"body":"hello"}}}},"rows":[["i15","claimed"],["i6","succeeded"],["i7","cancelled"]],"quota":[{"limit":5,"used":3},{"limit":5,"used":4}],"hints":[{"deliveryId":"i6","hint":"claim"},{"deliveryId":"i7","hint":"claim"},{"deliveryId":"i15","hint":"claim"}]}
+dispatch {"b":"i7","fresh":"i17","oldClaim":{"ok":false,"code":"BUDGET_EXCEEDED"},"wake":{"ok":true,"value":{"notified":true,"attempts":1}},"claim":{"ok":true,"value":{"claimId":"i21","access":"first","work":{"message":{"groupId":"g","messageId":"i15","sender":{"kind":"owner"},"requestId":"new","chainId":"i16","scope":{"visibility":"private","recipient":{"kind":"session","sessionId":"b"}},"body":"hello"}}}},"rows":[["i17","claimed"],["i6","succeeded"],["i7","cancelled"]],"quota":[{"limit":5,"used":3},{"limit":5,"used":4}],"hints":[{"deliveryId":"i6","hint":"claim"},{"deliveryId":"i7","hint":"claim"},{"deliveryId":"i17","hint":"claim"}]}
+✔ messaging fresh private message after shared public quota runs low (713.299ms)
+✔ dispatch fresh private message after shared public quota runs low (719.1556ms)
+✔ dispatch from retried admin message survives completion without a second plan (722.2294ms)
+M4.1 old then fresh wake/claim [ 'BUDGET_EXCEEDED', 'BUDGET_EXCEEDED', true, true ] pending [] quotas [ { limit: 5, used: 3 }, { limit: 5, used: 5 } ]
+M4.1 after single field fault { parent: 'FORBIDDEN', replyBody: undefined, receipt: false }
+M4.2 old then fresh wake/claim [ 'BUDGET_EXCEEDED', 'BUDGET_EXCEEDED', true, true ] pending [] quotas [ { limit: 5, used: 3 }, { limit: 5, used: 5 } ]
+M4.2 after single field fault { parent: 'FORBIDDEN', replyBody: undefined, receipt: false }
+✔ M4.1 private isolation, routing, race and pending recovery (833.955ms)
+✔ M4.1 exhausted message must not permanently strand a fresh human chain (674.5703ms)
+✔ M4.1 contradictory private author generation must deny history and receipt (895.7345ms)
+✔ M4.2 private isolation, routing, race and pending recovery (759.8146ms)
+✔ M4.2 exhausted message must not permanently strand a fresh human chain (529.1602ms)
+✔ M4.2 contradictory private author generation must deny history and receipt (538.971ms)
+✔ M4.2 invalid last target, competing plans, late retry rollback and terminal isolation (704.4368ms)
+✔ M4.2 missing sibling task blocks recovery, result, replay and publication (346.5604ms)
+✔ messaging ambiguous twice, lone head, unknown identity, FIFO and durable retirement (781.0555ms)
+✔ messaging private history across rejoin, two records disagree with original inbox (939.2623ms)
+✔ dispatch ambiguous twice, lone head, unknown identity, FIFO and durable retirement (763.0367ms)
+✔ dispatch private history across rejoin, two records disagree with original inbox (821.3025ms)
+✔ dispatch spent task retry yields without rewriting unknown or creating a successor (605.7682ms)
+quota old claim BUDGET_EXCEEDED
+quota send drain { accepted: 1, skipped: 0, failures: [] } explicit drain { accepted: 0, skipped: 0, failures: [ 'BUDGET_EXCEEDED' ] } transport calls 2 inbox [ [ 'i11', 'queued' ], [ 'i6', 'cancelled' ] ]
+quota direct guarded wake of successor { ok: false, code: 'FORBIDDEN' }
+rejoin old claim FORBIDDEN
+rejoin send drain { accepted: 1, skipped: 1, failures: [] } explicit drain { accepted: 1, skipped: 1, failures: [] } transport calls 3 inbox [ [ 'i13', 'queued' ], [ 'i6', 'queued' ] ]
+rejoin direct guarded wake of successor { ok: false, code: 'FORBIDDEN' }
+claimed-rejoin old claim FORBIDDEN
+claimed-rejoin send drain { accepted: 1, skipped: 1, failures: [] } explicit drain { accepted: 1, skipped: 1, failures: [] } transport calls 3 inbox [ [ 'i15', 'queued' ], [ 'i6', 'claimed' ] ]
+claimed-rejoin direct guarded wake of successor { ok: false, code: 'FORBIDDEN' }
+recovery { accepted: 0, skipped: 0, failures: [ 'BUDGET_EXCEEDED' ] }
+reprice old claim undefined
+reprice send drain { accepted: 0, skipped: 2, failures: [] } explicit drain { accepted: 0, skipped: 2, failures: [] } transport calls 1 inbox [ [ 'i13', 'queued' ], [ 'i6', 'claimed' ] ]
+reprice direct guarded wake of successor { ok: false, code: 'CLAIM_DENIED' }
+✔ quota (674.4406ms)
+✔ rejoin (985.7735ms)
+✔ claimed-rejoin (946.3407ms)
+✔ reprice (536.0026ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5474.4797
+exit 0
+>> node evidence/v04/M2.2/check.mjs
+node:internal/modules/cjs/loader:1478
+  throw err;
+  ^
+
+Error: Cannot find module 'D:\Users\caoren\source\repos\dsh-ai-chat\e'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v25.9.0
+exit 1
+>> node evidence/v04/M2.3/check.mjs
+node:internal/modules/cjs/loader:1478
+  throw err;
+  ^
+
+Error: Cannot find module 'D:\Users\caoren\source\repos\dsh-ai-chat\e'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v25.9.0
+exit 1
+>> node evidence/v04/M2.4/check.mjs
+node:internal/modules/cjs/loader:1478
+  throw err;
+  ^
+
+Error: Cannot find module 'D:\Users\caoren\source\repos\dsh-ai-chat\e'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v25.9.0
+exit 1
+>> node evidence/v04/M3.2/check.mjs
+node:internal/modules/cjs/loader:1478
+  throw err;
+  ^
+
+Error: Cannot find module 'D:\Users\caoren\source\repos\dsh-ai-chat\e'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v25.9.0
+exit 1
+>> node evidence/v04/M3.3/check.mjs
+node:internal/modules/cjs/loader:1478
+  throw err;
+  ^
+
+Error: Cannot find module 'D:\Users\caoren\source\repos\dsh-ai-chat\e'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v25.9.0
+exit 1
+>> node evidence/v04/M4.1/check.mjs
+node:internal/modules/cjs/loader:1478
+  throw err;
+  ^
+
+Error: Cannot find module 'D:\Users\caoren\source\repos\dsh-ai-chat\e'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v25.9.0
+exit 1
+>> node evidence/v04/M4.2/check.mjs
+node:internal/modules/cjs/loader:1478
+  throw err;
+  ^
+
+Error: Cannot find module 'D:\Users\caoren\source\repos\dsh-ai-chat\e'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v25.9.0
+exit 1
+>> node evidence/v04/M6.1/check.mjs
+node:internal/modules/cjs/loader:1478
+  throw err;
+  ^
+
+Error: Cannot find module 'D:\Users\caoren\source\repos\dsh-ai-chat\e'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v25.9.0
+exit 1
+>> node tests/client/inventory.mjs
+node:internal/modules/cjs/loader:1478
+  throw err;
+  ^
+
+Error: Cannot find module 'D:\Users\caoren\source\repos\dsh-ai-chat\t'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v25.9.0
+exit 1
+>> node tests/review/G5-audit.mjs
+node:internal/modules/cjs/loader:1478
+  throw err;
+  ^
+
+Error: Cannot find module 'D:\Users\caoren\source\repos\dsh-ai-chat\t'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v25.9.0
+exit 1
+>> node tests/e2e/verify.mjs
+node:internal/modules/cjs/loader:1478
+  throw err;
+  ^
+
+Error: Cannot find module 'D:\Users\caoren\source\repos\dsh-ai-chat\t'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v25.9.0
+exit 1
+>> node tests/e2e/verify-e3.mjs
+node:internal/modules/cjs/loader:1478
+  throw err;
+  ^
+
+Error: Cannot find module 'D:\Users\caoren\source\repos\dsh-ai-chat\t'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v25.9.0
+exit 1
+>> node tests/e2e/verify-e3b.mjs
+node:internal/modules/cjs/loader:1478
+  throw err;
+  ^
+
+Error: Cannot find module 'D:\Users\caoren\source\repos\dsh-ai-chat\t'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v25.9.0
+exit 1
+>> node tests/e2e/verify-e4.mjs
+node:internal/modules/cjs/loader:1478
+  throw err;
+  ^
+
+Error: Cannot find module 'D:\Users\caoren\source\repos\dsh-ai-chat\t'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v25.9.0
+exit 1
+>> node tests/e2e/verify-e3.mjs --regression
+PASS isolated Web, native tool calls, rejected plan, replay, partial batch, cancellation, warned linked retry, read sets, audit, suspension, rebind and rejoin
+exit 0
+>> node tests/e2e/verify-e3b.mjs --regression
+PASS Web DOM, 3 rejected sends, 6 closed hints, first claims and terminal results, 3 explicit replies, 3 negative sessions
+exit 0
+Correction: PowerShell splatted scalar paths as first character in single-argument verifier calls above. Rerunning with intact paths.
+>> node evidence/v04/M2.2/check.mjs
+Verified LF and SHA-256 for 8 files
+exit 0
+>> node evidence/v04/M2.3/check.mjs
+Verified LF SHA-256 and Git clean bytes for 12 files
+exit 0
+>> node evidence/v04/M2.4/check.mjs
+Verified LF SHA-256 and Git clean bytes for 21 files
+exit 0
+>> node evidence/v04/M3.2/check.mjs
+20 files verified
+exit 0
+>> node evidence/v04/M3.3/check.mjs
+23 files verified
+exit 0
+>> node evidence/v04/M4.1/check.mjs
+34 files verified
+exit 0
+>> node evidence/v04/M4.2/check.mjs
+42 files verified
+exit 0
+>> node evidence/v04/M6.1/check.mjs
+215 files SHA-256 verified
+exit 0
+>> node tests/client/inventory.mjs
+Historical M5 source and tests at ed0ad150c034725740c6d456abf5d32bb43d5b42
+evidence/v04/M5.1 8 files verified
+evidence/v04/M5.2 8 files verified
+evidence/v04/M5.3 8 files verified
+evidence/v04/M5.4 23 files verified
+Browser sequence verified
+exit 0
+>> node tests/review/G5-audit.mjs
+0.4.0-rc.2 Chrome/159.0.8154.108 78 recorded events
+14407 sessions 1424 809 Groups buttons 1
+15256 panel 1424 809 Groups buttons 1
+16567 narrow 900 980 Groups buttons 0
+17741 empty 1424 809 Groups buttons 1
+19217 rebind 1424 809 Groups buttons 1
+20677 confirm 1424 809 Groups buttons 1
+23939 nonmember 1424 809 Groups buttons 1
+26147 unknown 1424 809 Groups buttons 1
+27651 member 1424 809 Groups buttons 2
+28489 leading 1424 809 Groups buttons 2
+29965 pane 1424 809 Groups buttons 2
+30758 loss 1424 809 Groups buttons 1
+23173 nonmember Harbor followed by click result and expected frame
+25422 unknown Atlas followed by click result and expected frame
+26934 member Atlas followed by click result and expected frame
+Offline evidence checks passed. No live DSH or Chrome launched.
+exit 0
+>> node tests/e2e/verify.mjs
+PASS Web + restart, different administrator, signed membership, 3 claims/results, 4 distinct queue request IDs
+[["c322b6d7-5729-4cb7-ba11-f412c7749eae","1c86534e-f52c-4979-9cdb-694d5cf0bfdb"],["c03f1608-e585-4195-8a8e-69806ce74e43","a248bb81-69d6-48ab-bff1-d797b7c8feef"],["8efb87f7-3f61-4335-b073-96efc5ef69aa","897487db-955d-405b-ba5b-de32204b0f37"],["32b6a6a8-e910-4c73-aa99-8c8cff999743","897487db-955d-405b-ba5b-de32204b0f37"]]
+exit 0
+>> node tests/e2e/verify-e3.mjs
+PASS isolated Web, native tool calls, rejected plan, replay, partial batch, cancellation, warned linked retry, read sets, audit, suspension, rebind and rejoin
+exit 0
+>> node tests/e2e/verify-e3b.mjs
+PASS Web DOM, 3 rejected sends, 6 closed hints, first claims and terminal results, 3 explicit replies, 3 negative sessions
+exit 0
+>> node tests/e2e/verify-e4.mjs
+PASS cold discovery, orphan, multi-group defaults, exact targets, cancel, expiry, busy, archive and poll loss
+PASS Cordis restart and retained page reload, route withdrawal, foreign collision, Host reapply and two releases
+exit 0
+>> node --test ../G5-final-grant.mjs
+initial first
+healthy { accepted: 0, skipped: 1, failures: [] }
+inspect { ok: false, code: 'UNAVAILABLE' }
+missing { accepted: 0, skipped: 1, failures: [] }
+second null restored {
+  ok: true,
+  value: { claimId: 'i9', access: 'recovered', work: { message: [Object] } }
+} statuses [ [ 'h', 'queued' ], [ 'g', 'claimed' ] ]
+✔ unverified current grant must still serialize shared session (557.2648ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 695.5303
+exit 0
+>> node --test ../G5-final-grant.mjs
+initial first
+healthy { accepted: 0, skipped: 1, failures: [] }
+inspect { ok: false, code: 'UNAVAILABLE' }
+missing { accepted: 0, skipped: 1, failures: [] }
+second null restored {
+  ok: true,
+  value: { claimId: 'i9', access: 'recovered', work: { message: [Object] } }
+} statuses [ [ 'h', 'queued' ], [ 'g', 'claimed' ] ]
+initial first
+healthy { accepted: 0, skipped: 1, failures: [] }
+inspect { ok: false, code: 'INVALID_TARGET' }
+missing { accepted: 1, skipped: 0, failures: [] }
+second {
+  ok: true,
+  value: { claimId: 'i16', access: 'first', work: { message: [Object] } }
+} restored {
+  ok: true,
+  value: { claimId: 'i9', access: 'recovered', work: { message: [Object] } }
+} statuses [ [ 'h', 'claimed' ], [ 'g', 'claimed' ] ]
+initial first
+healthy { accepted: 0, skipped: 1, failures: [] }
+inspect { ok: false, code: 'UNAVAILABLE' }
+missing { accepted: 0, skipped: 1, failures: [] }
+second null restored {
+  ok: true,
+  value: { claimId: 'i9', access: 'recovered', work: { message: [Object] } }
+} statuses [ [ 'h', 'queued' ], [ 'g', 'claimed' ] ]
+✔ unverified current grant group.json (561.17ms)
+✖ unverified current grant b-61.json (567.867ms)
+✔ unverified current grant discovery.json (517.3486ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1791.0034
+
+✖ failing tests:
+
+test at ..\G5-final-grant.mjs:6:64
+✖ unverified current grant b-61.json (567.867ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G5-final-grant.mjs:31:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit 1
+>> node --test ../G5-final-grant.mjs
+initial first
+healthy { accepted: 0, skipped: 1, failures: [] }
+inspect { ok: false, code: 'UNAVAILABLE' }
+missing { accepted: 0, skipped: 1, failures: [] }
+second null restored {
+  ok: true,
+  value: { claimId: 'i9', access: 'recovered', work: { message: [Object] } }
+} statuses [ [ 'h', 'queued' ], [ 'g', 'claimed' ] ]
+reopened group.json undefined null
+initial first
+healthy { accepted: 0, skipped: 1, failures: [] }
+inspect { ok: false, code: 'INVALID_TARGET' }
+missing { accepted: 1, skipped: 0, failures: [] }
+second {
+  ok: true,
+  value: { claimId: 'i16', access: 'first', work: { message: [Object] } }
+} restored {
+  ok: true,
+  value: { claimId: 'i9', access: 'recovered', work: { message: [Object] } }
+} statuses [ [ 'h', 'claimed' ], [ 'g', 'claimed' ] ]
+reopened b-61.json undefined undefined
+initial first
+healthy { accepted: 0, skipped: 1, failures: [] }
+inspect { ok: false, code: 'UNAVAILABLE' }
+missing { accepted: 0, skipped: 1, failures: [] }
+second null restored {
+  ok: true,
+  value: { claimId: 'i9', access: 'recovered', work: { message: [Object] } }
+} statuses [ [ 'h', 'queued' ], [ 'g', 'claimed' ] ]
+reopened discovery.json undefined null
+✔ unverified current grant group.json (505.8904ms)
+✖ unverified current grant b-61.json (562.6505ms)
+✔ unverified current grant discovery.json (521.7216ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1737.7983
+
+✖ failing tests:
+
+test at ..\G5-final-grant.mjs:6:64
+✖ unverified current grant b-61.json (562.6505ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G5-final-grant.mjs:36:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit 1
+>> node --test ../G5-final-grant.mjs
+initial first
+healthy { accepted: 0, skipped: 1, failures: [] }
+inspect { ok: false, code: 'UNAVAILABLE' }
+missing { accepted: 0, skipped: 1, failures: [] }
+second null restored {
+  ok: true,
+  value: { claimId: 'i9', access: 'recovered', work: { message: [Object] } }
+} statuses [ [ 'h', 'queued' ], [ 'g', 'claimed' ] ]
+reopened group.json recovered null
+initial first
+healthy { accepted: 0, skipped: 1, failures: [] }
+inspect { ok: false, code: 'INVALID_TARGET' }
+missing { accepted: 1, skipped: 0, failures: [] }
+second {
+  ok: true,
+  value: { claimId: 'i16', access: 'first', work: { message: [Object] } }
+} restored {
+  ok: true,
+  value: { claimId: 'i9', access: 'recovered', work: { message: [Object] } }
+} statuses [ [ 'h', 'claimed' ], [ 'g', 'claimed' ] ]
+reopened b-61.json recovered recovered
+initial first
+healthy { accepted: 0, skipped: 1, failures: [] }
+inspect { ok: false, code: 'UNAVAILABLE' }
+missing { accepted: 0, skipped: 1, failures: [] }
+second null restored {
+  ok: true,
+  value: { claimId: 'i9', access: 'recovered', work: { message: [Object] } }
+} statuses [ [ 'h', 'queued' ], [ 'g', 'claimed' ] ]
+reopened discovery.json recovered null
+✔ unverified current grant group.json (644.9167ms)
+✖ unverified current grant b-61.json (539.8605ms)
+✔ unverified current grant discovery.json (492.3914ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1824.491
+
+✖ failing tests:
+
+test at ..\G5-final-grant.mjs:6:64
+✖ unverified current grant b-61.json (539.8605ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G5-final-grant.mjs:38:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit 1
+e3/e3 165 events e3 false
+14 initial 6690 可组合的基础设施之上，共同探索智能上限。欢迎大家用 DeepSeek Harness 将想法变成现实，与社区一起丰富插件生态。  继续 undefined
+18 empty 8287  更多 群组 创建群组  选择群组可打开最新有效普通成员会话。选择“群聊与管理”可留在本页。  还没有群组  目录会话  暂无关联会话 undefined
+24 created 10135 b-4507-b649-76c596f00af4 · 已点亮 M61 nonmember · 未点亮 M61 member · 未点亮 undefined
+30 members 11986 b-4507-b649-76c596f00af4 · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+33 turn   7 
+35 turn   7 
+36 turn   7 
+37 turn   7 
+38 turn   7 
+39 plan invalid   
+40 turn   7 
+42 plan split   
+43 turn   7 
+44 turn   7 
+45 turn   7 
+46 turn   7 
+47 turn   7 
+49 turn   7 
+50 turn   7 
+51 turn   7 
+52 turn   7 
+53 turn   7 
+55 turn   7 
+56 turn   7 
+57 turn   7 
+58 turn   7 
+59 turn   7 
+60 turn   7 
+61 turn   7 
+62 turn   7 
+66 progress 21337 话 删除群组 目录会话 offline done · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+76 audit 24914 话 删除群组 目录会话 offline done · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+79 warning 25893 8-4f7b-83b2-ed9c7a614fa4  即使没有收到结果，重新执行也可能重复外部操作。确认接受此风险后继续。  取消 确认 undefined
+81 turn   7 
+83 turn   7 
+84 turn   7 
+85 turn   7 
+86 turn   7 
+92 retried 33210 话 删除群组 目录会话 offline done · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+94 [
+  [ 'succeeded', undefined, [ [Object] ] ],
+  [ 'cancelled', undefined, [] ],
+  [ 'succeeded', 'fb5c6039-d578-4f7b-83b2-ed9c7a614fa4', [ [Object] ] ],
+  [ 'succeeded', undefined, [ [Object], [Object] ] ],
+  [ 'failed', undefined, [ [Object] ] ]
+]
+97 member-memory 34395 话 删除群组 目录会话 offline done · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+100 member-correction 35377 话 删除群组 目录会话 offline done · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+106 paused 37212 话 删除群组 目录会话 offline done · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+116 pending 40838 member · 成员 新建并绑定管理员 删除群组 目录会话 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+125 rebound 43575 f-4f1b-b34f-8293cb997a61 · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+127 turn   7 
+129 turn   7 
+130 turn   7 
+131 turn   7 
+133 turn   7 
+134 turn   7 
+139 continued 49820 话 删除群组 目录会话 offline done · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+149 turn   7 
+151 turn   7 
+153 turn   7 
+154 turn   7 
+155 turn   7 
+158 rejoined 58043 话 删除群组 目录会话 offline done · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+163 deleted 59918 理”可留在本页。  9719636ff6e87f9ace48db7559ee1612 · 已删除  已清理  目录会话  暂无关联会话 undefined
+e3b/e3b 145 events e3b false
+15 initial 7036 可组合的基础设施之上，共同探索智能上限。欢迎大家用 DeepSeek Harness 将想法变成现实，与社区一起丰富插件生态。  继续 undefined
+19 empty 8851  更多 群组 创建群组  选择群组可打开最新有效普通成员会话。选择“群聊与管理”可留在本页。  还没有群组  目录会话  暂无关联会话 undefined
+24 created 10672 群组  正在加载群组…  选择群组可打开最新有效普通成员会话。选择“群聊与管理”可留在本页。  还没有群组  目录会话  暂无关联会话 undefined
+31 members 12486 740307a · 已点亮 M61 second · 未点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+52 admin-reply 17280 ne done · 已点亮 M61 second · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+53 multi 17393 ne done · 已点亮 M61 second · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+74 member-reply 21957 ne done · 已点亮 M61 second · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+79 stale 24184 ne done · 已点亮 M61 second · 未点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+83 409
+87 409
+91 409
+101 private-error 29556 ne done · 已点亮 M61 second · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+132 owner-inbox 37748 ne done · 已点亮 M61 second · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+135 public-only 38714 ne done · 已点亮 M61 second · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+139 admin-filtered 40937 ffline 4 轮 17 步 群组 群组  4890e39e387bbc9b738742f9e9f2a93f · 管理员 · 运行中 undefined
+143 outsider-filtered 43122 ffline done  20:13 发消息或创建任务, / 调用指令, @ 文件或对话 工作区内修改 offline 1 轮 4 步 undefined
+e4/e3/e3 168 events e3 false
+14 initial 7087 可组合的基础设施之上，共同探索智能上限。欢迎大家用 DeepSeek Harness 将想法变成现实，与社区一起丰富插件生态。  继续 undefined
+18 empty 8721  更多 群组 创建群组  选择群组可打开最新有效普通成员会话。选择“群聊与管理”可留在本页。  还没有群组  目录会话  暂无关联会话 undefined
+24 created 10555 2-48d8-b7d8-2a7e8a9a4641 · 已点亮 M61 nonmember · 未点亮 M61 member · 未点亮 undefined
+30 members 12419 2-48d8-b7d8-2a7e8a9a4641 · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+32 turn   8 
+34 turn   8 
+35 turn   8 
+36 turn   8 
+37 turn   8 
+38 plan invalid   
+39 turn   8 
+41 plan split   
+42 turn   8 
+43 turn   8 
+44 turn   8 
+45 turn   8 
+46 turn   8 
+48 turn   8 
+49 turn   8 
+50 turn   8 
+51 turn   8 
+52 turn   8 
+54 turn   8 
+55 turn   8 
+56 turn   8 
+57 turn   8 
+58 turn   8 
+59 turn   8 
+60 turn   8 
+61 turn   8 
+65 progress 22261 话 删除群组 目录会话 offline done · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+74 audit 25831 话 删除群组 目录会话 offline done · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+78 warning 26789 1-4ea6-b620-1f973325b9b2  即使没有收到结果，重新执行也可能重复外部操作。确认接受此风险后继续。  取消 确认 undefined
+80 turn   8 
+82 turn   8 
+83 turn   8 
+84 turn   8 
+85 turn   8 
+91 retried 34114 话 删除群组 目录会话 offline done · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+93 [
+  [ 'succeeded', undefined, [ [Object], [Object] ] ],
+  [ 'failed', undefined, [ [Object] ] ],
+  [ 'succeeded', undefined, [ [Object] ] ],
+  [ 'succeeded', 'aae030f2-a641-4ea6-b620-1f973325b9b2', [ [Object] ] ],
+  [ 'cancelled', undefined, [] ]
+]
+96 member-memory 35251 话 删除群组 目录会话 offline done · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+100 member-correction 36206 话 删除群组 目录会话 offline done · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+106 paused 38013 话 删除群组 目录会话 offline done · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+116 pending 41601 member · 成员 新建并绑定管理员 删除群组 目录会话 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+125 rebound 44295 a-42d0-afd8-947deb624bbc · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+127 turn   8 
+129 turn   8 
+130 turn   8 
+131 turn   8 
+133 turn   8 
+134 turn   8 
+139 continued 50519 话 删除群组 目录会话 offline done · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+152 turn   8 
+154 turn   8 
+155 turn   8 
+157 turn   8 
+158 turn   8 
+161 rejoined 60428 话 删除群组 目录会话 offline done · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+166 deleted 62284 理”可留在本页。  b686b2293bb989b86d06b9cf53db4ac7 · 已删除  已清理  目录会话  暂无关联会话 undefined
+e4/e3b/e3b 145 events e3b false
+15 initial 6840 可组合的基础设施之上，共同探索智能上限。欢迎大家用 DeepSeek Harness 将想法变成现实，与社区一起丰富插件生态。  继续 undefined
+19 empty 8451  更多 群组 创建群组  选择群组可打开最新有效普通成员会话。选择“群聊与管理”可留在本页。  还没有群组  目录会话  暂无关联会话 undefined
+24 created 10281 群组  正在加载群组…  选择群组可打开最新有效普通成员会话。选择“群聊与管理”可留在本页。  还没有群组  目录会话  暂无关联会话 undefined
+31 members 12137 08ca7a5 · 已点亮 M61 second · 未点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+52 admin-reply 16898 ne done · 已点亮 M61 second · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+53 multi 16995 ne done · 已点亮 M61 second · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+74 member-reply 21218 ne done · 已点亮 M61 second · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+78 stale 22384 ne done · 已点亮 M61 second · 未点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+82 409
+86 409
+90 409
+100 private-error 27741 ne done · 已点亮 M61 second · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+130 owner-inbox 35062 ne done · 已点亮 M61 second · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+132 public-only 36043 ne done · 已点亮 M61 second · 已点亮 M61 nonmember · 未点亮 M61 member · 已点亮 undefined
+138 admin-filtered 38214 ffline 4 轮 17 步 群组 群组  db09b8e232445cfcf407c2100c51534b · 管理员 · 运行中 undefined
+143 outsider-filtered 40369 ffline done  20:28 发消息或创建任务, / 调用指令, @ 文件或对话 工作区内修改 offline 1 轮 4 步 undefined
+e4/e4seed 35 events e4seed false
+18 initial 6758 可组合的基础设施之上，共同探索智能上限。欢迎大家用 DeepSeek Harness 将想法变成现实，与社区一起丰富插件生态。  继续 []
+e4/e4cold 117 events e4cold false
+11 initial 6923  更多 探索未至之境 预览版 work 标准模式 描述你想要构建的内容, / 调用指令, @ 文件或对话 工作区内修改 offline []
+16 idle   8 
+17 file-only 8809 9f · 未知 3 M61 second · 已点亮 ?3 M61 nonmember · 未知 3 M61 member · 已点亮 []
+22 directory 12078 f · 未点亮 2 M61 second · 已点亮 2 M61 nonmember · 未点亮 2 M61 member · 已点亮 []
+23 cancel 12649  非成员 · 运行中  仅切换查看。未点亮会话不会获得群权限，不会入群或发送消息。  取消 确认 2 M61 member · 已点亮 []
+24 unchanged 13218 f · 未点亮 2 M61 second · 已点亮 2 M61 nonmember · 未点亮 2 M61 member · 已点亮 []
+28 outsider 16098 ffline done  20:26 发消息或创建任务, / 调用指令, @ 文件或对话 工作区内修改 offline 1 轮 1 步 []
+31 expired 21471 f · 未点亮 2 M61 second · 已点亮 2 M61 nonmember · 未点亮 2 M61 member · 已点亮 []
+32 multiple 22043 c19fecf7da3171698a · 成员 · 运行中  仅切换查看。未点亮会话不会获得群权限，不会入群或发送消息。  取消 确认 []
+36 confirmed 24918 ffline done  20:26 发消息或创建任务, / 调用指令, @ 文件或对话 工作区内修改 offline 1 轮 1 步 []
+39 opened-second 28265 ffline done  20:26 发消息或创建任务, / 调用指令, @ 文件或对话 工作区内修改 offline 1 轮 1 步 []
+40 latest 28843  offline 1 轮 1 步 群组 群组  dc1fe4b29a566ac19fecf7da3171698a · 成员 · 运行中 [["dsg-pane","session-eca77971-7dbd-4a33-a078-597680332222",null]]
+46 archived 32316 M61 nonmember 刚刚 2 M61 member 刚刚 更多 探索未至之境 预览版 选择工作区 标准模式 选择一个工作区开始 []
+57 revoked-dialog 40196 f · 未点亮 2 M61 second · 未点亮 2 M61 nonmember · 未点亮 2 M61 member · 已点亮 []
+64 before-loss 46569  offline 1 轮 1 步 群组 群组  dc1fe4b29a566ac19fecf7da3171698a · 成员 · 运行中 [["dsg-pane","session-eca77971-7dbd-4a33-a078-597680332222",null]]
+69 after-loss 50225 ffline done  20:26 发消息或创建任务, / 调用指令, @ 文件或对话 工作区内修改 offline 1 轮 1 步 []
+74 empty-default 54526 f · 未点亮 2 M61 second · 未点亮 2 M61 nonmember · 未点亮 2 M61 member · 已点亮 []
+77 busy 55416 f · 未点亮 2 M61 second · 未点亮 2 M61 nonmember · 未点亮 2 M61 member · 已点亮 []
+90 retained 66350 f · 未点亮 2 M61 second · 未点亮 2 M61 nonmember · 未点亮 2 M61 member · 已点亮 []
+96 reconnected 72648 f · 未点亮 2 M61 second · 未点亮 2 M61 nonmember · 未点亮 2 M61 member · 已点亮 []
+98 released    true
+99 dispose   0 
+101 405
+102 disposed 75264 ffline done  20:26 发消息或创建任务, / 调用指令, @ 文件或对话 工作区内修改 offline 1 轮 1 步 []
+104 collision  true  
+108 reload   8 
+111 reloaded 79237 ffline done  20:26 发消息或创建任务, / 调用指令, @ 文件或对话 工作区内修改 offline 1 轮 1 步 []
+113 released    true
+114 dispose   0 
+>> staged packages/contracts
+v25.9.0
+>> node generate.js --check
+exit 0
+>> node --test
+✔ generated declarations match registry (1.5149ms)
+✔ closed identity documents and exact Host locators (0.8341ms)
+✔ canonical UTF-8 bytes cover protected header and payload independently of key order (1.0445ms)
+✔ unknown is never none, verified or a pending admin (0.1743ms)
+✔ only verified permanent absence can enter pending, archive pauses (0.2945ms)
+✔ owner group-mode creation and rebind require new admin and original directory (0.3753ms)
+✔ terminal group deletion retains sessions and binds both tombstones (0.307ms)
+✔ runtime caller stays outside every model argument (0.468ms)
+✔ sender key, delivery authorization and first terminal result are unique (0.8227ms)
+✔ message recipients, wake privacy and budget limits (0.5851ms)
+✔ batch commits require all task, delivery and notification links (0.5399ms)
+✔ self-check, icon, pane and switch disclose only closed fields (0.535ms)
+✔ default is newest verified ordinary member in canonical directory or room empty state (0.3521ms)
+✔ same key reuses only matching content, including dispatch replay (0.4686ms)
+✔ charges cannot replace human root, reset counters or raise ceilings (0.2085ms)
+✔ room entries exclude private data and internal calls (0.0989ms)
+✔ paused and pending retain existing results without admitting new work (0.641ms)
+✔ manual retries need a linked earlier attempt and separate delivery (0.2373ms)
+✔ P1/P2 private replies return only to owner and cannot create a delivery (1.4205ms)
+✔ OwnerSend private target is one exact session, never the owner or a second destination (0.3763ms)
+✔ public routing validates every live target and reserves empty mentions for admin (0.239ms)
+✔ R0-R4 retry snapshot preserves exact binding, chain, session and new receipt ownership (0.5521ms)
+✔ retry is owner-confirmed, charged and atomic, never a revoked grant, success or cycle (1.5061ms)
+✔ U1 same-group lifecycle must agree, paused and pending retain verified ordinary members (0.277ms)
+✔ P3/P4 message and room attribution require a distinct parent for sessions (0.162ms)
+✔ I1 all C0, DEL and C1 controls are invalid inside identifiers (0.1085ms)
+✔ automatic work requires explicit matching Host policy, time and exact costs (0.4429ms)
+✔ claim wins only while active and bound, recovery reuses original grant without new work (0.4284ms)
+✔ memory distinguishes unused, checked absent and versioned empty files (0.0953ms)
+✔ pause causes, failed rebind and late cleanup cannot reactivate a group (0.1937ms)
+✔ private claim recovery discloses only the addressed message to its exact endpoint (0.281ms)
+✔ dispatch requires exact live admin, every bound target and matching policy charge (0.4893ms)
+✔ RR-1 human messages have no parent and automatic answers never mint a root (1.1861ms)
+✔ RR-1 HostChain joins every public hop to the stored root and exact parent (0.726ms)
+✔ RR-2 retries verify unique source author, chain, request and exact endpoint (1.3648ms)
+✔ RR-2 first reads bind author to budget, recovery binds stored path without policy (1.0106ms)
+✔ RR-1/RR-2 dispatch, batch retries, task reads and wakes share the pinned chain (1.4521ms)
+✔ R3-1 dispatch, wake, first claim, recovery and retry use the final trigger endpoint (2.3818ms)
+✔ R3-1 retry matches the recorded trigger binding and permits other mentioned recipients (0.8505ms)
+✔ R3-2 message and batch retries join all root, middle and leaf deliveries by ID (3.7501ms)
+✔ R3-2 dispatch, wake and both claim modes reject group or chain changes at every hop (2.0935ms)
+✔ R4-1 either failed endpoint requires explicit multi-mention (0.8085ms)
+✔ R4-1 supplied snapshots enforce one endpoint on wake, first read, recovery and earlier hops (1.3093ms)
+✔ R4-2 one binding per session on both task choices across all reuse branches (1.8055ms)
+✔ R4-1 dispatch checks every supplied ancestor before inserting the batch (0.3772ms)
+✔ R4-2 partial progress, independent batches, reserved IDs and sibling source integrity (1.3918ms)
+✔ R4-1/R4-2 successor attempts keep the original route for messages and batches (0.9083ms)
+✔ R4-2 wake, reads and result submission join supplied siblings and outstanding grant (0.7082ms)
+✔ R5-1 private owner reply uses the stored original delivery and grant binding (0.5963ms)
+✔ R5-2 recovery and result reuse the stored message or task grant (1.6347ms)
+✔ R5-2 first claim requires a fresh ID even when another delivery holds the grant (0.299ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 175.5014
+exit 0
+>> node tests/e2e/verify.mjs --e3-baseline
+PASS Web + restart, different administrator, signed membership, 3 claims/results, 4 distinct queue request IDs
+[["1ca4ded8-8908-4627-a4e3-9c30402d14da","5e61b0dd-8f08-48ee-b034-46b14495f81b"],["7b77ce5f-a282-4316-b7cf-177bac8bd1de","ff5b37ea-f733-4ce3-bd22-1fd864ed702f"],["91af4c2f-93b8-4e90-b3df-c5905fc734de","aa75eee3-c9e2-45f5-a039-072435038059"],["b0c5fd96-56ec-4051-b12a-c8d9b11ec056","aa75eee3-c9e2-45f5-a039-072435038059"]]
+exit 0
