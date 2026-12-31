@@ -1,0 +1,132 @@
+npm run build
+
+> @dsh-groups/plugin@0.4.0 build
+> node scripts/build.mjs
+
+Host and Web entries validated (source build)
+exit 0
+npm test
+
+> @dsh-groups/plugin@0.4.0 test
+> node --test tests/bootstrap/bootstrap.test.mjs
+
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+✔ private package, entry points, files and one Host patch stay aligned (3.1048ms)
+✔ scripts run this suite and validate both production entries (0.2818ms)
+✔ Host import exposes the production injection contract without globals (39.0703ms)
+✔ assembly awaits setup, resolves only standard on demand and releases resources (1.4946ms)
+✔ unloading during startup prevents late readiness and further registration (0.2558ms)
+✔ failed initializer cancels startup before Cordis disposes the context (0.302ms)
+✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (1.7908ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.194
+exit 0
+npm run check
+
+> @dsh-groups/plugin@0.4.0 check
+> node scripts/build.mjs && node --test tests/bootstrap/bootstrap.test.mjs
+
+Host and Web entries validated (source build)
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+✔ private package, entry points, files and one Host patch stay aligned (3.173ms)
+✔ scripts run this suite and validate both production entries (0.3847ms)
+✔ Host import exposes the production injection contract without globals (39.4761ms)
+✔ assembly awaits setup, resolves only standard on demand and releases resources (1.4543ms)
+✔ unloading during startup prevents late readiness and further registration (0.2812ms)
+✔ failed initializer cancels startup before Cordis disposes the context (0.3953ms)
+✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (1.9853ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 167.39
+exit 0
+
+node --test tests/integration/live.test.js tests/integration/drain.test.js tests/e2e/scheduling.test.js
+Groups pending wake UNAVAILABLE
+✔ rejoin after cold hint, first grant = false (1190.8341ms)
+✔ rejoin after cold hint, first grant = true (1164.3572ms)
+✔ shared busy session / pause (958.7479ms)
+✔ shared busy session / delete (975.9207ms)
+✔ shared busy session / grant (1036.1755ms)
+✔ shared busy session / ambiguous (951.873ms)
+✔ offline baseline public, private, pause, rebind and cold recovery (1288.0221ms)
+✔ messaging cold FIFO quota 2, lost ACK false (751.5275ms)
+✔ messaging cold FIFO quota 3, lost ACK false (839.756ms)
+✔ messaging cold FIFO quota 2, lost ACK true (677.992ms)
+✔ messaging cold FIFO quota 3, lost ACK true (789.9041ms)
+✔ messaging cold backlog advances even when this pass exhausts the head (611.841ms)
+✔ messaging rate wait preserves FIFO, failed successor reservation rolls back (668.0366ms)
+✔ dispatch cold FIFO quota 2, lost ACK false (714.0287ms)
+✔ dispatch cold FIFO quota 3, lost ACK false (851.8192ms)
+✔ dispatch cold FIFO quota 2, lost ACK true (652.9341ms)
+✔ dispatch cold FIFO quota 3, lost ACK true (792.9989ms)
+✔ dispatch cold backlog advances even when this pass exhausts the head (504.0613ms)
+✔ dispatch rate wait preserves FIFO, failed successor reservation rolls back (526.1484ms)
+✔ mixed FIFO advances from spent messages to task and spent task to message (768.644ms)
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups pending wake UNKNOWN_HANDOFF
+✔ default uses current exact ordinary candidates and rejects mixed states (1.7454ms)
+✔ HTTP ownership is authenticated before parsing input (1.0213ms)
+✔ private command, protected lookup, forged input, removal, suspended queues and ambiguous handoff (928.1211ms)
+✔ queue transport sends closed hints only and requires positive receipt (0.8065ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9344.9991
+exit 0
+
+node --test tests/review/G5-e2e-probes.mjs
+quota old claim BUDGET_EXCEEDED
+quota send drain { accepted: 1, skipped: 0, failures: [] } explicit drain { accepted: 0, skipped: 0, failures: [ 'BUDGET_EXCEEDED' ] } transport calls 2 inbox [ [ 'i11', 'queued' ], [ 'i6', 'cancelled' ] ]
+quota direct guarded wake of successor { ok: false, code: 'FORBIDDEN' }
+rejoin old claim FORBIDDEN
+rejoin send drain { accepted: 1, skipped: 1, failures: [] } explicit drain { accepted: 1, skipped: 1, failures: [] } transport calls 3 inbox [ [ 'i13', 'queued' ], [ 'i6', 'queued' ] ]
+rejoin direct guarded wake of successor { ok: false, code: 'FORBIDDEN' }
+claimed-rejoin old claim FORBIDDEN
+claimed-rejoin send drain { accepted: 1, skipped: 1, failures: [] } explicit drain { accepted: 1, skipped: 1, failures: [] } transport calls 3 inbox [ [ 'i15', 'queued' ], [ 'i6', 'claimed' ] ]
+claimed-rejoin direct guarded wake of successor { ok: false, code: 'FORBIDDEN' }
+recovery { accepted: 0, skipped: 0, failures: [ 'BUDGET_EXCEEDED' ] }
+reprice old claim undefined
+reprice send drain { accepted: 0, skipped: 2, failures: [] } explicit drain { accepted: 0, skipped: 2, failures: [] } transport calls 1 inbox [ [ 'i13', 'queued' ], [ 'i6', 'claimed' ] ]
+reprice direct guarded wake of successor { ok: false, code: 'CLAIM_DENIED' }
+✔ quota (420.9113ms)
+✔ rejoin (535.6482ms)
+✔ claimed-rejoin (526.0607ms)
+✔ reprice (351.6278ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1985.677
+exit 0
+
+node tests/e2e/verify.mjs
+PASS Web + restart, different administrator, signed membership, 3 claims/results, 4 distinct queue request IDs
+[["c322b6d7-5729-4cb7-ba11-f412c7749eae","1c86534e-f52c-4979-9cdb-694d5cf0bfdb"],["c03f1608-e585-4195-8a8e-69806ce74e43","a248bb81-69d6-48ab-bff1-d797b7c8feef"],["8efb87f7-3f61-4335-b073-96efc5ef69aa","897487db-955d-405b-ba5b-de32204b0f37"],["32b6a6a8-e910-4c73-aa99-8c8cff999743","897487db-955d-405b-ba5b-de32204b0f37"]]
+exit 0

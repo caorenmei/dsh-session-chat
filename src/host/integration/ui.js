@@ -133,8 +133,8 @@ export async function command(s,c) {
     await lifecycle.command(owner,input)
   }
   if (['send','resume','rebind','wake'].includes(c.type)) {
-    const failures = await drain(s,c.type === 'wake',groupId)
-    if (c.type === 'wake') check(!failures.length)
+    const {accepted,failures} = await drain(s,c.type === 'wake',groupId)
+    if (c.type === 'wake') check(accepted > 0 && !failures.length)
     if (failures.length) console.warn('Groups pending wake',failures.join(','))
   }
 }

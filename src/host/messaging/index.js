@@ -1,7 +1,8 @@
+import { wakeMethods } from './queue.js'
 import { randomUUID } from 'node:crypto'
 import { context } from './gate.js'
 import { publish, room, visible } from './messages.js'
-import { claim, notify, result, recordRead } from './delivery.js'
+import { claim, load, result, recordRead } from './delivery.js'
 import { bucket, checked, Denied, requireFact, rows } from './ledger.js'
 
 export function createMessaging({ lifecycle, profileId, caller, sessionCaller, targetExec,
@@ -44,8 +45,7 @@ export function createMessaging({ lifecycle, profileId, caller, sessionCaller, t
       return c.run(tx => rows(tx, 'outbox').filter(o => o.status === 'pending' &&
         tx.get(bucket('inbox'), o.wake.deliveryId)?.groupId === groupId).map(o => o.wake.deliveryId))
     }),
-    wake: (exec, revision, groupId, deliveryId) => execute(exec, revision, groupId,
-      c => notify(c, checked('DeliveryId', deliveryId, 'INVALID_INPUT'), transport)),
+    ...wakeMethods(delivery, transport, load),
     recordRead(exec, revision, groupId, claimId, versions) {
       const copy = structuredClone(versions)
       return execute(exec, revision, groupId, c => recordRead(c, checked('ClaimId', claimId), copy))

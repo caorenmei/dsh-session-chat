@@ -112,7 +112,7 @@ export async function initialize(ctx,bootstrap) {
     const service = { run, ports, owner, memory, lifecycle, store, api }
     register(ctx,defineTool,service,sessions)
     await run(async () => {
-      const failures = await drain(service,true)
+      const {failures} = await drain(service,true)
       if (failures.length) console.warn('Groups unresolved startup hints',failures.length)
     })
     signal.throwIfAborted()

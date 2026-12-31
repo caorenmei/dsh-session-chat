@@ -1,3 +1,4 @@
+import { currentBinding } from '../lifecycle/work.js'
 import { is, tools } from '../../../packages/contracts/index.js'
 import { registerSelfCheck } from '../tools/index.js'
 import { check } from '../identity/keys.js'
@@ -13,26 +14,100 @@ export function transport(ctx, signal) {
   }
 }
 
-// One bounded pass after commit or explicit recovery. Never await model completion.
+// Advisory scan only. The service FIFO covers this pass, including the
+// bounded queue handoff. Every reservation rechecks authority and ordering.
 export async function drain({ store, lifecycle, api, owner }, recover = false, onlyGroup) {
-  const work = await store.transaction(tx => tx.scan('messaging.inbox').map(r => ({
-    ...r.value, hint:tx.get('messaging.outbox',r.id)
-  })))
-  const occupied = new Set(work.filter(w => w.status === 'claimed').map(w => w.recipient.sessionId))
-  const notified = work.filter(w => w.status === 'queued' && w.hint?.status === 'notified')
-  const failures = []
-  for (const {groupId,deliveryId,recipient,hint,status} of [...notified,...work.filter(w => w.hint?.status === 'pending')]) {
-    if (status !== 'queued' || occupied.has(recipient.sessionId)) continue
-    const retry = hint.status === 'notified'
-    if (retry) occupied.add(recipient.sessionId)
-    if (onlyGroup && onlyGroup !== groupId || retry && !recover) continue
-    const row = await lifecycle.snapshot(groupId)
-    if (row.record.state !== 'active') continue
-    const result = await (retry ? api.recoverWake : api.wake)(owner,row.revision,groupId,deliveryId)
-    if (result.ok && result.value.notified) occupied.add(recipient.sessionId)
-    else failures.push(result.code ?? 'UNKNOWN_HANDOFF')
+  const work = await store.transaction(tx => tx.scan('messaging.inbox')
+    .map(r => r.value).filter(w => w.status === 'claimed' || w.status === 'queued' &&
+      (!onlyGroup || onlyGroup === w.groupId || tx.get('messaging.outbox',w.deliveryId)?.attempts)))
+  const rows = new Map(), occupied = new Set(), queue = [], spent = []
+  const report = { accepted:0, skipped:0, failures:[] }
+  for (const {groupId,deliveryId,recipient,status} of work) {
+    const {sessionId,bindingId} = recipient
+    const selected = !onlyGroup || onlyGroup === groupId
+    if (!rows.has(groupId)) rows.set(groupId,await lifecycle.snapshot(groupId))
+    const row = rows.get(groupId)
+    if (currentBinding(row,sessionId)?.bindingId !== bindingId ||
+        status === 'queued' && row.record.state !== 'active') {
+      if (selected) report.skipped++
+      continue
+    }
+    const args = [owner,row.revision,groupId,deliveryId]
+    const facts = await api.inspectDelivery(...args)
+    if (!facts.ok) {
+      // A transient verification failure is not evidence that a grant ended.
+      if (status === 'claimed' && facts.code === 'UNAVAILABLE') occupied.add(sessionId)
+      if (selected) report.failures.push(facts.code)
+      continue
+    }
+    if (facts.value.claimed) {
+      occupied.add(sessionId)
+      if (selected) report.skipped++
+    } else if (facts.value.spent) {
+      if (selected) spent.push(deliveryId)
+    } else queue.push({ ...facts.value, sessionId, deliveryId, selected, args })
   }
-  return failures
+
+  // Outstanding handoffs (including lost acknowledgements) precede new
+  // work across groups. Store scan order is by ID, not insertion order.
+  queue.sort((a,b) => b.attempted - a.attempted ||
+    a.afterMessage - b.afterMessage || a.ordinal - b.ordinal)
+  const handoffs = new Map()
+  for (const candidate of queue) {
+    const {sessionId,selected,attempted,notified,args} = candidate
+    if (occupied.has(sessionId)) {
+      if (selected) report.skipped++
+      continue
+    }
+    // Earlier wakes in this pass may have spent the last claim capacity
+    // (including via a sibling on the same chain). Recheck before blocking.
+    const prior = handoffs.get(sessionId)
+    if (prior) {
+      const current = await api.inspectDelivery(...prior.args)
+      if (!current.value?.spent) {
+        occupied.add(sessionId)
+        if (selected) report.skipped++
+        continue
+      }
+      handoffs.delete(sessionId)
+      if (prior.selected) spent.push(prior.deliveryId)
+    }
+    if (attempted) handoffs.set(sessionId,candidate)
+    if (!selected) continue
+    if (notified && !recover) {
+      report.skipped++
+      continue
+    }
+    const result = await (notified ? api.recoverWake : api.pumpWake)(...args)
+    if (result.ok && result.value.notified) report.accepted++
+    else report.failures.push(result.code ?? 'UNKNOWN_HANDOFF')
+    // A thrown transport can have enqueued a turn before losing its ACK.
+    if (result.ok || result.code === 'UNAVAILABLE') handoffs.set(sessionId,candidate)
+  }
+  // Only advance() in a successful successor transaction can retire these.
+  if (spent.length) await store.transaction(tx => {
+    for (const id of spent) if (!tx.get('messaging.retirements',id))
+      report.failures.push('BUDGET_EXCEEDED')
+  })
+  return report
+}
+
+// A queued callback can outlive a pause. Another group may have acquired
+// this session meanwhile. The service FIFO holds through the actual claim.
+async function canClaim({store,lifecycle,api,owner}, sessionId, deliveryId) {
+  const others = await store.transaction(tx => {
+    const item = tx.get('messaging.inbox',deliveryId)
+    if (item?.status !== 'queued') return [] // grant recovery has its own guard
+    return tx.scan('messaging.inbox').map(r => r.value).filter(w =>
+      w.status === 'claimed' && w.groupId !== item.groupId && w.recipient.sessionId === sessionId)
+  })
+  for (const other of others) {
+    const row = await lifecycle.snapshot(other.groupId)
+    if (currentBinding(row,sessionId)?.bindingId !== other.recipient.bindingId) continue
+    const facts = await api.inspectDelivery(owner,row.revision,other.groupId,other.deliveryId)
+    if (facts.code === 'UNAVAILABLE' || facts.value?.claimed) return false
+  }
+  return true
 }
 
 export function register(ctx, defineTool, service, sessions) {
@@ -69,6 +144,7 @@ export function register(ctx, defineTool, service, sessions) {
               if (item?.recipient.sessionId === actor.sessionId) return item.groupId
             })
             if (!id) return deny
+            if (method === 'claim' && !await canClaim(service,actor.sessionId,args.deliveryId)) return deny
             const row = await lifecycle.snapshot(id)
             if (!row) return deny
             const result = method === 'reply' ? await api.reply(exec,row.revision,args)

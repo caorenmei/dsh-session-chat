@@ -1,5 +1,11 @@
 # M4.1 implementation evidence
 
+## Gate 5 scheduler follow-up · 2026-12-31
+
+The shared queue now handles owner inspection, priced wake and cold recovery for both loaders. Repeated scheduler attempts must leave the first-claim price available. Standalone pending wake retains Gate 4 pricing. Only the guarded successor transaction can retire a spent predecessor. [Messaging, dispatch and recovery](scheduler-results.txt) passed 48/48 on Node 25.9.0. [Drain tests and probe outcomes](../M6.1/README.md) include rollback, suspension and rollover. Gate 5 awaits re-review.
+
+## Historical module evidence
+
 Gate 4 awaits independent re-review. Scope covers UC-08/09 and the suspension and removal boundaries of UC-07/12/13. See [API and invariants](../../../src/host/messaging/README.md) and [captured output](results.txt).
 
 Run from the repository root with Node built-ins.

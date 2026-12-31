@@ -1,5 +1,11 @@
 # M4.2 implementation evidence
 
+## Gate 5 scheduler follow-up · 2026-12-31
+
+Dispatch supplies its mixed history loader and event writer to the shared guarded wake methods. The scheduler reads eligibility without spending. A funded reservation still checks FIFO, writes retirements and task events atomically, and charges before handoff. [Combined fixture and unchanged G4 probes](scheduler-results.txt) passed 47/47 and 16/16 on Node 25.9.0. Run the listed G4 commands in a staged copy to contain probe scratch directories. [Mixed drain and restart coverage](../M6.1/README.md) retains the outstanding sibling. Gate 5 awaits re-review.
+
+## Historical module evidence
+
 **Gate 4 pending independent re-review.** UC-10 and related UC-07/08/09/12/13 boundaries. See [API and integration](../../../src/host/dispatch/README.md) and [captured run](results.txt).
 
 From the repository root on Windows with Node 25.9.0, using built-ins only, run

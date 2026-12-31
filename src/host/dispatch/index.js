@@ -1,9 +1,10 @@
+import { wakeMethods } from '../messaging/queue.js'
 import { createMessaging } from '../messaging/index.js'
 import { context } from '../messaging/gate.js'
 import { checked, Denied, requireFact } from '../messaging/ledger.js'
 import { cancel, dispatch, retry } from './commands.js'
-import { loadBatch } from './history.js'
-import { claim, notify, recordRead, result } from './delivery.js'
+import { event, load, loadBatch } from './history.js'
+import { claim, recordRead, result } from './delivery.js'
 
 export function createDispatch(options) {
   const ports = { ...options, policy: structuredClone(options.policy) }
@@ -39,8 +40,7 @@ export function createDispatch(options) {
       requireFact(!c.self)
       return c.run(tx => loadBatch(tx, groupId, checked('BatchId', batchId)).progress)
     }),
-    wake: delivery('DeliveryId', (c, id) => notify(c, id, ports.transport)),
-    recoverWake: delivery('DeliveryId', (c, id) => notify(c, id, ports.transport, true)),
+    ...wakeMethods(delivery, ports.transport, load, event),
     claim: delivery('ClaimInput', claim),
     result: delivery('ResultInput', result),
     recordRead(exec, revision, groupId, claimId, versions) {

@@ -1,5 +1,17 @@
 # M6.1 · Host and live Web integration
 
+## Gate 5 E1 and E2 correction · 2026-12-31
+
+**Pending independent re-review.** E3, E4, Desktop and live disposal remain open. The Web captures and original dispatch patch below describe the earlier M6.1 implementation. The new results are offline.
+
+- [Before](scheduler-before.txt) and [after](scheduler-results.txt) run the unchanged G5 probes. Both rejoin cases now reach the successor on send. A later explicit wake reaches that same new delivery. Old claims are forbidden. A wake with no accepted transport fails. The probes log observations. [Host scenarios](../../../tests/e2e/scheduling.test.js) assert delivery IDs, delayed claims and results, repeated reopen, paused and deleted groups, busy queue mode and lost acknowledgment.
+- The Host checks the current binding and verifies live authority and source history. A recoverable grant still serializes the session during suspension. The registered claim tool also checks other groups under the service FIFO. Revoked history remains intact. Startup and owner wake share the same bounded pass.
+- [Drain tests](../../../tests/integration/drain.test.js) cover both APIs. At quota 2 a new independent wake retires the spent head in its reservation transaction. A first wake still costs one unit, so the successor also lacks two units for a subsequent claim. At quota 3 a second automatic wake would consume the claim margin. It returns BUDGET_EXCEEDED without charging. The original claim succeeds and the next item waits for its result. The probe prints undefined for the successful claim's absent error code.
+- Node 25.9.0 on Windows. [Results](scheduler-results.txt) include offline npm build, test and check (7/7 bootstrap), 24/24 integration and in-process end-to-end checks, 4/4 reviewer observations and verification of the **saved** Web logs. [Host suites](../M4.1/scheduler-results.txt) passed 48/48. [Combined fixture and G4 probes](../M4.2/scheduler-results.txt) passed 47/47 and 16/16 with overlap. Reproduce using the commands in each log in an ignored staged copy with the same relative layout, package metadata, pnpm-workspace.yaml, scripts, source, contracts and tests. The G4 probes create sibling scratch directories. Run saved-log verification at the repository root.
+- No network or new browser run. Queue acceptance, runtime and session calls use doubles with real Host modules and SQLite reopen. The service FIFO covers cooperating Host operations. A model can already be running when authority changes. Queuing cannot stop external effects or prove execution after a lost acknowledgment. No automatic timeout of grants. A lone exhausted item can remain unresolved until an independent successor arrives. A cold exact-price item needs the existing hint to reach a claimant.
+
+## Historical M6.1 baseline
+
 Implementation evidence only. The local Web slice runs against the installed DSH 0.4.0-rc.2 and headless Chrome. Gate 5 remains open for independent review. PASS below applies only to the named checks.
 
 ## Results

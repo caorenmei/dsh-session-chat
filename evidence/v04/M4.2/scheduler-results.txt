@@ -1,0 +1,90 @@
+node --test --test-reporter=spec tests/host/dispatch evidence/v04/M4.2/messaging.mjs
+✔ owner routing, public projection and untrusted input (546.5163ms)
+✔ private endpoints, human thread only and zero fan-out reply (630.2812ms)
+✔ public explicit multi-hop and durable concurrent replay (510.9403ms)
+✔ hint-only handoff, concurrent claim, first terminal and unknown (578.1827ms)
+✔ paused retains grant and queue without new activity (605.7742ms)
+✔ pending_rebind retains grant and queue without new activity (689.9339ms)
+✔ removal serialized with claim, removal first = true (758.1346ms)
+✔ removal serialized with claim, removal first = false (700.8845ms)
+✔ late SQLite callback failure rolls back receipt, counters, fan-out and hints (409.927ms)
+✔ no defaults and policy drift cannot create work or prevent existing recovery (600.083ms)
+✔ atomic budget boundary {"hops":1} (534.7406ms)
+✔ atomic budget boundary {"deliveries":2} (542.9139ms)
+✔ atomic budget boundary {"quota":5} (506.9933ms)
+✔ atomic budget boundary {"rate":1} (556.0292ms)
+✔ no preemption, fresh grant IDs, no charge on failure or recovery (585.9759ms)
+✔ memory read versions match actual M3.3 observations and cannot be replaced (656.903ms)
+✔ a wrong target context or missing binding file rejects every recipient (456.8761ms)
+✔ missing immutable ancestry blocks all effects including recovery (535.0906ms)
+✔ clock rollover during authorization and exhausted notification quota fail closed (521.0006ms)
+✔ dispatch lookup requires original exact admin route including direct private (616.2876ms)
+✔ stored request comparison spans operations and preserves optional fields (511.616ms)
+✔ revocation denies even terminal replay and prior private reply receipts (816.9488ms)
+✔ a lost transport response spends one attempt and never resends content (419.5019ms)
+✔ overdrawn stored counter cannot be reset by window rollover or a reply (371.6209ms)
+✔ worker restart recovers the same grant and terminal response without new authority (449.9076ms)
+✔ spent public delivery yields after restart, failed handoff = false (496.061ms)
+✔ spent public delivery yields after restart, failed handoff = true (576.4716ms)
+✔ reply spends last quota before wake, direct advancement waits through pause (668.23ms)
+✔ rate waits preserve FIFO at exact claim price and full hop and delivery caps (662.079ms)
+✔ private reply generation must match original inbox on read and replay after reopen (823.7599ms)
+✔ unverified prior policy and a failed successor insert cannot retire a head (562.0264ms)
+✔ private trigger, concurrent duplicate, exact replay, shared keys and durable receipt (566.2536ms)
+✔ whole plan rejected on bad target, duplicate, bounds, configuration, or planner failure (588.1729ms)
+✔ staged store fault rolls back budget, batch, tasks, receipts and notifications (510.3497ms)
+✔ nonadmin, forged inputs, missing authority and trigger substitution cannot plan (554.6883ms)
+✔ budget absence or exhaustion cannot publish even one item (467.001ms)
+✔ independent outcomes, queued cancellation, warning, linked retry and restart (950.7325ms)
+✔ paused preserves queue and results, blocks new planning, retry and wakes (706.0608ms)
+✔ pending_rebind preserves queue and results, blocks new planning, retry and wakes (770.3692ms)
+✔ revocation and rejoin cannot recover the old recipient generation (1201.5779ms)
+✔ multi-hop public trigger, mixed FIFO, unrelated chain and repeated message attempts (1015.2255ms)
+✔ changed task, ghost, unexpected delivery, wrong binding or chain block reuse (939.3903ms)
+✔ retry keeps immutable memory, charges once, cannot exceed chain delivery limit (721.0209ms)
+✔ unknown binding, missing root and repeated generated IDs leave no partial publication (557.3979ms)
+✔ cancel and claim serialize, owner alone can cancel the queued retry (693.4409ms)
+✔ receipt resolves a lost response after trigger completion, new work needs an outstanding grant (615.0496ms)
+✔ spent messages yield to a task and spent siblings yield to a new message (845.1635ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18069.5601
+exit 0
+
+node --test tests/review/G4-independent.mjs tests/review/G4-probes.mjs tests/review/G4-rereview-probes.mjs
+messaging {"b":"i7","fresh":"i15","oldClaim":{"ok":false,"code":"BUDGET_EXCEEDED"},"wake":{"ok":true,"value":{"notified":true,"attempts":1}},"claim":{"ok":true,"value":{"claimId":"i18","access":"first","work":{"message":{"groupId":"g","messageId":"i13","sender":{"kind":"owner"},"requestId":"new","chainId":"i14","scope":{"visibility":"private","recipient":{"kind":"session","sessionId":"b"}},"body":"hello"}}}},"rows":[["i15","claimed"],["i6","succeeded"],["i7","cancelled"]],"quota":[{"limit":5,"used":3},{"limit":5,"used":4}],"hints":[{"deliveryId":"i6","hint":"claim"},{"deliveryId":"i7","hint":"claim"},{"deliveryId":"i15","hint":"claim"}]}
+dispatch {"b":"i7","fresh":"i17","oldClaim":{"ok":false,"code":"BUDGET_EXCEEDED"},"wake":{"ok":true,"value":{"notified":true,"attempts":1}},"claim":{"ok":true,"value":{"claimId":"i21","access":"first","work":{"message":{"groupId":"g","messageId":"i15","sender":{"kind":"owner"},"requestId":"new","chainId":"i16","scope":{"visibility":"private","recipient":{"kind":"session","sessionId":"b"}},"body":"hello"}}}},"rows":[["i17","claimed"],["i6","succeeded"],["i7","cancelled"]],"quota":[{"limit":5,"used":3},{"limit":5,"used":4}],"hints":[{"deliveryId":"i6","hint":"claim"},{"deliveryId":"i7","hint":"claim"},{"deliveryId":"i17","hint":"claim"}]}
+✔ messaging fresh private message after shared public quota runs low (730.325ms)
+✔ dispatch fresh private message after shared public quota runs low (742.3317ms)
+✔ dispatch from retried admin message survives completion without a second plan (690.7162ms)
+M4.1 old then fresh wake/claim [ 'BUDGET_EXCEEDED', 'BUDGET_EXCEEDED', true, true ] pending [] quotas [ { limit: 5, used: 3 }, { limit: 5, used: 5 } ]
+M4.1 after single field fault { parent: 'FORBIDDEN', replyBody: undefined, receipt: false }
+M4.2 old then fresh wake/claim [ 'BUDGET_EXCEEDED', 'BUDGET_EXCEEDED', true, true ] pending [] quotas [ { limit: 5, used: 3 }, { limit: 5, used: 5 } ]
+M4.2 after single field fault { parent: 'FORBIDDEN', replyBody: undefined, receipt: false }
+✔ M4.1 private isolation, routing, race and pending recovery (831.371ms)
+✔ M4.1 exhausted message must not permanently strand a fresh human chain (715.9088ms)
+✔ M4.1 contradictory private author generation must deny history and receipt (863.95ms)
+✔ M4.2 private isolation, routing, race and pending recovery (743.4305ms)
+✔ M4.2 exhausted message must not permanently strand a fresh human chain (514.2774ms)
+✔ M4.2 contradictory private author generation must deny history and receipt (513.3322ms)
+✔ M4.2 invalid last target, competing plans, late retry rollback and terminal isolation (679.114ms)
+✔ M4.2 missing sibling task blocks recovery, result, replay and publication (375.4472ms)
+✔ messaging ambiguous twice, lone head, unknown identity, FIFO and durable retirement (789.4604ms)
+✔ messaging private history across rejoin, two records disagree with original inbox (971.2448ms)
+✔ dispatch ambiguous twice, lone head, unknown identity, FIFO and durable retirement (714.8901ms)
+✔ dispatch private history across rejoin, two records disagree with original inbox (782.0197ms)
+✔ dispatch spent task retry yields without rewriting unknown or creating a successor (598.6937ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5441.0498
+exit 0

@@ -1,0 +1,26 @@
+node --test ../../tests/review/G5-e2e-probes.mjs
+quota old claim BUDGET_EXCEEDED
+quota send drain [] explicit drain [ 'BUDGET_EXCEEDED' ] transport calls 1 inbox [ [ 'i11', 'queued' ], [ 'i6', 'queued' ] ]
+quota direct guarded wake of successor { ok: true, value: { notified: true, attempts: 1 } }
+rejoin old claim FORBIDDEN
+rejoin send drain [] explicit drain [ 'FORBIDDEN' ] transport calls 1 inbox [ [ 'i13', 'queued' ], [ 'i6', 'queued' ] ]
+rejoin direct guarded wake of successor { ok: true, value: { notified: true, attempts: 1 } }
+claimed-rejoin old claim FORBIDDEN
+claimed-rejoin send drain [] explicit drain [] transport calls 1 inbox [ [ 'i15', 'queued' ], [ 'i6', 'claimed' ] ]
+claimed-rejoin direct guarded wake of successor { ok: true, value: { notified: true, attempts: 1 } }
+recovery []
+reprice old claim BUDGET_EXCEEDED
+reprice send drain [] explicit drain [ 'BUDGET_EXCEEDED' ] transport calls 2 inbox [ [ 'i12', 'queued' ], [ 'i6', 'queued' ] ]
+reprice direct guarded wake of successor { ok: true, value: { notified: true, attempts: 1 } }
+✔ quota (363.8698ms)
+✔ rejoin (490.6519ms)
+✔ claimed-rejoin (478.8498ms)
+✔ reprice (394.1846ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1884.8254

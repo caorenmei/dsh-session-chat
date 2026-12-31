@@ -1,0 +1,58 @@
+node --test tests/host/messaging tests/host/dispatch tests/host/dispatch/recovery.test.js
+✔ private trigger, concurrent duplicate, exact replay, shared keys and durable receipt (542.8616ms)
+✔ whole plan rejected on bad target, duplicate, bounds, configuration, or planner failure (525.7715ms)
+✔ staged store fault rolls back budget, batch, tasks, receipts and notifications (432.8759ms)
+✔ nonadmin, forged inputs, missing authority and trigger substitution cannot plan (448.6492ms)
+✔ budget absence or exhaustion cannot publish even one item (382.4519ms)
+✔ independent outcomes, queued cancellation, warning, linked retry and restart (777.2759ms)
+✔ paused preserves queue and results, blocks new planning, retry and wakes (593.1388ms)
+✔ pending_rebind preserves queue and results, blocks new planning, retry and wakes (675.3354ms)
+✔ revocation and rejoin cannot recover the old recipient generation (928.4754ms)
+✔ multi-hop public trigger, mixed FIFO, unrelated chain and repeated message attempts (781.3519ms)
+✔ changed task, ghost, unexpected delivery, wrong binding or chain block reuse (780.9398ms)
+✔ retry keeps immutable memory, charges once, cannot exceed chain delivery limit (596.7067ms)
+✔ unknown binding, missing root and repeated generated IDs leave no partial publication (410.1397ms)
+✔ cancel and claim serialize, owner alone can cancel the queued retry (549.7146ms)
+✔ receipt resolves a lost response after trigger completion, new work needs an outstanding grant (504.0969ms)
+✔ spent messages yield to a task and spent siblings yield to a new message (655.1473ms)
+✔ M6.1 cold notified hint needs a fresh transport ID, never another grant (661.4501ms)
+✔ owner routing, public projection and untrusted input (513.1405ms)
+✔ private endpoints, human thread only and zero fan-out reply (558.6688ms)
+✔ public explicit multi-hop and durable concurrent replay (447.2175ms)
+✔ hint-only handoff, concurrent claim, first terminal and unknown (489.2524ms)
+✔ paused retains grant and queue without new activity (514.2485ms)
+✔ pending_rebind retains grant and queue without new activity (543.0736ms)
+✔ removal serialized with claim, removal first = true (583.8419ms)
+✔ removal serialized with claim, removal first = false (625.6857ms)
+✔ late SQLite callback failure rolls back receipt, counters, fan-out and hints (382.468ms)
+✔ no defaults and policy drift cannot create work or prevent existing recovery (455.9478ms)
+✔ atomic budget boundary {"hops":1} (400.372ms)
+✔ atomic budget boundary {"deliveries":2} (369.0728ms)
+✔ atomic budget boundary {"quota":5} (408.2472ms)
+✔ atomic budget boundary {"rate":1} (407.8355ms)
+✔ no preemption, fresh grant IDs, no charge on failure or recovery (476.4947ms)
+✔ memory read versions match actual M3.3 observations and cannot be replaced (477.3077ms)
+✔ a wrong target context or missing binding file rejects every recipient (327.8803ms)
+✔ missing immutable ancestry blocks all effects including recovery (397.2665ms)
+✔ clock rollover during authorization and exhausted notification quota fail closed (398.2918ms)
+✔ dispatch lookup requires original exact admin route including direct private (460.733ms)
+✔ stored request comparison spans operations and preserves optional fields (364.0137ms)
+✔ revocation denies even terminal replay and prior private reply receipts (474.4366ms)
+✔ a lost transport response spends one attempt and never resends content (301.8479ms)
+✔ overdrawn stored counter cannot be reset by window rollover or a reply (466.4837ms)
+✔ worker restart recovers the same grant and terminal response without new authority (522.4384ms)
+✔ spent public delivery yields after restart, failed handoff = false (639.2455ms)
+✔ spent public delivery yields after restart, failed handoff = true (663.128ms)
+✔ reply spends last quota before wake, direct advancement waits through pause (656.3554ms)
+✔ rate waits preserve FIFO at exact claim price and full hop and delivery caps (580.4142ms)
+✔ private reply generation must match original inbox on read and replay after reopen (877.6895ms)
+✔ unverified prior policy and a failed successor insert cannot retire a head (581.0362ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15603.1905
+exit 0

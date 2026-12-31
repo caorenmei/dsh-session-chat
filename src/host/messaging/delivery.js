@@ -1,8 +1,8 @@
-import { advance, pendingHint, retireHint } from './queue.js'
+import { advance, retireHint } from './queue.js'
 import { isDeepStrictEqual as equal } from 'node:util'
 import { ancestry, bucket, charge, checked, messageRecord, requireFact, snapshot } from './ledger.js'
 
-function load(tx, c, deliveryId) {
+export function load(tx, c, deliveryId) {
   const item = tx.get(bucket('inbox'), deliveryId)
   requireFact(item?.groupId === c.groupId && item.deliveryId === deliveryId &&
     (!c.self || equal(item.recipient, c.self)))
@@ -17,37 +17,6 @@ function load(tx, c, deliveryId) {
 
 function price(tx, c, item, operation) {
   return charge(tx.get(bucket('chains'), item.chainId), c.policy, operation, 0, c.now())
-}
-
-export async function notify(c, deliveryId, transport) {
-  requireFact(!c.self && typeof transport === 'function')
-  c.active()
-  const { item, retired } = await c.run(tx => ({ ...load(tx, c, deliveryId),
-    retired: tx.get(bucket('retirements'), deliveryId) }))
-  requireFact(item.status === 'queued', retired ? 'BUDGET_EXCEEDED' : 'FORBIDDEN')
-  const recipientId = item.recipient.sessionId
-  requireFact(equal((await c.verify(recipientId)).current, item.recipient))
-  const automation = await c.run(tx => price(tx, c, item, 'wake'))
-  const attempt = await c.apply({ operation: 'wake', automation }, { deliveryId, recipientId }, tx => {
-    const live = load(tx, c, deliveryId)
-    requireFact(equal(item, live.item))
-    advance(tx, c, item, live.history.before, load)
-    const hint = pendingHint(tx, deliveryId, automation)
-    checked('HostChain', { ...live.history, state: c.state, wake: hint.wake, item, automation })
-    hint.attempts++
-    const requestId = c.id()
-    tx.insert(bucket('attempts'), requestId, { deliveryId, attempt: hint.attempts })
-    tx.put(bucket('outbox'), deliveryId, checked('OutboxItem', hint))
-    return { requestId, hint }
-  })
-  // No store transaction is open here. An ambiguous handoff keeps the charge.
-  const { hint, requestId } = attempt
-  const notified = await transport(recipientId, structuredClone(hint.wake), requestId) === true
-  if (notified) await c.run(tx => {
-    requireFact(equal(hint, tx.get(bucket('outbox'), deliveryId)))
-    tx.put(bucket('outbox'), deliveryId, { ...hint, status: 'notified' })
-  })
-  return { notified, attempts: hint.attempts }
 }
 
 export async function claim(c, { deliveryId }) {
