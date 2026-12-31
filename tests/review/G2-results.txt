@@ -1,0 +1,255 @@
+
+$ git status --short
+?? tests/review/G2-probes.mjs
+?? tests/review/G2-results.txt
+?? tests/review/G2-run.mjs
+exit 0
+
+$ git log --name-status --oneline 6ceb9b3..HEAD
+99c29fd feat: add M2.4 authorization service and trusted self-check tool
+A	evidence/v04/M2.4/README.md
+A	evidence/v04/M2.4/SHA256SUMS
+A	evidence/v04/M2.4/check.mjs
+A	evidence/v04/M2.4/results.txt
+A	src/host/access/README.md
+A	src/host/access/associations.js
+A	src/host/access/index.js
+A	src/host/tools/README.md
+A	src/host/tools/index.js
+A	tests/host/access/index.js
+A	tests/host/tools/index.js
+0191742 feat: add M2.2 transactional store and M2.3 signed identity module
+A	evidence/v04/M2.2/README.md
+A	evidence/v04/M2.2/SHA256SUMS
+A	evidence/v04/M2.2/check.mjs
+A	evidence/v04/M2.2/results.txt
+A	evidence/v04/M2.3/README.md
+A	evidence/v04/M2.3/SHA256SUMS
+A	evidence/v04/M2.3/check.mjs
+A	evidence/v04/M2.3/results.txt
+A	src/host/identity/README.md
+A	src/host/identity/documents.js
+A	src/host/identity/index.js
+A	src/host/identity/keys.js
+A	src/host/identity/runtime.js
+A	src/host/store/README.md
+A	src/host/store/index.js
+A	src/host/store/schema.js
+A	tests/host/identity/fixture.js
+A	tests/host/identity/index.js
+A	tests/host/store/crash.mjs
+A	tests/host/store/index.js
+d3548fb feat: add M2.1 production plugin skeleton and Host/Client assembly
+A	cordis.patch.yml
+A	evidence/v04/M2.1/README.md
+A	evidence/v04/M2.1/SHA256SUMS
+A	evidence/v04/M2.1/check.txt
+A	evidence/v04/M2.1/stage.txt
+A	package.json
+A	pnpm-workspace.yaml
+A	scripts/build.mjs
+A	scripts/isolated.cjs
+A	scripts/m21-inventory.mjs
+A	scripts/stage.mjs
+A	src/bootstrap/assemble.js
+A	src/bootstrap/index.js
+A	src/client/index.js
+A	tests/bootstrap/bootstrap.test.mjs
+exit 0
+
+$ node --run build
+Host and Web entries validated (source build)
+exit 0
+
+$ node --run test
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+✔ private package, entry points, files and one Host patch stay aligned (2.7906ms)
+✔ scripts run this suite and validate both production entries (0.3152ms)
+✔ Host import, apply and reload leave no globals or effects (2.4964ms)
+✔ assembly awaits setup, resolves only standard on demand and releases resources (0.8752ms)
+✔ unloading during startup prevents late readiness and further registration (0.2728ms)
+✔ failed initializer cancels startup before Cordis disposes the context (0.3198ms)
+✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (1.123ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123.6142
+exit 0
+
+$ node --run check
+Host and Web entries validated (source build)
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+✔ private package, entry points, files and one Host patch stay aligned (2.8728ms)
+✔ scripts run this suite and validate both production entries (0.3294ms)
+✔ Host import, apply and reload leave no globals or effects (2.4554ms)
+✔ assembly awaits setup, resolves only standard on demand and releases resources (0.8752ms)
+✔ unloading during startup prevents late readiness and further registration (0.2691ms)
+✔ failed initializer cancels startup before Cordis disposes the context (0.317ms)
+✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (1.0672ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.89
+exit 0
+
+$ node scripts/m21-inventory.mjs
+14 M2.1 SHA-256 entries verified
+exit 0
+
+$ node --test tests/host/store
+✔ runtime and SQLite (1.9223ms)
+ℹ Node v25.9.0, Electron -, SQLite 3.51.3
+✔ FIFO read-modify-write, drain close, reopen, audit cursor and record isolation (450.4681ms)
+✔ rollback on validation, swallowed constraint and async callbacks, revoke tx (31.2524ms)
+✔ unique sender/request across operations and unique committed object, original retained (51.3028ms)
+✔ exclusive ownership survives contention and releases on close (207.4733ms)
+✔ append-only audit and immutable receipts enforced by SQLite (39.5919ms)
+✔ v1 verified backup, atomic upgrade once (96.6655ms)
+✔ v1 verified backup, failed upgrade preserves v1 (97.8789ms)
+✔ refuse future versions, inconsistent markers, schema drift and corrupt files (211.0477ms)
+✔ damaged synced journal record fails before playback (178.429ms)
+✔ hard exit commit (152.1531ms)
+ℹ exit=1 signal=null bytes=32768->32768 journal=12824
+✔ hard exit abort (145.3205ms)
+ℹ exit=1 signal=null bytes=32768->32768 journal=8720
+✔ hard exit spill (178.5497ms)
+ℹ exit=1 signal=null bytes=32768->8839168 journal=17920
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1959.21
+exit 0
+
+$ node --test tests/host/identity
+✔ explicit provisioning, independent Ed25519 verification, restart and external pin (32.6243ms)
+✔ missing, damaged and replaced keys never regenerate or grant, restoration retries (29.4294ms)
+✔ strict wire format, domain and signature mutations (24.7407ms)
+✔ native aliases converge and a replacement at the same path changes identity (10.0251ms)
+✔ runtime-only caller, minimal identity, same cwd discovery and multiple groups (31.1331ms)
+✔ wrong host with identical directory, case, copy, unowned and unresolved never grant (21.6348ms)
+✔ Host record loss, file changes and outages invalidate immediately without repairs (64.0179ms)
+✔ valid signatures cannot override independent Host claims (31.1572ms)
+✔ live pause causes, member archive, confirmed admin absence and pending rebind (36.9781ms)
+✔ fresh rejoin generation rejects delayed removal, isolated replay and whole backup (45.6298ms)
+✔ create guard, interruption, external edit during CAS and partial publication (15.4765ms)
+✔ Host commit refusal and terminal tombstone both block use (20.2847ms)
+✔ DSH resolver refuses unconfirmed hosts, stale handles, unknown ownership and false absence (18.5683ms)
+✔ mid-read edit, session move, Host revision race and disposal withhold results (24.4606ms)
+✔ one writer wins a generation and disposal during publication cannot accept (21.0748ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 558.3688
+exit 0
+
+$ node --test --test-reporter=spec tests/host/access tests/host/tools
+✔ matrix covers all operations for owner, admin, member, file-only and unknown (12.7704ms)
+✔ owner cannot remove admin, delete another session or repeat completed cleanup (0.2764ms)
+✔ cross-session memory, leave, forged actors and mismatched caller location fail (0.8806ms)
+✔ private endpoints only, no reply to session private, no visibility conversion (0.6207ms)
+✔ paused and pending only permit retained reads and outstanding grant recovery/results (1.2336ms)
+✔ delivery and grant must match current generation and stored references (0.403ms)
+✔ fresh authorization inside write fence, sync check before mutation and no reusable decision (0.7135ms)
+✔ reauthorize target sessions and deny switched transaction actors (0.343ms)
+✔ M2.2 synchronous callback sees concurrent state and rolls back failed writes (59.8594ms)
+✔ public dispatch requires a stored trigger for this admin, private reply pins original binding (1.3033ms)
+✔ missing targets, extra fields and unverified membership cannot grant (0.3575ms)
+✔ registered definition projects only own associations and never writes (2.7489ms)
+✔ forged input rejected before lookup, missing, owner or mismatched runtime unavailable (0.6244ms)
+✔ unrelated and missing IDs are identical, discovery failures and malformed answers fail closed (1.1442ms)
+✔ switching callers during evaluation discards the response (0.2811ms)
+✔ real M2.3 signed fixture, overlays, revocation, tombstone and unrelated folder (61.4374ms)
+✔ location resolution failure after caller identification remains unverified (0.2351ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 227.7714
+exit 0
+
+$ node evidence/v04/M2.2/check.mjs
+Verified LF and SHA-256 for 8 files
+exit 0
+
+$ node evidence/v04/M2.3/check.mjs
+Verified LF SHA-256 and Git clean bytes for 12 files
+exit 0
+
+$ node evidence/v04/M2.4/check.mjs
+Verified LF SHA-256 and Git clean bytes for 21 files
+exit 0
+
+$ node tests/review/G2-probes.mjs
+v25.9.0 win32 99c29fd3f8d93aa594d3134c0a73924e1183f944
+evidence/v04/M2.1/SHA256SUMS 14 unique committed LF hashes OK
+evidence/v04/M2.2/SHA256SUMS 8 unique committed LF hashes OK
+evidence/v04/M2.3/SHA256SUMS 12 unique committed LF hashes OK
+evidence/v04/M2.4/SHA256SUMS 21 unique committed LF hashes OK
+diff covered 46 contracts drift 0
+kill before 1 null  journal 345248
+before {
+  old: 640,
+  fresh: 0,
+  receipt: false,
+  audit: [ { seq: 1, value: 'old' } ]
+}
+kill after 1 null  journal 349352
+after {
+  old: 0,
+  fresh: 640,
+  receipt: true,
+  audit: [ { seq: 1, value: 'old' }, { seq: 2, value: 'new' } ]
+}
+initial {"ok":true,"value":[{"groupId":"../g","identity":{"role":"member","state":"active","evidence":"file_and_host_verified"}}]} { allowed: true }
+offline {"ok":true,"value":[{"groupId":"../g","identity":{"role":"unknown","state":"unverified","evidence":"unknown","reason":"unreachable"}}]} { allowed: false, code: 'UNVERIFIED' }
+retired remote slot {"ok":true,"value":[{"groupId":"../g","identity":{"role":"unknown","state":"unverified","evidence":"file_only","reason":"missing_record"}}]} { allowed: false, code: 'UNVERIFIED' }
+reopen and rejoin {"ok":true,"value":[{"groupId":"../g","identity":{"role":"member","state":"active","evidence":"file_and_host_verified"}}]} { allowed: true }
+old generation {"ok":true,"value":[{"groupId":"../g","identity":{"role":"unknown","state":"conflict","evidence":"unknown","reason":"revision_mismatch"}}]} { allowed: false, code: 'UNVERIFIED' }
+paused {"ok":true,"value":[{"groupId":"../g","identity":{"role":"member","state":"paused","evidence":"file_and_host_verified"}}]} { allowed: false, code: 'PAUSED' }
+pending {"ok":true,"value":[{"groupId":"../g","identity":{"role":"member","state":"pending_rebind","evidence":"file_and_host_verified"}}]} { allowed: false, code: 'PENDING_REBIND' }
+terminal reopen {"ok":true,"value":[{"groupId":"../g","identity":{"role":"none","state":"deleted","evidence":"file_and_host_verified","reason":"deleted"}}]} { allowed: false, code: 'FORBIDDEN' }
+committed intents [ { seq: 1, value: 'intent' }, { seq: 2, value: 'intent' } ]
+Independent checks complete
+exit 0
+
+$ git diff --exit-code HEAD
+exit 0
+
+$ git status --short
+?? tests/review/G2-probes.mjs
+?? tests/review/G2-results.txt
+?? tests/review/G2-run.mjs
+exit 0
