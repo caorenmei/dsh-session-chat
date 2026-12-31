@@ -1,0 +1,76 @@
+>>> git rev-parse HEAD
+301c6c426f9c9a5bec434fc98150688406aa1e0c
+exit 0
+>>> node -v
+v25.9.0
+exit 0
+>>> node evidence/v04/M7.1/check.mjs
+evidence/v04/M7.1 65 LF-normalized files and 42 artifact inputs verified
+exit 0
+>>> node evidence/v04/M7.3/check.mjs
+evidence/v04/M7.1 65 LF-normalized files and 42 artifact inputs verified
+evidence/v04/M7.3 95 LF-normalized files and 42 artifact inputs verified
+Desktop PASS: 8 launches, 2 cleanups, unchanged refused store, 9/9 extracted regressions
+exit 0
+>>> gh api repos/caorenmei/dsh-ai-group
+{"default_branch":"main","html_url":"https://github.com/caorenmei/dsh-ai-group","visibility":"public"}
+exit 0
+>>> gh api releases/tags/v0.4.0
+{"assets":[{"digest":"sha256:dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da","name":"dsh-groups-plugin-0.4.0.tgz","size":83634},{"digest":"sha256:f84e65ed77ee47a1d8437f42e9339a9a037e913da3d6b794a35e561825136416","name":"manifest.json","size":6445},{"digest":"sha256:c20d820adc91226ccfd77bd50923858bed744f7788451d0b9bc55f9ef09b162c","name":"SHA256SUMS","size":174}],"body":"# DSH 群组插件 v0.4.0\n\n面向 DeepSeek Harness Desktop `0.4.0-rc.2` 的群组协作插件。采用 [MIT License](https://github.com/caorenmei/dsh-ai-group/blob/main/LICENSE)，Copyright (c) 2026 caorenmei。\n\n## 发布与校验\n\n- 构件：`dsh-groups-plugin-0.4.0.tgz`（42 个文件）\n- SHA-256：`dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da`\n- 随附 `SHA256SUMS` 与 `manifest.json`，列出归档及每个文件哈希。\n- 对应源码提交 `9d6c65ea01b1734e4ddfcae1e8ea063170dfd5dc`。\n\n## 验收结果\n\n- 在 Windows 上使用真实 DSH Desktop `0.4.0-rc.2` 和两个隔离 `DSH_HOME` 完成 8 次启动验收：全新离线安装、真实 Desktop 窗口中的 Groups 入口/面板、建群与公开消息、重启持久化、插件管理器停用/重新启用、冷启动恢复，以及无标记旧存储被拒绝且字节未改动。\n- 托管 CI `Release artifact` 在最终验收提交上运行通过：[run 52982208663](https://github.com/caorenmei/dsh-ai-group/actions/runs/52982208663)。\n- 解包构件的授权/隐私回归 9/9 通过。\n- 验收证据：[M7.3 README](https://github.com/caorenmei/dsh-ai-group/blob/main/evidence/v04/M7.3/README.md)、[原始日志与摘要](https://github.com/caorenmei/dsh-ai-group/tree/main/evidence/v04/M7.3/desktop)。\n\n## 支持范围\n\n- 仅验收 Desktop；Web 仅用于回归测试。\n- 仅支持全新安装与全新存储：首次启动前 profile 下 `groups-v04` 必须不存在；启动会校验 `clean-install.json`，缺失或不符时报 `unsupported_store`。不支持升级、回滚、数据迁移、复用旧开发存储或恢复历史授权。\n- 仅支持同一 Host/profile 内已注册的本地工作区；不支持远端主机或远端文件系统。\n- 文件写入沿用目标会话的 DSH 权限与沙箱策略，不另设插件权限；只读会话不能写入。\n- 部署需在 profile 的 `groups-host.json` 配置所有者预算策略；首个管理员成功启动后将 `provision` 改为 `false`。缺少有效策略时 fail-closed。\n- 管理员拆解派发需要宿主提供受信任的 `groupPlanner`。真实账号登录、真实模型规划质量和热重载（HMR）不在本轮验收范围内。\n\n## 安装摘要\n\n1. 打开一次 Desktop 初始化目标 profile，然后完全退出（包括托盘进程）。\n2. 用宿主 CLI 将本归档离线添加进该 profile：`plugin --profile \u003cprofile\u003e add \u003ctgz 绝对路径\u003e --offline --ignore-scripts`。\n3. 在 profile 写入 `groups-host.json`（首次 `provision: true` 与显式预算 `policy`）。\n4. 启动 Desktop，打开 Groups 入口；首次成功后退出并将 `provision` 改为 `false`。\n\n完整步骤、故障排查和限制见[用户手册](https://github.com/caorenmei/dsh-ai-group/blob/main/docs/v0.4/user/guide.md)与[发布说明](https://github.com/caorenmei/dsh-ai-group/blob/main/docs/v0.4/release/release-notes.md)。\n","draft":false,"html_url":"https://github.com/caorenmei/dsh-ai-group/releases/tag/v0.4.0","prerelease":false,"published_at":"2026-12-31T14:32:02Z","tag_name":"v0.4.0","target_commitish":"9d6c65ea01b1734e4ddfcae1e8ea063170dfd5dc"}
+exit 0
+>>> gh api actions/runs/52983911068
+{"conclusion":"success","head_branch":"main","head_sha":"301c6c426f9c9a5bec434fc98150688406aa1e0c","html_url":"https://github.com/caorenmei/dsh-ai-group/actions/runs/52983911068","status":"completed"}
+exit 0
+>>> gh api actions/runs/52982208663
+{"conclusion":"success","head_branch":"main","head_sha":"9d6c65ea01b1734e4ddfcae1e8ea063170dfd5dc","html_url":"https://github.com/caorenmei/dsh-ai-group/actions/runs/52982208663","status":"completed"}
+exit 0
+>>> gh api git/ref/heads/main
+301c6c426f9c9a5bec434fc98150688406aa1e0c
+exit 0
+>>> gh api git/ref/tags/v0.4.0
+9d6c65ea01b1734e4ddfcae1e8ea063170dfd5dc
+exit 0
+>>> git ls-tree HEAD (guide and relative targets)
+100644 blob 6418859921c22b38ac4980d834cc5ef9446895e9	docs/v0.4/user/guide.md
+100644 blob b8ee4700416b781b51d27977416f4d663c081649	evidence/v04/M7.3/README.md
+040000 tree 40c611180bbaf97da6e0a258c9b7cc2e0c3c1c26	reviews/v04
+exit 0
+>>> gh api git/trees/main?recursive=1 (guide and relative targets)
+["docs/v0.4/user/guide.md","6418859921c22b38ac4980d834cc5ef9446895e9"]
+["evidence/v04/M7.3/README.md","b8ee4700416b781b51d27977416f4d663c081649"]
+["reviews/v04","40c611180bbaf97da6e0a258c9b7cc2e0c3c1c26"]
+exit 0
+>>> node --run test
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+✔ private package, entry points, files and one Host patch stay aligned (10.4106ms)
+✔ scripts run this suite and validate both production entries (0.3759ms)
+✔ Host import exposes the production injection contract without globals (44.8645ms)
+✔ assembly awaits setup, resolves only standard on demand and releases resources (1.5637ms)
+✔ unloading during startup prevents late readiness and further registration (0.2538ms)
+✔ failed initializer cancels startup before Cordis disposes the context (0.3203ms)
+✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (2.2443ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 188.3854
+exit 0
+>>> M7.3 negative controls (append denial in memory, retain affirmative statement)
+evidence/v04/M7.1 65 LF-normalized files and 42 artifact inputs verified
+未发布 GitHub Release ERR_ASSERTION doesNotMatch /(?:尚)?未发布\s*GitHub Release/i docs/v0.4/user/guide.md
+尚未发布 GitHub Release 或 npm 包。 ERR_ASSERTION doesNotMatch /(?:尚)?未发布\s*GitHub Release/i docs/v0.4/user/guide.md
+exit 0
+>>> git archive HEAD export / node tools/release/pack.mjs
+.tmp\v04-m73-XorjfP\dsh-groups-plugin-0.4.0.tgz dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da 42 verified files
+exit 0
+>>> SHA256 of all fresh pack outputs
+dsh-groups-plugin-0.4.0.tgz 83634 dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da
+manifest.json 6445 f84e65ed77ee47a1d8437f42e9339a9a037e913da3d6b794a35e561825136416
+SHA256SUMS 174 c20d820adc91226ccfd77bd50923858bed744f7788451d0b9bc55f9ef09b162c
+exit 0
