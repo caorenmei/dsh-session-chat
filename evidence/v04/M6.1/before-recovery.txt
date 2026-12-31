@@ -1,0 +1,19 @@
+✖ M6.1 cold notified hint needs a fresh transport ID, never another grant (360.9739ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 496.6081
+
+✖ failing tests:
+
+test at tests\host\dispatch\recovery.test.js:5:1
+✖ M6.1 cold notified hint needs a fresh transport ID, never another grant (360.9739ms)
+  TypeError: f.api[method] is not a function
+      at f.call (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/host/dispatch/fixture.js:121:51)
+      at TestContext.<anonymous> (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/host/dispatch/recovery.test.js:15:18)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

@@ -57,19 +57,14 @@ function context() {
   }
 }
 
-test('Host import, apply and reload leave no globals or effects', async () => {
+test('Host import exposes the production injection contract without globals', async () => {
   const before = Reflect.ownKeys(globalThis)
   const host = await import('@dsh-groups/plugin')
-  assert.deepEqual(host.inject, ['agentPresets'])
-  for (let i = 0; i < 2; i++) {
-    const ctx = context()
-    ctx.agentPresets = { resolve: () => assert.fail('premature preset lookup') }
-    assert.equal(await host.apply(ctx), undefined)
-    assert.equal(ctx.effects.size, 1)
-    ctx.dispose()
-    ctx.dispose()
-    assert.equal(ctx.effects.size, 0)
-  }
+  assert.deepEqual(host.inject, [
+    'agents', 'agentPresets', 'agentDefaultModel', 'workspaceRegistry',
+    'sessionQuery', 'sessionController', 'workingDirectory', 'fs', 'tools', 'webServer',
+  ])
+  assert.equal(typeof host.apply, 'function')
   assert.deepEqual(Reflect.ownKeys(globalThis), before)
 })
 

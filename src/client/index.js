@@ -3,6 +3,13 @@ window.__ModuleLoader__.load({
   id: '@dsh-groups/plugin',
   factory(require) {
     const copy = {
+      deleteAdmin:['Delete administrator session','永久删除管理员会话'],
+      deleteAdminNote:['Permanently delete the administrator session and DSH descendants. The group remains awaiting rebind.','永久删除管理员会话及其 DSH 子会话，群保留并进入待重绑。'],
+      cleanup:['Retry cleanup','重试清理'], wake:['Retry pending hints','重试待发送提示'],
+      private:['Private message','私信'], submit:['Send','发送'],
+      message:['Message','消息'], queued:['Queued','排队中'], notified:['Hint sent','已发送领取提示'],
+      handoff_unknown:['Handoff unknown','提示投递结果未知'], claimed:['Claimed','已领取'],
+      succeeded:['Succeeded','已完成'], failed:['Failed','失败'], cancelled:['Cancelled','已取消'],
       groups: ['Groups','群组'], sessions: ['Directory sessions','目录会话'], room: ['Chat room','群聊室'],
       members: ['Members','成员'], create: ['Create group','创建群组'], add: ['Add member','添加成员'],
       remove: ['Remove','移除'], pause: ['Pause','暂停'], resume: ['Resume','恢复'],
@@ -47,7 +54,8 @@ window.__ModuleLoader__.load({
 .dsg-card{border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:14px;padding:16px;min-width:0}
 .dsg-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}
 .dsg-stack{display:grid;gap:10px;align-content:start;min-width:0}
-.dsg-btn,.dsg-panel textarea,.dsg-dialog select{font:inherit;color:inherit;background:var(--dsw-alias-interactive-bg-hover);border:1px solid transparent;border-radius:9px;padding:7px 11px;max-width:100%;white-space:normal}
+.dsg-btn,.dsg-panel textarea,.dsg-panel select,.dsg-dialog select{font:inherit;color:inherit;background:var(--dsw-alias-interactive-bg-hover);border:1px solid transparent;border-radius:9px;padding:7px 11px;max-width:100%;white-space:normal}
+.dsg-panel form{display:grid;gap:10px;justify-items:start}
 .dsg-btn,.dsg-icon{cursor:pointer}
 .dsg-btn:hover,.dsg-btn[aria-pressed=true]{color:var(--dsw-alias-state-business-primary);border-color:currentColor}
 .dsg-btn:focus-visible,.dsg-icon:focus-visible,.dsg-dialog select:focus-visible,.dsg-panel textarea:focus-visible{outline:2px solid var(--dsw-focus-ring-color,var(--dsw-alias-state-business-primary));outline-offset:2px}
@@ -79,6 +87,68 @@ window.__ModuleLoader__.load({
     function canOpen(snapshot, group, sessionId) {
       return paneFor(snapshot, sessionId)?.groups.some(row => row.groupId === group.groupId &&
         row.identity.role === 'member' && row.identity.state === group.state)
+    }
+
+    function connect(scope) {
+      let state = {status:'loading'}, last, active = true, serial = 0, busy = false
+      let retry
+      const changes = new Set()
+      function freeze(value) {
+        if (value && typeof value === 'object') {
+          Object.values(value).forEach(freeze)
+          Object.freeze(value)
+        }
+        return value
+      }
+      function replace(view) {
+        const text = JSON.stringify(view)
+        if (!active || last === text) return
+        last = text
+        state = freeze(view)
+        changes.forEach(fn => fn())
+      }
+      async function refresh(command = null) {
+        const ticket = ++serial
+        try {
+          const response = await fetch('/dsh-groups/v04',{method:'POST',credentials:'same-origin',
+            headers:{'Content-Type':'application/json'},body:JSON.stringify(command),signal:AbortSignal.timeout(12000)})
+          if (!response.ok) throw Error('Unavailable')
+          const view = await response.json()
+          if (ticket === serial) replace(view)
+        } catch (error) {
+          if (ticket === serial && !command) replace({status:'error'})
+          if (command) throw error
+        }
+      }
+      scope.provide('groupUi',{
+        getSnapshot:() => state,
+        subscribe(fn) { changes.add(fn); return () => changes.delete(fn) },
+        navigate(id,groupId) {
+          if (state.directory?.some(d => d.target.sessionId === id && d.target.groups.some(g => g.groupId === groupId)))
+            scope.uiWorkspace.openSession(id)
+        },
+        async ownerCommand(c) {
+          if (busy || !active || state.status !== 'ready') throw Error('Unavailable')
+          busy = true
+          const args = {...c,...(c.type === 'create' ? {} : {revision:state.revisions[c.groupId]})}
+          const key = JSON.stringify(args)
+          if (retry?.key !== key) retry = {key,requestId:crypto.randomUUID()}
+          try {
+            await refresh({...args,requestId:retry.requestId})
+            retry = undefined
+          }
+          finally { busy = false }
+        }
+      })
+      scope.effect(() => {
+        let timer
+        async function poll() {
+          if (!busy) await refresh()
+          if (active) timer = setTimeout(poll,1500)
+        }
+        poll()
+        return () => { active = false; clearTimeout(timer); changes.clear() }
+      })
     }
 
     function mount(ctx) {
@@ -195,6 +265,10 @@ window.__ModuleLoader__.load({
         const groupId = group?.groupId
         const detail = view.rooms?.find(room => room.groupId === groupId)
         const ready = view.status === 'ready' && view.panel
+        function picker(type,choices) {
+          if (!choices.length) return report('error')
+          ask({view,type,groupId,choices,value:choices[0].id})
+        }
         async function command(type, args = {}) {
           if (busy.current || read() !== view || !ready) return
           busy.current = true
@@ -214,7 +288,10 @@ window.__ModuleLoader__.load({
             port.navigate(target.sessionId,item.groupId)
         }
         function action(type) {
-          return button(t(type), () => ['delete','rebind'].includes(type)
+          return button(t(type), () => type === 'add' && view.sessions
+            ? picker(type,view.sessions.filter(s => !detail.members.some(m => m.sessionId === s.sessionId))
+              .map(s => ({id:s.sessionId,label:s.name+' · '+s.sessionId})))
+            : ['delete','deleteAdmin','rebind'].includes(type)
             ? ask({view,type,groupId}) : command(type,{groupId}))
         }
         function management() {
@@ -228,11 +305,12 @@ window.__ModuleLoader__.load({
                 button(t('remove'),() => command('remove',{groupId,sessionId}),{'aria-label':t('remove')+' '+name}))),
             group.state === 'active' && action('add'),
             action({ active:'pause', paused:'resume', pending_rebind:'rebind' }[group.state]),
+            view.sessions && group.state !== 'pending_rebind' && action('deleteAdmin'),
             action('delete'))
         }
         function room() {
           if (!group) return note('empty')
-          if (group.state === 'deleted') return note(group.cleanup)
+          if (group.state === 'deleted') return line(note(group.cleanup),view.sessions && group.cleanup === 'pending' && action('cleanup'))
           if (!available(group.state)) return note(group.reason)
           if (!group.roomAvailable || !group.managementAvailable || !detail) return note('error')
           const messages = detail.messages.filter(row => row.groupId === groupId && row.visibility === 'public')
@@ -242,17 +320,26 @@ window.__ModuleLoader__.load({
               canOpen(view,group,group.defaultView.sessionId) ? button(t('enter'),() => enter(group)) : note('unverified'),
             messages.length ? messages.map(row => h('p',{key:row.messageId},
               h('strong',null,row.sender.kind === 'owner' ? t('owner') : row.sender.sessionId),' ',row.body)) : note('quiet'),
-            group.state === 'active' ? h('form',{ onSubmit:async e => {
+            detail.deliveries?.length > 0 && line(detail.deliveries.map(t).join(' · '),
+              group.state === 'active' && detail.deliveries.some(d => ['queued','notified','handoff_unknown'].includes(d)) && action('wake')),
+            group.state === 'active' ? h('form',{ key:JSON.stringify(detail.members.map(m => m.sessionId)), onSubmit:async e => {
               e.preventDefault()
               const field = e.currentTarget.elements.body
               const body = field.value
-              if (body.trim() && await command('send',{groupId,body}) && field.value === body) field.value = ''
-            } },h('textarea',{ name:'body',required:true,'aria-label':t('draft'),placeholder:t('draft') }),
-            h('button',{type:'submit',className:'dsg-btn'},t('send'))) : note('readOnly'),
+              const target = e.currentTarget.elements.targetSession?.value
+              const route = target?.startsWith('@') ? {mentions:[target.slice(1)]} : target && {privateTo:target}
+              if (body.trim() && await command('send',{groupId,body,...route}) && field.value === body) field.value = ''
+            } },view.sessions && h('select',{name:'targetSession','aria-label':t('submit')},
+              h('option',{value:''},t('send')),detail.members.map(m =>
+                h('option',{key:'@'+m.sessionId,value:'@'+m.sessionId},'@ '+m.name+' · '+m.sessionId)),detail.members.map(m =>
+                h('option',{key:m.sessionId,value:m.sessionId},t('private')+' · '+m.name+' · '+m.sessionId))),
+            h('textarea',{ name:'body',required:true,'aria-label':t('message'),placeholder:t('message') }),
+            h('button',{type:'submit',className:'dsg-btn'},t(view.sessions?'submit':'send'))) : note('readOnly'),
             button(t('members'),() => toggle(!expanded),{className:'dsg-btn dsg-toggle','aria-expanded':expanded}))
         }
         return h('main',{className:'dsg-panel'},
-          line(h('h1',null,t('groups')),ready && button(t('create'),() => command('create'))),
+          line(h('h1',null,t('groups')),ready && button(t('create'),() => view.workspaces
+            ? picker('create',view.workspaces.map(w => ({id:w.id,label:w.path}))) : command('create'))),
           !ready ? note(view.status === 'loading' ? 'loading' : 'error') :
             h('div',null,status && note(status),note('help'),
               h('div',{className:'dsg-grid'},
@@ -264,9 +351,11 @@ window.__ModuleLoader__.load({
                 room(),detail && available(group?.state) && group.managementAvailable && group.roomAvailable && management()),
               h(Directory,{view}),
               pending?.view === view && pending.groupId === groupId && h(Dialog,{
-                title:t(pending.type)+' · '+groupId, cancel:() => ask(null),
-                confirm:() => { ask(null); command(pending.type,{groupId}) }
-              },note(pending.type+'Note'))))
+                title:t(pending.type)+(groupId?' · '+groupId:''), cancel:() => ask(null),
+                confirm:() => { ask(null); command(pending.type,pending.type === 'create' ? {workspaceId:pending.value}
+                  : pending.type === 'add' ? {groupId,sessionId:pending.value} : {groupId,...(view.sessions && {confirmed:true})}) }
+              },pending.choices ? h('select',{value:pending.value,onChange:e => ask({...pending,value:e.target.value})},
+                pending.choices.map(c => h('option',{key:c.id,value:c.id},c.label))) : note(pending.type+'Note'))))
       }
 
       ctx.effect(() => {
@@ -293,6 +382,7 @@ window.__ModuleLoader__.load({
           console.info('@dsh-groups/plugin client applied')
           return () => console.info('@dsh-groups/plugin client disposed')
         })
+        if (ctx.provide) ctx.inject(['uiWorkspace'],connect)
         ctx.inject?.(['slots','sidebarRight','sidebarRightTabs'],mount)
       },
     }

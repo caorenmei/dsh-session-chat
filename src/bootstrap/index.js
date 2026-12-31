@@ -1,7 +1,9 @@
 import { assemble } from './assemble.js'
+import { runtimeServices } from '../host/runtime/index.js'
+import { initialize } from '../host/integration/index.js'
 
-export const inject = ['agentPresets']
+export const inject = [...runtimeServices,'sessionController','workingDirectory','fs','tools','webServer']
 
 export async function apply(ctx) {
-  await assemble(ctx, [])
+  await assemble(ctx,[initialize])
 }

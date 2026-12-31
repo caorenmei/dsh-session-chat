@@ -1,0 +1,50 @@
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+✔ private package, entry points, files and one Host patch stay aligned (3.5142ms)
+✔ scripts run this suite and validate both production entries (0.3717ms)
+✖ Host import, apply and reload leave no globals or effects (46.5848ms)
+✔ assembly awaits setup, resolves only standard on demand and releases resources (1.6327ms)
+✔ unloading during startup prevents late readiness and further registration (0.3487ms)
+✔ failed initializer cancels startup before Cordis disposes the context (0.5041ms)
+✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (4.4242ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 182.0759
+
+✖ failing tests:
+
+test at tests\bootstrap\bootstrap.test.mjs:60:1
+✖ Host import, apply and reload leave no globals or effects (46.5848ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'agents',
+      'agentPresets',
+  +   'agentDefaultModel',
+  +   'workspaceRegistry',
+  +   'sessionQuery',
+  +   'sessionController',
+  +   'workingDirectory',
+  +   'fs',
+  +   'tools',
+  +   'webServer'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/bootstrap/bootstrap.test.mjs:63:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'agents', 'agentPresets', 'agentDefaultModel', 'workspaceRegistry', 'sessionQuery', 'sessionController', 'workingDirectory', 'fs', 'tools', 'webServer' ],
+    expected: [ 'agentPresets' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

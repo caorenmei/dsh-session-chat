@@ -1,0 +1,46 @@
+{"ms":0,"stage":"seed","home":"D:\\Users\\caoren\\source\\repos\\dsh-ai-chat\\.tmp\\v04-m61-DAjIf0","exe":"C:\\Users\\caoren\\AppData\\Local\\Programs\\DeepSeek Harness\\DeepSeek Harness.exe","args":["--expose-internals","--require","D:\\Users\\caoren\\source\\repos\\dsh-ai-chat\\spikes\\v04\\integration\\local.cjs","C:\\Users\\caoren\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\app.asar\\dsh\\node_modules\\@deepseek-ai\\dsh-desktop-host\\lib\\cli.js","--profile","web","--host","127.0.0.1","--port","0","--no-open"],"start":1798716493338,"runner":"v25.9.0"}
+{"ms":3203,"stream":"stdout","line":"M13 {\"step\":\"host\",\"version\":\"0.4.0-rc.2\",\"stage\":\"seed\"}"}
+{"ms":3239,"stream":"stdout","line":"Groups restored administrators 0"}
+{"ms":3240,"stream":"stdout","line":"@dsh-groups/plugin host bootstrap ready"}
+{"ms":3315,"stream":"stdout","line":"M13 {\"step\":\"created\",\"role\":\"member\",\"sessionId\":\"session-2af05d65-f0f1-4073-bfcb-7916fad94448\"}"}
+{"ms":3343,"stream":"stdout","line":"M13 {\"step\":\"created\",\"role\":\"nonmember\",\"sessionId\":\"session-b83727aa-466f-4e48-88f0-5f4d8a1e6d59\"}"}
+{"ms":3344,"stream":"stdout","line":"M13 {\"step\":\"ready\"}"}
+{"ms":3346,"stream":"stdout","line":"dsh web: http://127.0.0.1:54444/?token=[redacted]"}
+{"ms":3366,"chrome":35176,"exe":"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe","args":["--headless=new","--no-first-run","--no-default-browser-check","--disable-background-networking","--disable-sync","--disable-extensions","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1","--remote-debugging-port=0","--user-data-dir=D:\\Users\\caoren\\source\\repos\\dsh-ai-chat\\.tmp\\v04-m61-DAjIf0\\cdp-test","--window-size=1440,960","about:blank"]}
+{"ms":3690,"protocolVersion":"1.3","product":"Chrome/159.0.8154.108","revision":"@f26d35916422bec2c3e3f8447eb6ecd068c43095","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","jsVersion":"15.9.128.73"}
+{"ms":4367,"path":"/","status":200}
+{"ms":4548,"path":"/plugins/","status":200}
+{"ms":5806,"path":"/dsh-groups/v04","status":200}
+{"ms":6676,"label":"initial","dom":{"text":"新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n群组\n更多\n工作区\nwork\n新会话\n更多\n探索未至之境\n预览版\nwork\n标准模式\n描述你想要构建的内容, / 调用指令, @ 文件或对话\n工作区内修改\noffline\n预览版说明\n\nDeepSeek Harness 目前的版本仍处于预览阶段，还有许多地方需要持续改进和打磨，希望听取广大开发者和用户的反馈建议。现在，新的桌面端面向广泛用户，开发者相关的进阶功能可在配置中开启使用。预计 DeepSeek Harness 的产品功能以及插件 API 都会继续快速迭代、持续演化，并逐渐趋于稳定。\n\n我们期待与全球用户和开发者一起，在开源、可复用、可组合的基础设施之上，共同探索智能上限。欢迎大家用 DeepSeek Harness 将想法变成现实，与社区一起丰富插件生态。\n\n继续","buttons":["","","新会话\nCtrl\n+\nAlt\n+\nN","插件","自动化任务","","群组","","更多","","","","更多","","work","标准模式","","工作区内修改","offline","","","","","","继续"],"path":"/","ready":"complete"}}
+{"ms":6795,"clicked":"继续"}
+{"ms":7354,"path":"/dsh-groups/v04","status":200}
+{"ms":7409,"selector":"button","text":"群组","ok":true}
+{"ms":8266,"label":"empty","dom":{"text":"新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n群组\n更多\n工作区\nwork\n新会话\n更多\n群组\n创建群组\n\n选择群组可打开最新有效普通成员会话。选择“群聊与管理”可留在本页。\n\n还没有群组\n\n目录会话\n\n暂无关联会话","buttons":["","","新会话\nCtrl\n+\nAlt\n+\nN","插件","自动化任务","","群组","","更多","","","","更多","创建群组"],"path":"/","ready":"complete"}}
+{"ms":8361,"selector":".dsg-panel button","text":"创建群组","ok":true}
+{"ms":8872,"path":"/dsh-groups/v04","status":200}
+{"ms":9239,"selector":".dsg-dialog button","text":"确认","ok":true}
+{"ms":9359,"stream":"stderr","line":"Groups request failed Error: BIND_FAILED"}
+{"ms":9360,"stream":"stderr","line":"    at execute (file:///D:/Users/caoren/source/repos/dsh-ai-chat/.tmp/v04-m61-DAjIf0/profiles/web/node_modules/@dsh-groups/plugin/src/host/lifecycle/index.js:389:27)"}
+{"ms":9360,"stream":"stderr","line":"    at async file:///D:/Users/caoren/source/repos/dsh-ai-chat/.tmp/v04-m61-DAjIf0/profiles/web/node_modules/@dsh-groups/plugin/src/host/lifecycle/index.js:447:22"}
+{"ms":9360,"stream":"stderr","line":"    at async Object.fence (file:///D:/Users/caoren/source/repos/dsh-ai-chat/.tmp/v04-m61-DAjIf0/profiles/web/node_modules/@dsh-groups/plugin/src/host/integration/local.js:145:16) {"}
+{"ms":9360,"stream":"stderr","line":"  code: 'BIND_FAILED',"}
+{"ms":9361,"stream":"stderr","line":"  restartNeeded: false,"}
+{"ms":9361,"stream":"stderr","line":"  [cause]: Error: session_unknown"}
+{"ms":9361,"stream":"stderr","line":"      at check (file:///D:/Users/caoren/source/repos/dsh-ai-chat/.tmp/v04-m61-DAjIf0/profiles/web/node_modules/@dsh-groups/plugin/src/host/identity/keys.js:10:21)"}
+{"ms":9361,"stream":"stderr","line":"      at file:///D:/Users/caoren/source/repos/dsh-ai-chat/.tmp/v04-m61-DAjIf0/profiles/web/node_modules/@dsh-groups/plugin/src/host/identity/runtime.js:23:5"}
+{"ms":9361,"stream":"stderr","line":"      at file:///D:/Users/caoren/source/repos/dsh-ai-chat/.tmp/v04-m61-DAjIf0/profiles/web/node_modules/@dsh-groups/plugin/src/host/identity/runtime.js:44:11"}
+{"ms":9362,"stream":"stderr","line":"      at async Object.resolve (file:///D:/Users/caoren/source/repos/dsh-ai-chat/.tmp/v04-m61-DAjIf0/profiles/web/node_modules/@dsh-groups/plugin/src/host/integration/local.js:55:18)"}
+{"ms":9362,"stream":"stderr","line":"      at async resolveSession (file:///D:/Users/caoren/source/repos/dsh-ai-chat/.tmp/v04-m61-DAjIf0/profiles/web/node_modules/@dsh-groups/plugin/src/host/identity/runtime.js:63:16)"}
+{"ms":9362,"stream":"stderr","line":"      at async binding (file:///D:/Users/caoren/source/repos/dsh-ai-chat/.tmp/v04-m61-DAjIf0/profiles/web/node_modules/@dsh-groups/plugin/src/host/identity/index.js:64:16)"}
+{"ms":9362,"stream":"stderr","line":"      at async advance (file:///D:/Users/caoren/source/repos/dsh-ai-chat/.tmp/v04-m61-DAjIf0/profiles/web/node_modules/@dsh-groups/plugin/src/host/identity/index.js:76:13)"}
+{"ms":9363,"stream":"stderr","line":"      at async publish (file:///D:/Users/caoren/source/repos/dsh-ai-chat/.tmp/v04-m61-DAjIf0/profiles/web/node_modules/@dsh-groups/plugin/src/host/lifecycle/publication.js:50:3)"}
+{"ms":9363,"stream":"stderr","line":"      at async mutate (file:///D:/Users/caoren/source/repos/dsh-ai-chat/.tmp/v04-m61-DAjIf0/profiles/web/node_modules/@dsh-groups/plugin/src/host/lifecycle/index.js:247:21)"}
+{"ms":9363,"stream":"stderr","line":"      at async execute (file:///D:/Users/caoren/source/repos/dsh-ai-chat/.tmp/v04-m61-DAjIf0/profiles/web/node_modules/@dsh-groups/plugin/src/host/lifecycle/index.js:345:51)"}
+{"ms":9363,"stream":"stderr","line":"}"}
+{"ms":9364,"path":"/dsh-groups/v04","status":409}
+{"ms":10095,"label":"created","dom":{"text":"新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n群组\n更多\n工作区\nwork\n新会话\n更多\n群组\n创建群组\n\n群组暂不可用，请稍后重试。\n\n选择群组可打开最新有效普通成员会话。选择“群聊与管理”可留在本页。\n\n还没有群组\n\n目录会话\n\n暂无关联会话","buttons":["","","新会话\nCtrl\n+\nAlt\n+\nN","插件","自动化任务","","群组","","更多","","","","更多","创建群组"],"path":"/","ready":"complete"}}
+{"ms":10164,"selector":".dsg-panel button","text":"添加成员","ok":false}
+{"ms":10165,"label":"error","dom":{"text":"新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n群组\n更多\n工作区\nwork\n新会话\n更多\n群组\n创建群组\n\n群组暂不可用，请稍后重试。\n\n选择群组可打开最新有效普通成员会话。选择“群聊与管理”可留在本页。\n\n还没有群组\n\n目录会话\n\n暂无关联会话","buttons":["","","新会话\nCtrl\n+\nAlt\n+\nN","插件","自动化任务","","群组","","更多","","","","更多","创建群组"],"path":"/","ready":"complete"}}
+{"ms":10345,"chromeClosed":35176,"result":[0,null]}
+{"ms":10346,"failure":"missing .dsg-panel button 添加成员"}
+{"ms":10377,"pid":37464,"code":null,"signal":"SIGTERM","announced":true,"failed":true}

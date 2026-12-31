@@ -8,7 +8,7 @@ function price(tx, c, item, operation) {
   return charge(tx.get(bucket('chains'), item.chainId), c.policy, operation, 0, c.now())
 }
 
-export async function notify(c, deliveryId, transport) {
+export async function notify(c, deliveryId, transport, recovery = false) {
   requireFact(!c.self && typeof transport === 'function')
   c.active()
   const { item, retired } = await c.run(tx => ({ ...load(tx, c, deliveryId),
@@ -21,6 +21,13 @@ export async function notify(c, deliveryId, transport) {
     const live = load(tx, c, deliveryId)
     requireFact(equal(item, live.item))
     advance(tx, c, item, live.history.before, load, event)
+    // A transport acknowledgment can survive a cold, unclaimed DSH turn.
+    // Reopen only inside the priced wake transaction. Any denial rolls it back.
+    if (recovery) {
+      const prior = checked('OutboxItem', tx.get(bucket('outbox'), deliveryId))
+      requireFact(prior.status === 'notified' && prior.attempts > 0 && !live.grant)
+      tx.put(bucket('outbox'), deliveryId, { ...prior, status: 'pending' })
+    }
     const hint = pendingHint(tx, deliveryId, automation)
     checked('HostChain', { ...live.history, state: c.state, wake: hint.wake, item, automation })
     hint.attempts++

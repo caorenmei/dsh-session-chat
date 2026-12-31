@@ -40,6 +40,7 @@ export function createDispatch(options) {
       return c.run(tx => loadBatch(tx, groupId, checked('BatchId', batchId)).progress)
     }),
     wake: delivery('DeliveryId', (c, id) => notify(c, id, ports.transport)),
+    recoverWake: delivery('DeliveryId', (c, id) => notify(c, id, ports.transport, true)),
     claim: delivery('ClaimInput', claim),
     result: delivery('ResultInput', result),
     recordRead(exec, revision, groupId, claimId, versions) {

@@ -1,0 +1,173 @@
+import { is, sameLocation } from '../../../packages/contracts/index.js'
+import { check, digest } from '../identity/keys.js'
+import { drain } from './work.js'
+
+export function selectDefault(groupId,canonical,candidates) {
+  const newest = candidates.filter(c => c.identity.role === 'member' && sameLocation(c.location,canonical))
+    .sort((a,b) => b.createdAtMs - a.createdAtMs)[0]
+  const selection = newest ? {view:'ordinary_member',sessionId:newest.sessionId}
+    : {view:'room',empty:'no_eligible_member'}
+  check(is('DefaultSelection',{groupId,canonical,candidates,selection}))
+  return selection
+}
+
+export async function snapshot(ctx,s) {
+  const { lifecycle, api, owner, store, ports } = s
+  const groups = [], rooms = [], panes = [], directory = [], sessions = [], revisions = {}
+  const registry = ctx.workspaceRegistry
+  const ids = await store.transaction(tx => tx.scan('lifecycle.groups').map(r => r.id))
+  const rows = []
+  for (const id of ids) {
+    let row = await lifecycle.snapshot(id)
+    for (const {sessionId,bindingId,role} of row.record.entries) {
+      if (row.record.state === 'deleted' || role === 'admin' && row.record.state === 'pending_rebind') continue
+      const prior = role === 'admin' ? row.adminArchived :
+        row.inactive.some(b => b.bindingId === bindingId && b.status === 'archived')
+      const archived = registry.archivedSessionIds.includes(sessionId)
+      if (prior === archived || !ctx.agents.get(sessionId)) continue
+      try {
+        await lifecycle.observe({actor:'runtime',profileId:ports.profileId,groupId:id,sessionId,bindingId,
+          expectedRevision:row.revision,correlationId:crypto.randomUUID(),action:archived?'archived':'live'})
+        row = await lifecycle.snapshot(id)
+      } catch { console.warn('Groups archive observation unavailable') }
+    }
+    rows.push(row)
+  }
+  const live = rows.filter(row => row.record.state !== 'deleted')
+  const verified = new Map()
+  for (const w of registry.list()) for (const header of w.getSessionHeaders()) {
+    const sessionId = header.id
+    if (header.agentPreset !== 'standard') continue
+    const {events} = await ctx.sessionQuery.readSession(sessionId)
+    const name = events.findLast(e => e.type === 'session/title')?.data.title?.trim() || sessionId
+    if (!registry.archivedSessionIds.includes(sessionId)) sessions.push({sessionId,name})
+    if (!live.length) continue
+    const exec = {agent:ctx.agents.get(sessionId)}
+    const associations = []
+    let location
+    try { location = (await ports.resolve(sessionId,exec)).location } catch {}
+    for (const {record} of live) {
+      const { groupId, entries } = record
+      if (!entries.some(b => b.sessionId === sessionId || location && sameLocation(location,b.location))) continue
+      const identity = location ? await lifecycle.identity.query(exec,groupId)
+        : {role:'unknown',evidence:'unknown',state:'unverified',reason:'session_unknown'}
+      associations.push({groupId,identity})
+      if (location) verified.set(JSON.stringify([groupId,sessionId]),{sessionId,identity,location,createdAtMs:header.createdAt})
+    }
+    if (!associations.length) continue
+    const memberships = associations.filter(a => is('EffectiveMember',a.identity))
+    const icon = memberships.length ? 'lit' : associations.some(a => a.identity.role === 'unknown') ? 'unknown' : 'unlit'
+    const entry = { targetName:name, selectedGroupId:associations[0].groupId, viewOnly:true,
+      grantsMembership:false,requiresConfirmation:true,target:{sessionId,icon,groups:associations} }
+    check(is('SwitchConfirmation',entry))
+    directory.push(entry)
+    if (memberships.length) {
+      const pane = {sessionId,visible:true,groups:memberships}
+      check(is('MemberPane',pane))
+      panes.push(pane)
+    }
+  }
+  for (const { record, revision, cleanup } of rows) {
+    const {groupId,state,canonical,entries} = record
+    revisions[groupId] = revision
+    if (state === 'deleted') { groups.push({groupId,state,cleanup}); continue }
+    const room = await api.room(owner,revision,groupId)
+    if (!room.ok) {
+      groups.push({groupId,state:'unverified',reason:'unreachable'})
+      continue
+    }
+    const candidates = entries.map(b => verified.get(JSON.stringify([groupId,b.sessionId]))).filter(Boolean)
+    const defaultView = selectDefault(groupId,canonical,candidates)
+    groups.push({groupId,state,roomAvailable:true,managementAvailable:true,defaultView})
+    const members = candidates.filter(c => is('EffectiveMember',c.identity)).map(({sessionId,identity}) =>
+      ({sessionId,role:identity.role,name:sessions.find(a => a.sessionId === sessionId).name}))
+    const deliveries = await store.transaction(tx => tx.scan('messaging.inbox')
+      .filter(r => r.value.groupId === groupId).map(({id,value}) => {
+        const hint = tx.get('messaging.outbox',id)
+        return value.status !== 'queued' ? value.status : hint?.status === 'notified' ? 'notified'
+          : hint?.attempts ? 'handoff_unknown' : 'queued'
+      }))
+    rooms.push({groupId,members,messages:room.value,deliveries})
+  }
+  const panel = groups.length ? {groups} : {empty:'no_groups'}
+  check(is('GroupPanel',panel))
+  return {status:'ready',panel,rooms,panes,directory,sessions,revisions,workspaces:ports.roots()}
+}
+
+export async function command(s,c) {
+  const { lifecycle, api, owner, ports } = s
+  check(is('Identifier',c.requestId))
+  const fields = new Map([
+    ['create',['workspaceId']],['add',['sessionId']],['remove',['sessionId']],
+    ['send',['body','mentions','privateTo']],['pause',[]],['resume',[]],['wake',[]],['cleanup',[]],
+    ['delete',['confirmed']],['deleteAdmin',['confirmed']],['rebind',['confirmed']]
+  ]).get(c.type)
+  check(fields && Object.keys(c).every(k => ['type','requestId',...fields,
+    ...(c.type === 'create' ? [] : ['groupId','revision'])].includes(k)))
+  const groupId = c.type === 'create' ? digest(JSON.stringify([ports.profileId,c.requestId])).slice(0,32) : c.groupId
+  check(is('GroupId',groupId))
+  const row = await lifecycle.snapshot(groupId)
+  const expectedRevision = c.type === 'create' ? null : c.revision
+  if (c.type === 'wake') check(row?.revision === expectedRevision && row.record.state === 'active')
+  if (c.type === 'send') {
+    if ('privateTo' in c) check(is('SessionId',c.privateTo) && !('mentions' in c))
+    const scope = c.privateTo ? {visibility:'private',recipient:{kind:'session',sessionId:c.privateTo}}
+      : {visibility:'public',mentions:c.mentions ?? []}
+    const result = await api.send(owner,expectedRevision,{groupId,requestId:c.requestId,scope,body:c.body})
+    check(result.ok,result.code)
+  } else if (c.type !== 'wake') {
+    const action = new Map(Object.entries({create:'create',add:'add_member',remove:'remove_member',
+      pause:'pause',resume:'resume',rebind:'rebind',delete:'delete_group',deleteAdmin:'delete_admin_session',
+      cleanup:'retry_cleanup'})).get(c.type)
+    check(action)
+    const input = { action, actor:'owner', groupId, expectedRevision, correlationId:c.requestId }
+    if (['create','rebind'].includes(c.type)) Object.assign(input,{mode:'group',
+      canonical:c.type === 'create' ? ports.canonical(c.workspaceId) : row.record.canonical})
+    if (['add','remove'].includes(c.type)) {
+      input.sessionId = c.sessionId
+      if (c.type === 'add') await ports.targetExec(c.sessionId)
+    }
+    if (['delete','deleteAdmin','rebind'].includes(c.type)) check(c.confirmed === true)
+    if (c.type === 'delete') input.confirmed = true
+    if (c.type === 'deleteAdmin') input.sessionId = row.record.adminSessionId
+    await lifecycle.command(owner,input)
+  }
+  if (['send','resume','rebind','wake'].includes(c.type)) {
+    const failures = await drain(s,c.type === 'wake',groupId)
+    if (c.type === 'wake') check(!failures.length)
+    if (failures.length) console.warn('Groups pending wake',failures.join(','))
+  }
+}
+
+export function route(ctx,s) {
+  return ctx.webServer.register({kind:'exact',path:'/dsh-groups/v04',auth:'required',
+    async handler(req,res,peer) {
+      res.setHeader('Cache-Control','no-store')
+      res.setHeader('Content-Type','application/json')
+      try {
+        check(peer?.principal.kind === 'owner' && !peer.signal.aborted &&
+          ['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress) &&
+          req.method === 'POST' && req.headers['sec-fetch-site'] === 'same-origin' &&
+          req.headers['content-type'] === 'application/json')
+        let body = ''
+        req.setEncoding('utf8')
+        for await (const part of req) { body += part; check(body.length <= 65536) }
+        const data = JSON.parse(body)
+        check(JSON.stringify(data) === body)
+        const view = await s.run(async () => {
+          peer.signal.throwIfAborted()
+          if (data !== null) await command(s,data)
+          peer.signal.throwIfAborted()
+          return snapshot(ctx,s)
+        })
+        peer.signal.throwIfAborted()
+        res.end(JSON.stringify(view))
+      } catch (error) {
+        console.warn('Groups request failed',error.code ?? 'UNAVAILABLE')
+        res.writeHead(409)
+        res.end('{"status":"error"}')
+      }
+    }
+  })
+}
+
