@@ -1,0 +1,48 @@
+✔ owner routing, public projection and untrusted input (467.3359ms)
+✔ private endpoints, human thread only and zero fan-out reply (518.3841ms)
+✔ public explicit multi-hop and durable concurrent replay (471.7104ms)
+✔ hint-only handoff, concurrent claim, first terminal and unknown (500.9568ms)
+✔ paused retains grant and queue without new activity (519.4462ms)
+✔ pending_rebind retains grant and queue without new activity (562.6059ms)
+✔ removal serialized with claim, removal first = true (582.3266ms)
+✔ removal serialized with claim, removal first = false (658.3116ms)
+✔ late SQLite callback failure rolls back receipt, counters, fan-out and hints (370.9679ms)
+✔ no defaults and policy drift cannot create work or prevent existing recovery (457.3963ms)
+✔ atomic budget boundary {"hops":1} (411.9661ms)
+✔ atomic budget boundary {"deliveries":2} (421.3366ms)
+✔ atomic budget boundary {"quota":5} (385.9359ms)
+✔ atomic budget boundary {"rate":1} (452.4937ms)
+✔ no preemption, fresh grant IDs, no charge on failure or recovery (480.9949ms)
+✔ memory read versions match actual M3.3 observations and cannot be replaced (475.374ms)
+✔ a wrong target context or missing binding file rejects every recipient (368.9828ms)
+✔ missing immutable ancestry blocks all effects including recovery (404.9801ms)
+✔ clock rollover during authorization and exhausted notification quota fail closed (389.7408ms)
+✔ dispatch lookup requires original exact admin route including direct private (369.9079ms)
+✔ stored request comparison spans operations and preserves optional fields (319.0837ms)
+✔ revocation denies even terminal replay and prior private reply receipts (498.6953ms)
+✔ a lost transport response spends one attempt and never resends content (352.7151ms)
+✔ overdrawn stored counter cannot be reset by window rollover or a reply (269.1232ms)
+✔ worker restart recovers the same grant and terminal response without new authority (301.2254ms)
+✔ private trigger, concurrent duplicate, exact replay, shared keys and durable receipt (494.7877ms)
+✔ whole plan rejected on bad target, duplicate, bounds, configuration, or planner failure (491.6583ms)
+✔ staged store fault rolls back budget, batch, tasks, receipts and notifications (470.0698ms)
+✔ nonadmin, forged inputs, missing authority and trigger substitution cannot plan (465.3122ms)
+✔ budget absence or exhaustion cannot publish even one item (399.0249ms)
+✔ independent outcomes, queued cancellation, warning, linked retry and restart (787.3621ms)
+✔ paused preserves queue and results, blocks new planning, retry and wakes (596.2599ms)
+✔ pending_rebind preserves queue and results, blocks new planning, retry and wakes (707.7573ms)
+✔ revocation and rejoin cannot recover the old recipient generation (951.9519ms)
+✔ multi-hop public trigger, mixed FIFO, unrelated chain and repeated message attempts (830.0417ms)
+✔ changed task, ghost, unexpected delivery, wrong binding or chain block reuse (764.5167ms)
+✔ retry keeps immutable memory, charges once, cannot exceed chain delivery limit (582.1773ms)
+✔ unknown binding, missing root and repeated generated IDs leave no partial publication (441.1041ms)
+✔ cancel and claim serialize, owner alone can cancel the queued retry (556.8294ms)
+✔ receipt resolves a lost response after trigger completion, new work needs an outstanding grant (506.5461ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11167.1786
