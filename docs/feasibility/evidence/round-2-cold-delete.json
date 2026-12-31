@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-31T07:22:23.304Z",
+  "steps": {
+    "beforeDeleteListed": false,
+    "deleteEvent": [
+      {
+        "at": "2026-12-31T07:22:24.691Z",
+        "sessionIds": [
+          "session-00583050-639d-439a-8a96-01831be759ba"
+        ]
+      }
+    ],
+    "coldDelete": {
+      "deleted": [
+        "session-00583050-639d-439a-8a96-01831be759ba"
+      ]
+    },
+    "afterDeleteListed": false
+  },
+  "sessionId": "session-00583050-639d-439a-8a96-01831be759ba",
+  "finishedAt": "2026-12-31T07:22:24.846Z"
+}

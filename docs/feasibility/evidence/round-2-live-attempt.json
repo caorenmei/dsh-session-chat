@@ -1,0 +1,362 @@
+{
+  "startedAt": "2026-12-31T07:22:49.196Z",
+  "steps": {
+    "create": {
+      "sessionId": "session-ad4b4ecf-fec8-40a3-9c22-3b8e47d60fc9",
+      "agentPreset": "standard"
+    },
+    "createdWithRequestedId": true,
+    "promptRequest": {
+      "type": "prompt",
+      "requestId": "probe-request-e994f3e4-4798-43ec-8304-462d1cdeacd9"
+    },
+    "prompt": {
+      "first": {
+        "accepted": true
+      },
+      "second": {
+        "accepted": true
+      }
+    },
+    "snapshotKeys": [
+      "session",
+      "inheritedEventCount",
+      "events"
+    ],
+    "events": [
+      {
+        "type": "permission/preset",
+        "seq": 0,
+        "dataKeys": [
+          "preset"
+        ],
+        "sourceKinds": [],
+        "rpcIds": [],
+        "hasMarker": false,
+        "snippet": "{\"preset\":\"workspace-write\"}"
+      },
+      {
+        "type": "sandbox/mode",
+        "seq": 1,
+        "dataKeys": [
+          "mode"
+        ],
+        "sourceKinds": [],
+        "rpcIds": [],
+        "hasMarker": false,
+        "snippet": "{\"mode\":\"workspace-write\"}"
+      },
+      {
+        "type": "approval/policy",
+        "seq": 2,
+        "dataKeys": [
+          "policy"
+        ],
+        "sourceKinds": [],
+        "rpcIds": [],
+        "hasMarker": false,
+        "snippet": "{\"policy\":\"ask\"}"
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 3,
+        "dataKeys": [
+          "target",
+          "start",
+          "inserted"
+        ],
+        "sourceKinds": [
+          "user"
+        ],
+        "rpcIds": [
+          "probe-request-e994f3e4-4798-43ec-8304-462d1cdeacd9"
+        ],
+        "hasMarker": true,
+        "snippet": "{\"target\":\"next-turn\",\"start\":0,\"inserted\":[{\"content\":[{\"type\":\"text\",\"text\":\"dsh-feasibility-probe-notification. Please take no action.\"}],\"source\":{\"kind\":\"user\",\"rpcId\":\"probe-request-e994f3e4-4798-43ec-8304-462d1cdeacd9\"},\"role\":\"user\",\"id\":\"8b82a216-51c3-4471-b5e5-883e1833cc5f\"}]}"
+      },
+      {
+        "type": "turn/start",
+        "seq": 4,
+        "dataKeys": [
+          "turn"
+        ],
+        "sourceKinds": [],
+        "rpcIds": [],
+        "hasMarker": false,
+        "snippet": "{\"turn\":1}"
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 5,
+        "dataKeys": [
+          "target",
+          "start",
+          "removedCount",
+          "inserted"
+        ],
+        "sourceKinds": [],
+        "rpcIds": [],
+        "hasMarker": false,
+        "snippet": "{\"target\":\"next-turn\",\"start\":0,\"removedCount\":1,\"inserted\":[]}"
+      },
+      {
+        "type": "step/start",
+        "seq": 6,
+        "dataKeys": [
+          "turn",
+          "step"
+        ],
+        "sourceKinds": [],
+        "rpcIds": [],
+        "hasMarker": false,
+        "snippet": "{\"turn\":1,\"step\":1}"
+      },
+      {
+        "type": "system/message",
+        "seq": 7,
+        "dataKeys": [
+          "turn",
+          "step",
+          "message"
+        ],
+        "sourceKinds": [],
+        "rpcIds": [],
+        "hasMarker": false,
+        "snippet": "{\"turn\":1,\"step\":1,\"message\":{\"role\":\"system\",\"content\":[{\"type\":\"text\",\"text\":\"You are an AI agent powered by DeepSeek Harness.\"},{\"type\":\"text\",\"text\":\"You are a coding agent powered by the deepseek-flash model.\"},{\"type\":\"text\",\"text\":\"Send the user a 1–2 sentence update before starting and at natural checkpoints so"
+      },
+      {
+        "type": "user/message",
+        "seq": 8,
+        "dataKeys": [
+          "content",
+          "source",
+          "role",
+          "id"
+        ],
+        "sourceKinds": [
+          "user"
+        ],
+        "rpcIds": [
+          "probe-request-e994f3e4-4798-43ec-8304-462d1cdeacd9"
+        ],
+        "hasMarker": true,
+        "snippet": "{\"content\":[{\"type\":\"text\",\"text\":\"dsh-feasibility-probe-notification. Please take no action.\"}],\"source\":{\"kind\":\"user\",\"rpcId\":\"probe-request-e994f3e4-4798-43ec-8304-462d1cdeacd9\"},\"role\":\"user\",\"id\":\"8b82a216-51c3-4471-b5e5-883e1833cc5f\"}"
+      },
+      {
+        "type": "user/message",
+        "seq": 9,
+        "dataKeys": [
+          "content",
+          "source",
+          "role",
+          "id"
+        ],
+        "sourceKinds": [
+          "agent-instructions"
+        ],
+        "rpcIds": [],
+        "hasMarker": false,
+        "snippet": "{\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.\\n\\nInstructions from: ~/.agent"
+      },
+      {
+        "type": "user/message",
+        "seq": 10,
+        "dataKeys": [
+          "content",
+          "source",
+          "role",
+          "id"
+        ],
+        "sourceKinds": [
+          "runtime-context"
+        ],
+        "rpcIds": [],
+        "hasMarker": false,
+        "snippet": "{\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe following information describes your current session:\\n\\nCurrent working directory: \\\"D:\\\\\\\\Users\\\\\\\\caoren\\\\\\\\source\\\\\\\\repos\\\\\\\\dsh-ai-chat\\\\\\\\.tmp\\\\\\\\probe-workspace\\\".\\n\\nCurrent DSH file policy: workspace-write. Any available operation enforced by the DSH f"
+      },
+      {
+        "type": "user/message",
+        "seq": 11,
+        "dataKeys": [
+          "content",
+          "source",
+          "role",
+          "id"
+        ],
+        "sourceKinds": [
+          "skill-catalog"
+        ],
+        "rpcIds": [],
+        "hasMarker": false,
+        "snippet": "{\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder>\\nA skill is a reusable set of task-specific instructions. The following skills are available in this session:\\n\\n<available_skills>\\n- `computer-use`: MUST read and follow this entire skill before any cua tool call, including capability queries, accessibility reads, "
+      },
+      {
+        "type": "user/message",
+        "seq": 12,
+        "dataKeys": [
+          "content",
+          "source",
+          "role",
+          "id"
+        ],
+        "sourceKinds": [
+          "time-context"
+        ],
+        "rpcIds": [],
+        "hasMarker": false,
+        "snippet": "{\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder>\\nTime sampled while preparing turn 1, step 1: 2026-12-31T15:22:50+08:00[Asia/Shanghai]\\nBrowser time zone for this request: unavailable. Ask the user to clarify otherwise-unqualified dates and times.\\nElapsed since the preceding model-visible message: unavailable.\\n<"
+      },
+      {
+        "type": "request/header",
+        "seq": 13,
+        "dataKeys": [
+          "header",
+          "reason"
+        ],
+        "sourceKinds": [],
+        "rpcIds": [],
+        "hasMarker": false,
+        "snippet": "{\"header\":{\"config\":{\"provider\":\"deepseek-official\",\"model\":\"deepseek-flash\",\"maxTokens\":256000,\"reasoningEffort\":\"high\"},\"adapterDefaults\":{\"reasoningEffort\":true,\"maxTokens\":true},\"tools\":[{\"name\":\"apply_patch\",\"description\":\"Create, update, delete, or move UTF-8 text files with one patch; prefer it over multiple edi"
+      },
+      {
+        "type": "request/context",
+        "seq": 14,
+        "dataKeys": [
+          "provider",
+          "model",
+          "contextWindow",
+          "systemPromptUpdate"
+        ],
+        "sourceKinds": [],
+        "rpcIds": [],
+        "hasMarker": false,
+        "snippet": "{\"provider\":\"deepseek-official\",\"model\":\"deepseek-flash\",\"contextWindow\":1048576,\"systemPromptUpdate\":\"in-history\"}"
+      },
+      {
+        "type": "session/title",
+        "seq": 15,
+        "dataKeys": [
+          "title",
+          "messageSeqs",
+          "source"
+        ],
+        "sourceKinds": [
+          "fallback"
+        ],
+        "rpcIds": [],
+        "hasMarker": true,
+        "snippet": "{\"title\":\"dsh-feasibility-probe-notification. Plea\",\"messageSeqs\":[8],\"source\":{\"kind\":\"fallback\"}}"
+      },
+      {
+        "type": "session/title-llm-request",
+        "seq": 16,
+        "dataKeys": [
+          "titleProvider",
+          "messageSeqs",
+          "route",
+          "system",
+          "messages",
+          "maxTokens",
+          "reasoningEffort"
+        ],
+        "sourceKinds": [
+          "dsh-session-title-llm"
+        ],
+        "rpcIds": [],
+        "hasMarker": true,
+        "snippet": "{\"titleProvider\":\"session-title-first-prompt-llm\",\"messageSeqs\":[8],\"route\":{\"provider\":\"deepseek-official\",\"model\":\"deepseek-flash\"},\"system\":\"Create a concise title for an AI coding-assistant session from the supplied human messages.\\nReturn only the title on one line, **in plain text of natural language**, with no q"
+      },
+      {
+        "type": "assistant/attempt",
+        "seq": 17,
+        "dataKeys": [
+          "turn",
+          "step",
+          "stream"
+        ],
+        "sourceKinds": [],
+        "rpcIds": [],
+        "hasMarker": false,
+        "snippet": "{\"turn\":1,\"step\":1,\"stream\":[{\"type\":\"chunk\",\"time\":1798701770857,\"chunk\":{\"type\":\"finish\",\"reason\":{\"kind\":\"error\",\"failure\":{\"message\":\"llm-deepseek: no API key for provider route \\\"deepseek-official\\\"; store DEEPSEEK_API_KEY through the credentials service (the web Models page writes it), or export DEEPSEEK_API_KEY "
+      },
+      {
+        "type": "step/end",
+        "seq": 18,
+        "dataKeys": [
+          "turn",
+          "step"
+        ],
+        "sourceKinds": [],
+        "rpcIds": [],
+        "hasMarker": false,
+        "snippet": "{\"turn\":1,\"step\":1}"
+      },
+      {
+        "type": "turn/end",
+        "seq": 19,
+        "dataKeys": [
+          "turn",
+          "reason"
+        ],
+        "sourceKinds": [],
+        "rpcIds": [],
+        "hasMarker": false,
+        "snippet": "{\"turn\":1,\"reason\":{\"kind\":\"error\",\"error\":{\"message\":\"llm-deepseek: no API key for provider route \\\"deepseek-official\\\"; store DEEPSEEK_API_KEY through the credentials service (the web Models page writes it), or export DEEPSEEK_API_KEY in the launching environment\",\"code\":\"MISSING_CREDENTIAL\"}}}"
+      }
+    ],
+    "requestIdCarrierCount": 2,
+    "requestIdCarriers": [
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 3,
+        "dataKeys": [
+          "target",
+          "start",
+          "inserted"
+        ],
+        "sourceKinds": [
+          "user"
+        ],
+        "rpcIds": [
+          "probe-request-e994f3e4-4798-43ec-8304-462d1cdeacd9"
+        ],
+        "hasMarker": true,
+        "snippet": "{\"target\":\"next-turn\",\"start\":0,\"inserted\":[{\"content\":[{\"type\":\"text\",\"text\":\"dsh-feasibility-probe-notification. Please take no action.\"}],\"source\":{\"kind\":\"user\",\"rpcId\":\"probe-request-e994f3e4-4798-43ec-8304-462d1cdeacd9\"},\"role\":\"user\",\"id\":\"8b82a216-51c3-4471-b5e5-883e1833cc5f\"}]}"
+      },
+      {
+        "type": "user/message",
+        "seq": 8,
+        "dataKeys": [
+          "content",
+          "source",
+          "role",
+          "id"
+        ],
+        "sourceKinds": [
+          "user"
+        ],
+        "rpcIds": [
+          "probe-request-e994f3e4-4798-43ec-8304-462d1cdeacd9"
+        ],
+        "hasMarker": true,
+        "snippet": "{\"content\":[{\"type\":\"text\",\"text\":\"dsh-feasibility-probe-notification. Please take no action.\"}],\"source\":{\"kind\":\"user\",\"rpcId\":\"probe-request-e994f3e4-4798-43ec-8304-462d1cdeacd9\"},\"role\":\"user\",\"id\":\"8b82a216-51c3-4471-b5e5-883e1833cc5f\"}"
+      }
+    ],
+    "delete": {
+      "deleteError": {
+        "name": "SessionAlreadyOwnedError",
+        "message": "session \"session-ad4b4ecf-fec8-40a3-9c22-3b8e47d60fc9\" is already owned by an active write handle"
+      }
+    },
+    "afterDeleteListed": false,
+    "archive": {
+      "ok": true
+    },
+    "deleteAfterArchive": {
+      "name": "SessionAlreadyOwnedError",
+      "message": "session \"session-ad4b4ecf-fec8-40a3-9c22-3b8e47d60fc9\" is already owned by an active write handle"
+    }
+  },
+  "sessionId": "session-ad4b4ecf-fec8-40a3-9c22-3b8e47d60fc9",
+  "finishedAt": "2026-12-31T07:22:54.083Z"
+}

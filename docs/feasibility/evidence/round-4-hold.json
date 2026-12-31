@@ -1,0 +1,38 @@
+{
+  "startedAt": "2026-12-31T07:28:16.864Z",
+  "stage": "hold",
+  "steps": {
+    "normal": {
+      "sessionId": "session-a40529db-efcd-4afe-b8ff-2199d146be57",
+      "live": true,
+      "hasDispose": true
+    },
+    "raced": {
+      "sessionId": "session-83814be8-830a-4175-a4a4-a4e480b478ce",
+      "live": true,
+      "hasDispose": true
+    },
+    "visibleThroughControllerList": [
+      "session-83814be8-830a-4175-a4a4-a4e480b478ce",
+      "session-a40529db-efcd-4afe-b8ff-2199d146be57",
+      "session-ad4b4ecf-fec8-40a3-9c22-3b8e47d60fc9",
+      "session-1535a0b1-e53d-4a32-b44c-c62251a28f9f",
+      "session-08dff11e-020e-4142-82a6-5d43f93943fd"
+    ],
+    "visibleThroughQuery": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "record": {
+    "normal": "session-a40529db-efcd-4afe-b8ff-2199d146be57",
+    "raced": "session-83814be8-830a-4175-a4a4-a4e480b478ce",
+    "cwd": "D:\\Users\\caoren\\source\\repos\\dsh-ai-chat\\.tmp\\probe-workspace",
+    "preset": "standard",
+    "createdAt": "2026-12-31T07:28:18.342Z"
+  },
+  "finishedAt": "2026-12-31T07:28:18.357Z"
+}

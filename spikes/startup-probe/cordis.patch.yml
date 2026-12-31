@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-startup-probe
+      name: dsh-startup-probe
