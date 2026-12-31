@@ -1,0 +1,260 @@
+Windows v25.9.0 SQLite 3.51.3 | isolated cwd for tests, DSH_HOME and temp under tests/review/G4-rereview-tmp-*
+> git rev-parse HEAD
+da96c696e7a1c0ad5989ef76a2e00f1e04bf299c
+exit 0
+> git diff --name-status a75ef2e HEAD
+A	evidence/v04/M4.1/README.md
+A	evidence/v04/M4.1/SHA256SUMS
+A	evidence/v04/M4.1/check.mjs
+A	evidence/v04/M4.1/results.txt
+A	evidence/v04/M4.2/README.md
+A	evidence/v04/M4.2/SHA256SUMS
+A	evidence/v04/M4.2/after.txt
+A	evidence/v04/M4.2/before.txt
+A	evidence/v04/M4.2/check.mjs
+A	evidence/v04/M4.2/messaging.mjs
+A	evidence/v04/M4.2/results.txt
+A	reviews/v04/G4-review.md
+A	src/host/dispatch/README.md
+A	src/host/dispatch/commands.js
+A	src/host/dispatch/delivery.js
+A	src/host/dispatch/history.js
+A	src/host/dispatch/index.js
+A	src/host/messaging/README.md
+A	src/host/messaging/delivery.js
+A	src/host/messaging/gate.js
+A	src/host/messaging/index.js
+A	src/host/messaging/ledger.js
+A	src/host/messaging/messages.js
+A	src/host/messaging/queue.js
+A	tests/host/dispatch/fixture.js
+A	tests/host/dispatch/index.js
+A	tests/host/messaging/fixture.js
+A	tests/host/messaging/index.js
+A	tests/review/G4-independent.mjs
+A	tests/review/G4-probes.mjs
+A	tests/review/G4-results.txt
+exit 0
+> git diff --stat 619ff19 HEAD -- packages/contracts
+exit 0
+> git diff --stat HEAD
+exit 0
+> node evidence/v04/M4.1/check.mjs
+33 files verified
+exit 0
+> node evidence/v04/M4.2/check.mjs
+40 files verified
+exit 0
+> node packages/contracts/generate.js --check
+exit 0
+> node --test --test-reporter=spec tests/host/messaging
+✔ owner routing, public projection and untrusted input (412.1589ms)
+✔ private endpoints, human thread only and zero fan-out reply (405.4183ms)
+✔ public explicit multi-hop and durable concurrent replay (378.2957ms)
+✔ hint-only handoff, concurrent claim, first terminal and unknown (390.1437ms)
+✔ paused retains grant and queue without new activity (407.2894ms)
+✔ pending_rebind retains grant and queue without new activity (534.1915ms)
+✔ removal serialized with claim, removal first = true (523.5357ms)
+✔ removal serialized with claim, removal first = false (490.02ms)
+✔ late SQLite callback failure rolls back receipt, counters, fan-out and hints (303.3464ms)
+✔ no defaults and policy drift cannot create work or prevent existing recovery (369.2399ms)
+✔ atomic budget boundary {"hops":1} (315.6468ms)
+✔ atomic budget boundary {"deliveries":2} (372.377ms)
+✔ atomic budget boundary {"quota":5} (351.1411ms)
+✔ atomic budget boundary {"rate":1} (322.1286ms)
+✔ no preemption, fresh grant IDs, no charge on failure or recovery (387.882ms)
+✔ memory read versions match actual M3.3 observations and cannot be replaced (405.7528ms)
+✔ a wrong target context or missing binding file rejects every recipient (279.1969ms)
+✔ missing immutable ancestry blocks all effects including recovery (348.9643ms)
+✔ clock rollover during authorization and exhausted notification quota fail closed (319.9883ms)
+✔ dispatch lookup requires original exact admin route including direct private (377.2202ms)
+✔ stored request comparison spans operations and preserves optional fields (345.8653ms)
+✔ revocation denies even terminal replay and prior private reply receipts (525.2634ms)
+✔ a lost transport response spends one attempt and never resends content (333.7462ms)
+✔ overdrawn stored counter cannot be reset by window rollover or a reply (298.6386ms)
+✔ worker restart recovers the same grant and terminal response without new authority (362.2434ms)
+✔ spent public delivery yields after restart, failed handoff = false (446.8815ms)
+✔ spent public delivery yields after restart, failed handoff = true (449.1108ms)
+✔ reply spends last quota before wake, direct advancement waits through pause (475.7891ms)
+✔ rate waits preserve FIFO at exact claim price and full hop and delivery caps (423.5869ms)
+✔ private reply generation must match original inbox on read and replay after reopen (546.9275ms)
+✔ unverified prior policy and a failed successor insert cannot retire a head (386.2946ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12443.7094
+exit 0
+> node --test --test-reporter=spec tests/host/dispatch evidence/v04/M4.2/messaging.mjs
+✔ owner routing, public projection and untrusted input (453.3805ms)
+✔ private endpoints, human thread only and zero fan-out reply (519.5358ms)
+✔ public explicit multi-hop and durable concurrent replay (453.8164ms)
+✔ hint-only handoff, concurrent claim, first terminal and unknown (502.9775ms)
+✔ paused retains grant and queue without new activity (514.199ms)
+✔ pending_rebind retains grant and queue without new activity (571.8016ms)
+✔ removal serialized with claim, removal first = true (588.5503ms)
+✔ removal serialized with claim, removal first = false (621.7444ms)
+✔ late SQLite callback failure rolls back receipt, counters, fan-out and hints (377.7265ms)
+✔ no defaults and policy drift cannot create work or prevent existing recovery (454.4134ms)
+✔ atomic budget boundary {"hops":1} (409.7965ms)
+✔ atomic budget boundary {"deliveries":2} (404.0907ms)
+✔ atomic budget boundary {"quota":5} (374.54ms)
+✔ atomic budget boundary {"rate":1} (421.7749ms)
+✔ no preemption, fresh grant IDs, no charge on failure or recovery (458.7784ms)
+✔ memory read versions match actual M3.3 observations and cannot be replaced (496.4249ms)
+✔ a wrong target context or missing binding file rejects every recipient (360.3012ms)
+✔ missing immutable ancestry blocks all effects including recovery (413.0204ms)
+✔ clock rollover during authorization and exhausted notification quota fail closed (424.4978ms)
+✔ dispatch lookup requires original exact admin route including direct private (445.9266ms)
+✔ stored request comparison spans operations and preserves optional fields (383.5344ms)
+✔ revocation denies even terminal replay and prior private reply receipts (543.1239ms)
+✔ a lost transport response spends one attempt and never resends content (325.9344ms)
+✔ overdrawn stored counter cannot be reset by window rollover or a reply (295.4543ms)
+✔ worker restart recovers the same grant and terminal response without new authority (306.5861ms)
+✔ spent public delivery yields after restart, failed handoff = false (471.8945ms)
+✔ spent public delivery yields after restart, failed handoff = true (480.3152ms)
+✔ reply spends last quota before wake, direct advancement waits through pause (410.7796ms)
+✔ rate waits preserve FIFO at exact claim price and full hop and delivery caps (442.7184ms)
+✔ private reply generation must match original inbox on read and replay after reopen (544.0024ms)
+✔ unverified prior policy and a failed successor insert cannot retire a head (372.0079ms)
+✔ private trigger, concurrent duplicate, exact replay, shared keys and durable receipt (483.0396ms)
+✔ whole plan rejected on bad target, duplicate, bounds, configuration, or planner failure (497.4899ms)
+✔ staged store fault rolls back budget, batch, tasks, receipts and notifications (437.8566ms)
+✔ nonadmin, forged inputs, missing authority and trigger substitution cannot plan (470.3392ms)
+✔ budget absence or exhaustion cannot publish even one item (399.8898ms)
+✔ independent outcomes, queued cancellation, warning, linked retry and restart (791.5335ms)
+✔ paused preserves queue and results, blocks new planning, retry and wakes (610.6578ms)
+✔ pending_rebind preserves queue and results, blocks new planning, retry and wakes (698.951ms)
+✔ revocation and rejoin cannot recover the old recipient generation (950.2521ms)
+✔ multi-hop public trigger, mixed FIFO, unrelated chain and repeated message attempts (799.3505ms)
+✔ changed task, ghost, unexpected delivery, wrong binding or chain block reuse (734.7612ms)
+✔ retry keeps immutable memory, charges once, cannot exceed chain delivery limit (586.0614ms)
+✔ unknown binding, missing root and repeated generated IDs leave no partial publication (433.2631ms)
+✔ cancel and claim serialize, owner alone can cancel the queued retry (561.7309ms)
+✔ receipt resolves a lost response after trigger completion, new work needs an outstanding grant (525.9206ms)
+✔ spent messages yield to a task and spent siblings yield to a new message (656.2092ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14005.8328
+exit 0
+> node --test --test-reporter=spec tests/review/G4-independent.mjs
+messaging {"b":"i7","fresh":"i15","oldClaim":{"ok":false,"code":"BUDGET_EXCEEDED"},"wake":{"ok":true,"value":{"notified":true,"attempts":1}},"claim":{"ok":true,"value":{"claimId":"i18","access":"first","work":{"message":{"groupId":"g","messageId":"i13","sender":{"kind":"owner"},"requestId":"new","chainId":"i14","scope":{"visibility":"private","recipient":{"kind":"session","sessionId":"b"}},"body":"hello"}}}},"rows":[["i15","claimed"],["i6","succeeded"],["i7","cancelled"]],"quota":[{"limit":5,"used":3},{"limit":5,"used":4}],"hints":[{"deliveryId":"i6","hint":"claim"},{"deliveryId":"i7","hint":"claim"},{"deliveryId":"i15","hint":"claim"}]}
+dispatch {"b":"i7","fresh":"i17","oldClaim":{"ok":false,"code":"BUDGET_EXCEEDED"},"wake":{"ok":true,"value":{"notified":true,"attempts":1}},"claim":{"ok":true,"value":{"claimId":"i21","access":"first","work":{"message":{"groupId":"g","messageId":"i15","sender":{"kind":"owner"},"requestId":"new","chainId":"i16","scope":{"visibility":"private","recipient":{"kind":"session","sessionId":"b"}},"body":"hello"}}}},"rows":[["i17","claimed"],["i6","succeeded"],["i7","cancelled"]],"quota":[{"limit":5,"used":3},{"limit":5,"used":4}],"hints":[{"deliveryId":"i6","hint":"claim"},{"deliveryId":"i7","hint":"claim"},{"deliveryId":"i17","hint":"claim"}]}
+✔ messaging fresh private message after shared public quota runs low (432.7147ms)
+✔ dispatch fresh private message after shared public quota runs low (441.4667ms)
+✔ dispatch from retried admin message survives completion without a second plan (421.2218ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1442.821
+exit 0
+> node --test --test-reporter=spec tests/review/G4-probes.mjs
+M4.1 old then fresh wake/claim [ 'BUDGET_EXCEEDED', 'BUDGET_EXCEEDED', true, true ] pending [] quotas [ { limit: 5, used: 3 }, { limit: 5, used: 5 } ]
+M4.1 after single field fault { parent: 'FORBIDDEN', replyBody: undefined, receipt: false }
+M4.2 old then fresh wake/claim [ 'BUDGET_EXCEEDED', 'BUDGET_EXCEEDED', true, true ] pending [] quotas [ { limit: 5, used: 3 }, { limit: 5, used: 5 } ]
+M4.2 after single field fault { parent: 'FORBIDDEN', replyBody: undefined, receipt: false }
+✔ M4.1 private isolation, routing, race and pending recovery (565.8339ms)
+✔ M4.1 exhausted message must not permanently strand a fresh human chain (422.7055ms)
+✔ M4.1 contradictory private author generation must deny history and receipt (484.4774ms)
+✔ M4.2 private isolation, routing, race and pending recovery (515.2686ms)
+✔ M4.2 exhausted message must not permanently strand a fresh human chain (406.5159ms)
+✔ M4.2 contradictory private author generation must deny history and receipt (529.3271ms)
+✔ M4.2 invalid last target, competing plans, late retry rollback and terminal isolation (681.2908ms)
+✔ M4.2 missing sibling task blocks recovery, result, replay and publication (403.4207ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4154.359
+exit 0
+> node --test --test-reporter=spec packages/contracts/contracts.test.js
+✔ generated declarations match registry (1.5621ms)
+✔ closed identity documents and exact Host locators (0.871ms)
+✔ canonical UTF-8 bytes cover protected header and payload independently of key order (1.0666ms)
+✔ unknown is never none, verified or a pending admin (0.1784ms)
+✔ only verified permanent absence can enter pending, archive pauses (0.2715ms)
+✔ owner group-mode creation and rebind require new admin and original directory (0.2676ms)
+✔ terminal group deletion retains sessions and binds both tombstones (0.3047ms)
+✔ runtime caller stays outside every model argument (0.4583ms)
+✔ sender key, delivery authorization and first terminal result are unique (0.9262ms)
+✔ message recipients, wake privacy and budget limits (0.5888ms)
+✔ batch commits require all task, delivery and notification links (0.5408ms)
+✔ self-check, icon, pane and switch disclose only closed fields (0.5159ms)
+✔ default is newest verified ordinary member in canonical directory or room empty state (0.3656ms)
+✔ same key reuses only matching content, including dispatch replay (0.4631ms)
+✔ charges cannot replace human root, reset counters or raise ceilings (0.2049ms)
+✔ room entries exclude private data and internal calls (0.0992ms)
+✔ paused and pending retain existing results without admitting new work (0.1867ms)
+✔ manual retries need a linked earlier attempt and separate delivery (0.7831ms)
+✔ P1/P2 private replies return only to owner and cannot create a delivery (1.5354ms)
+✔ OwnerSend private target is one exact session, never the owner or a second destination (0.3626ms)
+✔ public routing validates every live target and reserves empty mentions for admin (0.2501ms)
+✔ R0-R4 retry snapshot preserves exact binding, chain, session and new receipt ownership (0.5553ms)
+✔ retry is owner-confirmed, charged and atomic, never a revoked grant, success or cycle (1.2071ms)
+✔ U1 same-group lifecycle must agree, paused and pending retain verified ordinary members (0.6146ms)
+✔ P3/P4 message and room attribution require a distinct parent for sessions (0.1625ms)
+✔ I1 all C0, DEL and C1 controls are invalid inside identifiers (0.1089ms)
+✔ automatic work requires explicit matching Host policy, time and exact costs (0.4423ms)
+✔ claim wins only while active and bound, recovery reuses original grant without new work (0.4259ms)
+✔ memory distinguishes unused, checked absent and versioned empty files (0.0945ms)
+✔ pause causes, failed rebind and late cleanup cannot reactivate a group (0.1923ms)
+✔ private claim recovery discloses only the addressed message to its exact endpoint (0.2803ms)
+✔ dispatch requires exact live admin, every bound target and matching policy charge (0.4277ms)
+✔ RR-1 human messages have no parent and automatic answers never mint a root (1.1839ms)
+✔ RR-1 HostChain joins every public hop to the stored root and exact parent (0.7255ms)
+✔ RR-2 retries verify unique source author, chain, request and exact endpoint (1.3538ms)
+✔ RR-2 first reads bind author to budget, recovery binds stored path without policy (1.0101ms)
+✔ RR-1/RR-2 dispatch, batch retries, task reads and wakes share the pinned chain (1.2076ms)
+✔ R3-1 dispatch, wake, first claim, recovery and retry use the final trigger endpoint (2.3677ms)
+✔ R3-1 retry matches the recorded trigger binding and permits other mentioned recipients (0.822ms)
+✔ R3-2 message and batch retries join all root, middle and leaf deliveries by ID (3.8319ms)
+✔ R3-2 dispatch, wake and both claim modes reject group or chain changes at every hop (2.1376ms)
+✔ R4-1 either failed endpoint requires explicit multi-mention (0.6704ms)
+✔ R4-1 supplied snapshots enforce one endpoint on wake, first read, recovery and earlier hops (1.2599ms)
+✔ R4-2 one binding per session on both task choices across all reuse branches (1.767ms)
+✔ R4-1 dispatch checks every supplied ancestor before inserting the batch (0.3705ms)
+✔ R4-2 partial progress, independent batches, reserved IDs and sibling source integrity (1.4263ms)
+✔ R4-1/R4-2 successor attempts keep the original route for messages and batches (0.7423ms)
+✔ R4-2 wake, reads and result submission join supplied siblings and outstanding grant (0.7815ms)
+✔ R5-1 private owner reply uses the stored original delivery and grant binding (0.6293ms)
+✔ R5-2 recovery and result reuse the stored message or task grant (1.6575ms)
+✔ R5-2 first claim requires a fresh ID even when another delivery holds the grant (0.2894ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 171.8788
+exit 0
+> node --test --test-reporter=spec tests/review/G4-rereview-probes.mjs
+✔ messaging ambiguous twice, lone head, unknown identity, FIFO and durable retirement (543.1736ms)
+✔ messaging private history across rejoin, two records disagree with original inbox (572.7794ms)
+✔ dispatch ambiguous twice, lone head, unknown identity, FIFO and durable retirement (516.3106ms)
+✔ dispatch private history across rejoin, two records disagree with original inbox (593.7123ms)
+✔ dispatch spent task retry yields without rewriting unknown or creating a successor (457.1615ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2825.998
+exit 0
