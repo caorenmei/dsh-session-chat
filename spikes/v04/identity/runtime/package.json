@@ -1,0 +1,1 @@
+{"name":"dsh-m11r-probe","version":"0.0.1","private":true,"type":"module","exports":{".":"./index.js","./package.json":"./package.json"},"dsh":{"bundle":{"patch":"./cordis.patch.yml"}}}

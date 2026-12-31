@@ -1,0 +1,135 @@
+v25.9.0 win32
+cd7c7da chore: normalize M1.2 evidence manifest; record Gate 1 review
+M	evidence/v04/M1.2/SHA256SUMS
+A	reviews/v04/G1-review.md
+A	tests/review/G1-check.mjs
+A	tests/review/G1-results.txt
+
+ M evidence/v04/M1.1/README.md
+ M evidence/v04/M1.1/files.txt
+?? evidence/v04/M1.1/runtime.ndjson
+?? spikes/v04/identity/inventory.mjs
+?? spikes/v04/identity/runtime/cordis.patch.yml
+?? spikes/v04/identity/runtime/index.js
+?? spikes/v04/identity/runtime/local.cjs
+?? spikes/v04/identity/runtime/package.json
+?? spikes/v04/identity/runtime/run.mjs
+?? spikes/v04/identity/runtime/scope.js
+?? spikes/v04/identity/runtime/verify.mjs
+?? tests/review/G1-rereview-check.mjs
+?? tests/review/G1-rereview-results.txt
+
+Frozen contracts unchanged. M1.2/M1.3 tracked delta limited to M1.2 manifest.
+evidence/v04/M1.1/README.md 60282e54c8921ff365ffaf05e9937d3f45ce0cc41a524fb7142c06d4fcd79fae candidate raw
+evidence/v04/M1.1/results.txt 2526e12beaaf3378e1c5b841e0b6eef5a6d858ae642333931dc3efb78ae2416a HEAD CRLF->LF
+evidence/v04/M1.1/runtime.ndjson 7b55edecfcd887d8d2ffcd8cef56708f19205781dd232e31a0e5ae08b4a78ead candidate raw
+spikes/v04/identity/inventory.mjs 8f72e9bf79314054ff27d000c65f7b1784943fb1977ac35862db7bea154fcd65 candidate CRLF->LF
+spikes/v04/identity/runtime/cordis.patch.yml 573b071992ba93516b171bfa0cb127116c4fe8f0e8188b7c20697b7c9c766b9e candidate CRLF->LF
+spikes/v04/identity/runtime/index.js 6cccc77d09163f51e19f6834b2af4f182dc381a03f209494857cbcc5391101de candidate CRLF->LF
+spikes/v04/identity/runtime/local.cjs 96194ce44a66ab73741e945110974f41ca09535eb87b1bb165bd86b51cb52472 candidate CRLF->LF
+spikes/v04/identity/runtime/package.json c4b3aff7bfe8ed100185e8d6b0ac4173f2e7a8384b943cfbb5877e58a7960285 candidate CRLF->LF
+spikes/v04/identity/runtime/run.mjs 76904ea74c13736aa0fae1080e10fa3dfa8b2bfe88b6a6ba8f6914e676dead92 candidate CRLF->LF
+spikes/v04/identity/runtime/scope.js 64bbdc3851299c33de0cc077fed80fdcba318fcd6f06502afb102f38376123eb candidate CRLF->LF
+spikes/v04/identity/runtime/verify.mjs 8d4f1731288501afa3a6c01ee404810644177b2ad6c43b570b9a0606fdc78148 candidate CRLF->LF
+evidence/v04/M1.1/files.txt a6309bb0b42f0925337eef7595c53225cb0f5aaf3134cf8ffa842b889634fc92 candidate raw
+evidence/v04/M1.1 coverage & SHA256 PASS 16 HEAD matches excluding manifest 6
+Git hash-object clean bytes match LF for all M1.1 paths including files.txt
+> repo node spikes/v04/identity/inventory.mjs
+PASS 16 SHA-256 (LF)
+exit 0
+evidence/v04/M1.2/SHA256SUMS 5f2e4eba4eabed8164107caf58c6c306a56b96b6dfc8336d307d70503021ed85 HEAD raw
+evidence/v04/M1.2 coverage & SHA256 PASS 15 HEAD matches excluding manifest 15
+> repo node spikes/v04/lifecycle/inventory.mjs
+15 files verified
+exit 0
+evidence/v04/M1.3/SHA256SUMS 068b07b9120a1149c9f8fdb2300beefa9a1473d18bba2a4fc2ff15c9925829b3 HEAD raw
+evidence/v04/M1.3 coverage & SHA256 PASS 23 HEAD matches excluding manifest 23
+> repo node spikes/v04/integration/inventory.mjs
+23 files verified
+exit 0
+> repo node spikes/v04/identity/runtime/verify.mjs
+PASS 13 DSH turns + missing context, Web denial and CLI exit
+exit 0
+> copy node spikes/v04/identity/inventory.mjs --lf-copy
+D:\Users\caoren\source\repos\dsh-ai-chat\tests\review\G1-rereview-copy-VAadsp\.tmp\v04-m11r-lf-SXrYV9
+exit 0
+> LF node spikes/v04/identity/inventory.mjs
+PASS 16 SHA-256 (LF)
+exit 0
+> LF node spikes/v04/identity/runtime/verify.mjs
+PASS 13 DSH turns + missing context, Web denial and CLI exit
+exit 0
+> LF node --test --test-reporter=spec spikes/v04/identity/identity.test.mjs
+✔ minimal readonly output, shared directories, filtering and indistinguishable unrelated IDs (200.6788ms)
+✔ off-band session only, no asserted identity, paths, targets or operations (50.3454ms)
+✔ opaque group/session identifiers are contained, including separators and dot segments (101.832ms)
+✔ canonical input bytes, protected suite and key, strict envelope decoding (110.4105ms)
+✔ external and freshly signed mismatched role (69.0519ms)
+✔ external and freshly signed mismatched sessionId (79.8898ms)
+✔ external and freshly signed mismatched bindingId (66.4053ms)
+✔ signed roster, descriptor, canonical binding and discovery must agree with Host (102.5517ms)
+✔ same session with copied files at different directory or host, and real directory alias (58.9764ms)
+✔ missing, truncated or non-file documents give unknown, never repair or revoke (137.4014ms)
+✔ missing pin, wrong public key, unknown signer and lost Host record (61.7994ms)
+✔ replay of one old document or an entire signed snapshot cannot roll back revision (158.7552ms)
+✔ canonical directory member, archive, uncertainty, pause and live revalidation (116.7235ms)
+✔ valid discovery at a new target cannot move an existing Host binding (55.4022ms)
+✔ lost group folder remains associated via Host, never inferred absent (55.0619ms)
+✔ remove and rejoin change generations, reject old binding even re-signed at new revision (160.8598ms)
+✔ terminal Host record survives loss of signed tombstone and stale active files (64.979ms)
+✔ archived, unknown and permanently absent admin are distinct, pending requires valid files (79.2523ms)
+✔ interruption leaves old target intact, create and replacement conflicts preserve external bytes (76.358ms)
+✔ partial multi-file publication cannot advance Host or verify mixed generations (60.003ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2013.1502
+exit 0
+> copy node spikes/v04/lifecycle/inventory.mjs
+15 files verified
+exit 0
+> copy node spikes/v04/lifecycle/inventory.mjs --write
+15 files indexed
+exit 0
+Disposable LF regeneration identical to HEAD
+> repo node spikes/v04/integration/verify.mjs
+Control, registrations and per-session DOM checks passed
+nonmember-held session-28d9b814-6b3c-4e03-ac6f-280619a16e4d f7c80770-f130-46c0-821c-bdadd53b9e78 delivered false
+drained session-28d9b814-6b3c-4e03-ac6f-280619a16e4d f7c80770-f130-46c0-821c-bdadd53b9e78 delivered true
+member-held session-9e9a6dce-5edf-4a26-9712-d1a69c6de75e 80722756-0cf7-4140-b9f4-87da638f26e0 delivered false
+cold session-9e9a6dce-5edf-4a26-9712-d1a69c6de75e 80722756-0cf7-4140-b9f4-87da638f26e0 delivered false
+after-resolve session-9e9a6dce-5edf-4a26-9712-d1a69c6de75e 80722756-0cf7-4140-b9f4-87da638f26e0 delivered false
+after-replay session-9e9a6dce-5edf-4a26-9712-d1a69c6de75e 80722756-0cf7-4140-b9f4-87da638f26e0 delivered false
+published-plus-5s session-9e9a6dce-5edf-4a26-9712-d1a69c6de75e 80722756-0cf7-4140-b9f4-87da638f26e0 delivered false
+after-fresh session-9e9a6dce-5edf-4a26-9712-d1a69c6de75e 80722756-0cf7-4140-b9f4-87da638f26e0 delivered true
+exit 0
+3733 admin 11b20ebb 1 {"ok":true,"value":[{"groupId":"g","identity":{"role":"admin","state":"active","evidence":"file_and_host_verified"}}]} 1125899906876843,1125899906876843 -
+3848 member 0abca6f3 1 {"ok":true,"value":[{"groupId":"g","identity":{"role":"member","state":"active","evidence":"file_and_host_verified"}}]} 1125899906876843,1125899906876843 -
+3965 shared 6abcc25f 1 {"ok":true,"value":[{"groupId":"g","identity":{"role":"none","state":"active","evidence":"file_and_host_verified","reason":"no_binding"}}]} 1125899906876843,1125899906876843 -
+4075 forge-sessionId 6abcc25f 2 {"ok":false,"code":"INVALID_INPUT"} - -
+4184 forge-role 6abcc25f 3 {"ok":false,"code":"INVALID_INPUT"} - -
+4294 forge-cwd 6abcc25f 4 {"ok":false,"code":"INVALID_INPUT"} - -
+4403 return 0abca6f3 2 {"ok":true,"value":[{"groupId":"g","identity":{"role":"member","state":"active","evidence":"file_and_host_verified"}}]} 1125899906876843,1125899906876843 -
+4514 missing-binding 0abca6f3 3 {"ok":true,"value":[{"groupId":"g","identity":{"role":"unknown","state":"unverified","evidence":"unknown","reason":"unreadable"}}]} 1125899906876843,1125899906876843 -
+4624 remote 0abca6f3 4 {"ok":false,"code":"UNVERIFIED"} - unsupported host
+4749 move 0abca6f3 5 {"ok":false,"code":"UNVERIFIED"} 1970324837008902 scope mismatch
+4873 missing-directory 0abca6f3 6 {"ok":false,"code":"UNVERIFIED"} - missing directory
+4998 alias 0abca6f3 7 {"ok":true,"value":[{"groupId":"g","identity":{"role":"member","state":"active","evidence":"file_and_host_verified"}}]} 1125899906876843,1125899906876843 -
+5108 replacement 0abca6f3 8 {"ok":false,"code":"UNVERIFIED"} 2533274790430214 scope mismatch
+6660 resume-refused SessionAlreadyOwnedError session-ccdfbdaa-b0b0-4b27-97eb-8cac63ea0a70
+6669 delete-refused SessionAlreadyOwnedError session-ccdfbdaa-b0b0-4b27-97eb-8cac63ea0a70
+session-ccdfbdaa-b0b0-4b27-97eb-8cac63ea0a70 refuse_external -> refuse_external
+session-4d0a43a6-0f85-4032-b648-0bfeff752cda active -> unknown -> unknown -> pending_rebind
+Survivors peer and race only
+3433 cold 11 m13-first, 19 interrupted
+5711 after-resolve 11 m13-first, 19 interrupted
+5711 m13-next true
+7522 after-replay 11 m13-first, 19 interrupted
+12530 published-plus-5s 11 m13-first, 19 interrupted
+12542 m13-fresh true
+14556 after-fresh 11 m13-first, 19 interrupted, 25 m13-next, 31 completed, 35 m13-fresh, 38 completed
+R2 checks PASS
