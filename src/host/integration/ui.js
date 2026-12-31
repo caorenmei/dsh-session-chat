@@ -268,6 +268,13 @@ export async function command(s,c) {
   }
 }
 
+function allowedSource(headers) {
+  const site = headers['sec-fetch-site']
+  return site === 'same-origin' || (site === undefined && headers.origin === undefined &&
+    headers['sec-fetch-mode'] === 'cors' &&
+    /(?:^|\s)@deepseek-ai\/dsh-desktop\/\d[\w.+-]*(?=\s|$)/.test(headers['user-agent']))
+}
+
 export function route(ctx,s) {
   return ctx.webServer.register({kind:'exact',path:'/dsh-groups/v04',auth:'required',
     async handler(req,res,peer) {
@@ -276,7 +283,7 @@ export function route(ctx,s) {
       try {
         check(peer?.principal.kind === 'owner' && !peer.signal.aborted &&
           ['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress) &&
-          req.method === 'POST' && req.headers['sec-fetch-site'] === 'same-origin' &&
+          req.method === 'POST' && allowedSource(req.headers) &&
           req.headers['content-type'] === 'application/json')
         let body = ''
         req.setEncoding('utf8')

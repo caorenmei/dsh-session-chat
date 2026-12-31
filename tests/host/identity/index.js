@@ -16,6 +16,20 @@ const descriptor = dir + 'group.json'
 const roster = dir + 'roster.json'
 const tombstone = dir + 'tombstone.json'
 
+test('profile cwd permits private keys outside registered workspaces', async t => {
+  const {config} = await setup(t)
+  const base = process.cwd()
+  try {
+    process.chdir(config.dataDir)
+    const dataDir = join(config.dataDir,'groups-v04')
+    mkdirSync(dataDir,{mode:0o700})
+    const paths = {...config,dataDir}
+    const pin = provisionKey(paths)
+    assert.equal(loadKey(paths,pin).keyId,pin)
+    assert.throws(() => provisionKey({dataDir,workspaces:[config.dataDir]}),/unsafe_directory/)
+  } finally { process.chdir(base) }
+})
+
 test('explicit provisioning, independent Ed25519 verification, restart and external pin', async t => {
   const { config, pin, local, ports, work } = await setup(t)
   assert.deepEqual(readdirSync(work), [])

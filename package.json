@@ -2,6 +2,7 @@
   "name": "@dsh-groups/plugin",
   "version": "0.4.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": "./src/bootstrap/index.js",
@@ -10,6 +11,7 @@
   },
   "engines": { "node": ">=22.13.0" },
   "files": [
+    "LICENSE",
     "cordis.patch.yml",
     "src/bootstrap/index.js",
     "src/bootstrap/assemble.js",

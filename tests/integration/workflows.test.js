@@ -147,6 +147,7 @@ test('local scope checks exact target sandbox, cwd and hard links before publish
   const name = 'g-67/members/61.md'
   const write = ()=>scope.writeAtomic(name,Buffer.from('text'),null)
   await assert.rejects(write())
+  assert.equal(writes.length,0)
   await assert.rejects(scope.read('../outside.md'))
   mode = 'workspace-write'
   cwd = 'elsewhere'
@@ -155,13 +156,15 @@ test('local scope checks exact target sandbox, cwd and hard links before publish
   ctx.fs.sandboxMode = undefined
   await assert.rejects(write())
   ctx.fs.sandboxMode = 'workspace-write'
-  assert.equal(await write(),true)
   const file = join(root,'.dsh/groups',name)
-  assert.equal(writes[0][0],file)
-  assert.deepEqual(writes[0][4],{mode})
+  for (mode of ['workspace-write','danger-full-access']) {
+    assert.equal(await write(),true)
+    assert.equal(writes.at(-1)[0],file)
+    assert.deepEqual(writes.at(-1)[4],{mode})
+  }
   mkdirSync(join(root,'.dsh/groups/g-67/members'),{recursive:true})
   writeFileSync(join(root,'other'),'outside')
   linkSync(join(root,'other'),file)
   await assert.rejects(write())
-  assert.equal(writes.length,1)
+  assert.equal(writes.length,2)
 })

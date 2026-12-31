@@ -1,7 +1,7 @@
 import { planning, retryWarnings, turnReader } from './workflows.js'
 import { randomUUID } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, realpathSync } from 'node:fs'
-import { isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { is, sameLocation } from '../../../packages/contracts/index.js'
 import { openStore } from '../store/index.js'
@@ -16,6 +16,43 @@ import { local } from './local.js'
 import { route } from './ui.js'
 import { drain, register, transport } from './work.js'
 
+const marker = JSON.stringify({format:'groups-fresh-v1',version:'0.4.0'})
+
+// Desktop's host process has no DSH_INSTALL_DIR. Its argv[1] lives under
+// @deepseek-ai/dsh-desktop-host/lib, a sibling of the bundled @deepseek-ai/dsh.
+export function runtimeDirectory(env = process.env, argv = process.argv) {
+  if (env.DSH_INSTALL_DIR) return env.DSH_INSTALL_DIR
+  if (typeof argv[1] === 'string') {
+    const candidate = resolve(dirname(argv[1]), '../../dsh')
+    try {
+      if (JSON.parse(readFileSync(join(candidate,'package.json'),'utf8')).name === '@deepseek-ai/dsh')
+        return candidate
+    } catch {}
+  }
+  throw Error('DSH installation unavailable')
+}
+
+function prepareDirectory(dataDir,provision) {
+  const fresh = !lstatSync(dataDir,{throwIfNoEntry:false})
+  if (fresh) {
+    check(provision === true,'Groups key provisioning disabled')
+    mkdirSync(dataDir,{mode:0o700})
+  }
+  const path = join(dataDir,'clean-install.json')
+  try {
+    check(lstatSync(dataDir).isDirectory() && realpathSync.native(dataDir) === dataDir)
+    if (fresh) writeFileSync(path,marker,{flag:'wx',mode:0o600,flush:true})
+    const stat = lstatSync(path)
+    check(stat.isFile() && stat.nlink === 1 && stat.size === marker.length &&
+      realpathSync.native(path) === path && readFileSync(path,'utf8') === marker)
+    // openStore treats an absent store directory as permission to create a database.
+    if (!fresh) check(lstatSync(join(dataDir,'store')).isDirectory())
+  } catch {
+    throw Error('unsupported_store')
+  }
+  return fresh
+}
+
 export async function initialize(ctx,bootstrap) {
   const { signal } = bootstrap
   const profile = fileURLToPath(ctx.baseUrl)
@@ -23,7 +60,8 @@ export async function initialize(ctx,bootstrap) {
   const dataDir = join(profile,'groups-v04')
   const config = JSON.parse(readFileSync(join(profile,'groups-host.json'),'utf8'))
   check(is('BudgetPolicy',config.policy),'Groups requires a Host budget policy')
-  const sdk = name => import(pathToFileURL(resolve(process.env.DSH_INSTALL_DIR,'..',name,'lib/index.js')))
+  const installDir = runtimeDirectory()
+  const sdk = name => import(pathToFileURL(resolve(installDir,'..',name,'lib/index.js')))
   const [{ installModelSelection }, { defineTool }] = await Promise.all([sdk('dsh-agent'),sdk('dsh-tools')])
   await bootstrap.resolveStandardPreset()
   signal.throwIfAborted()
@@ -35,16 +73,12 @@ export async function initialize(ctx,bootstrap) {
         .map(v => typeof v === 'string' ? v : v && ctx.workingDirectory.get(v)).filter(Boolean))
     ])
   }
-  for (const path of [process.cwd(),...workspacePaths()]) {
+  // Desktop starts in the profile. Only registered workspace/session paths are custody boundaries.
+  for (const path of workspacePaths()) {
     const diff = relative(realpathSync.native(path),dataDir)
     check(isAbsolute(diff) || diff === '..' || diff.startsWith('..'+sep),'unsafe_directory')
   }
-  const fresh = !existsSync(dataDir)
-  if (fresh) {
-    check(config.provision === true,'Groups key provisioning disabled')
-    mkdirSync(dataDir,{mode:0o700})
-  }
-  check(realpathSync.native(dataDir) === dataDir)
+  const fresh = prepareDirectory(dataDir,config.provision)
   const store = openStore(dataDir)
   let lifecycle, closing, tail = Promise.resolve()
   const close = () => closing ??= (async () => {

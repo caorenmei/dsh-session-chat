@@ -20,7 +20,7 @@ function directory(path) {
 function keyPath({ dataDir, workspaces }) {
   const root = directory(dataDir)
   check(Array.isArray(workspaces), 'unsafe_directory')
-  for (const base of [process.cwd(), ...workspaces]) {
+  for (const base of workspaces) {
     const path = relative(directory(base), root)
     check(path === '..' || path.startsWith('..' + sep) || isAbsolute(path), 'unsafe_directory')
   }

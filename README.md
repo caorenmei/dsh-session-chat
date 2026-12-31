@@ -1,10 +1,13 @@
 # DSH 群组插件
 
-面向 DeepSeek Harness 0.4 的群组协作插件。当前为 **v0.4.0 发布候选**：本地隔离 Web 集成与构件加载已验证，Gate 6 发布复核仍为 BLOCKED；未发布、未取得许可证选择、未完成 Desktop/HMR/真实账号登录验收，不能据此宣称生产可用或已授权发布。
+面向 DeepSeek Harness Desktop `0.4.0-rc.2` 的群组协作插件。**v0.4.0 发布候选，尚未发布**。本轮仅验收 Desktop，最终证据与发布复核待完成。Web 测试只用于回归。
+
+仓库名为 `dsh-ai-group`。采用 MIT 许可证，Copyright (c) 2026 caorenmei。完整条款见随包提供的 `LICENSE`。
 
 ## 使用前须知
 
-- 目标宿主：DSH 0.4.0-rc.2；同一 Host/profile 内跨工作区普通会话组成群组。
+- 仅支持全新安装和全新存储。首次运行前 `<profile>/groups-v04` 必须不存在，空目录也不行。不支持升级、回滚、迁移、复用开发版数据或恢复旧授权。
+- 仅支持同一 Host/profile 内已注册的本地工作区，可跨工作区组群。不支持远端主机或远端文件系统。文件写入沿用目标会话现有的 DSH 沙箱与权限策略，只读会话不能写入，插件不另设文件权限。
 - 群管理员会话只能由群组模式创建；管理员会话永久删除后，只要群身份文件仍有效，群保留为“待重绑管理员”，不自动提升同目录会话。
 - 工作目录中的签名身份文件决定群的发现线索，具体会话必须经 Host 验证精确绑定后才点亮为成员；同目录存在文件不等于成员。
 - 会话图标点亮表示已验证成员，未点亮表示只发现群文件；点击只切换查看并先确认，不改变成员关系。进入群组默认打开规范目录最新创建的有效普通成员会话，不含管理员。
@@ -13,10 +16,22 @@
 
 ## 操作摘要
 
-1. 从真实发布包经受支持的 DSH 插件管理器离线/本地添加并重启 profile；不要只手复制源码目录。
-2. 在 profile 提供 `groups-host.json`（首次 `provision: true`、显式预算 `policy`；首启后可设 `provision: false`）。
+1. 打开一次 Desktop 初始化 profile，然后完全退出。用宿主 CLI 为该 profile 执行 `plugin --profile <Desktop 配置名> add <tgz 绝对路径> --offline --ignore-scripts`，使用已核对校验和的候选包。
+2. 在 profile 写入 `groups-host.json` 后启动 Desktop。以下预算仅作配置示例，请按需调整。首次成功后将 `provision` 设为 `false`，重启会沿用原密钥和账本。
+
+   ```json
+   {
+     "provision": true,
+     "policy": {
+       "hops": 6, "deliveries": 20, "rate": 30, "quota": 100,
+       "windowDurationMs": 60000, "quotaUnit": "owner-unit",
+       "costs": { "wake": 1, "claim": 2, "reply": 3, "retry": 2, "dispatch": 5 }
+     }
+   }
+   ```
+
 3. 在全局 Groups 入口新建群（只需选工作区），添加成员，使用公开/私信与 `@` 通信；成员通过显式回复工具回复。
 4. 所有者可在界面查看任务进度/取消/确认重试、群/成员记忆与审计纠错；管理员维护群记忆，成员只维护自己的记忆。
 5. 管理员会话永久删除后由所有者“恢复管理员”，在原目录用群组模式创建新管理员；“删除群组”是独立操作，默认不删除会话。
 
-完整用户手册、规格、执行计划、发布说明与证据在源仓库的 `docs/` 与 `evidence/` 目录；本发布包只携带运行所需文件。已知限制：真实 GitHub/托管 CI、许可证、Desktop/HMR、真实登录、严格受限/远端文件系统等价性、真实账号模型 planner、历史重叠授权对账尚未关闭。
+启动报 `unsupported_store` 时，已有目录未通过 `clean-install.json` 检查。不要手工补写标记。使用新 profile，或完全退出 Desktop 并确认可丢弃失败安装的数据后移除整个失败目录，再全新安装。请将 profile 放在工作区之外。

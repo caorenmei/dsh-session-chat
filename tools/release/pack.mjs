@@ -18,7 +18,7 @@ export function scratch() {
 
 // Only ship the local modules reached by the bootstrap imports, the classic
 // client and package metadata. Fail closed on additional npm inclusions.
-const required = new Set(['package.json','README.md','cordis.patch.yml','src/client/index.js',
+const required = new Set(['package.json','README.md','LICENSE','cordis.patch.yml','src/client/index.js',
   'packages/contracts/package.json','packages/contracts/index.d.ts'])
 function visit(path) {
   if (required.has(path)) return
@@ -36,7 +36,7 @@ export function inventory(paths) {
   assert.deepEqual([...paths].sort(), [...required].sort(), 'unexpected or missing package files')
 }
 
-export function verifyTree(dir, simulated = false) {
+export function verifyTree(dir) {
   const files = readdirSync(dir,{recursive:true,withFileTypes:true}).filter(d => !d.isDirectory()).map(d => {
     assert.ok(d.isFile())
     return relative(dir,join(d.parentPath,d.name)).split(sep).join('/')
@@ -44,17 +44,21 @@ export function verifyTree(dir, simulated = false) {
   inventory(files)
   return files.map(path => {
     const sha256 = hash(join(dir,path))
-    const expected = simulated && path === 'package.json'
-      ? JSON.stringify({...pkg,version:'0.4.0-rc.1'},null,2)+'\n' : source(path)
+    const expected = source(path)
     assert.equal(sha256,createHash('sha256').update(expected).digest('hex'),path)
     return {path,sha256}
   })
 }
 
 function metadata(archive, files) {
-  const {name,version,engines,exports,dsh} = pkg
+  const {name,version,license,engines,exports,dsh} = pkg
   assert.equal(name,'@dsh-groups/plugin')
   assert.equal(pkg.private,true)
+  assert.equal(license,'MIT')
+  assert.ok(pkg.files.includes('LICENSE'))
+  // Pin the complete MIT notice, including the owner and year, with LF line endings.
+  assert.equal(createHash('sha256').update(source('LICENSE')).digest('hex'),
+    'a3348ef426de9deed0d34470b74943272e06a89f28f69ded0a98231c7bc0375a','unexpected LICENSE')
   assert.match(version,/^\d+\.\d+\.\d+$/)
   assert.ok(engines.node)
   assert.deepEqual(exports,{'.':'./src/bootstrap/index.js','./client':'./src/client/index.js','./package.json':'./package.json'})
@@ -62,7 +66,7 @@ function metadata(archive, files) {
   assert.equal(read(join(root,dsh.bundle.patch)).replaceAll('\r\n','\n').trimEnd(),
     "- insert:\n    - id: dsh-groups\n      name: '@dsh-groups/plugin'")
   assert.equal(JSON.parse(read(join(root,'packages/contracts/package.json'))).version,version)
-  return {name,version,engines,exports,dsh,dshTarget:'0.4.0-rc.2',node:process.version,
+  return {name,version,license,engines,exports,dsh,dshTarget:'0.4.0-rc.2',node:process.version,
     artifact:basename(archive),sha256:hash(archive),files}
 }
 

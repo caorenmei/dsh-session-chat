@@ -15,19 +15,34 @@ test('default uses current exact ordinary candidates and rejects mixed states', 
   assert.throws(() => selectDefault('g',here,[...ineligible,row('s','member',10,here,'paused')]))
 })
 
-test('HTTP ownership is authenticated before parsing input', async () => {
-  let handler, runs=0
-  route({webServer:{register:r => {handler=r.handler}}},{run:() => runs++})
-  const req = {method:'POST',socket:{remoteAddress:'127.0.0.1'},
-    headers:{'sec-fetch-site':'same-origin','content-type':'application/json'},
-    async *[Symbol.asyncIterator]() { yield 'null' }}
-  const peer = {principal:{kind:'owner'},signal:new AbortController().signal}
-  const res = {setHeader(){},writeHead(code){assert.equal(code,409)},end(){}}
-  await handler(req,res)
-  await handler(req,res,{...peer,principal:{kind:'session'}})
-  await handler({...req,socket:{remoteAddress:'10.0.0.1'}},res,peer)
-  await handler({...req,headers:{...req.headers,'sec-fetch-site':'cross-site'}},res,peer)
-  assert.equal(runs,0)
+test('owner route accepts Web same-origin and Desktop proxy metadata only on loopback', async () => {
+  let handler, runs=0, reads=0
+  route({webServer:{register:r => {handler=r.handler}}},{run:() => ++runs})
+  const json = {'content-type':'application/json'}
+  const desktop = {...json,'sec-fetch-mode':'cors',
+    'user-agent':'Mozilla/5.0 @deepseek-ai/dsh-desktop/0.4.0-rc.2 Chrome/130'}
+  async function request(headers,expected,kind='owner',address='127.0.0.1',method='POST') {
+    let status=200
+    const req = {method,socket:{remoteAddress:address},headers,setEncoding(){reads++},
+      async *[Symbol.asyncIterator]() { yield 'null' }}
+    const peer = {principal:{kind},signal:new AbortController().signal}
+    const res = {setHeader(){},writeHead(code){status=code},end(){}}
+    await handler(req,res,peer)
+    assert.equal(status,expected)
+  }
+  await request({...json,'sec-fetch-site':'same-origin'},200)
+  await request(desktop,200)
+  for (const headers of [json,{...desktop,'sec-fetch-site':'cross-site'},
+    {...desktop,'sec-fetch-site':'same-site'},{...desktop,origin:'null'},
+    {...desktop,'sec-fetch-mode':'no-cors'},{...desktop,'sec-fetch-mode':undefined},
+    {...desktop,'user-agent':'Chrome/130'},{...desktop,'user-agent':undefined},
+    {...desktop,'user-agent':'@deepseek-ai/dsh-desktop/'},{...desktop,'content-type':'text/plain'}])
+    await request(headers,409)
+  await request(desktop,409,'session')
+  await request(desktop,409,'owner','10.0.0.1')
+  await request(desktop,409,'owner','::1','GET')
+  assert.equal(reads,2)
+  assert.equal(runs,2)
 })
 
 test('private command, protected lookup, forged input, removal, suspended queues and ambiguous handoff',async t => {

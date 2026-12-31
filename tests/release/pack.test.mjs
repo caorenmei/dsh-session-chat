@@ -18,14 +18,18 @@ test('npm pack repeats exactly and both sidecar hashes match', () => {
   assert.equal(read(join(dir,'SHA256SUMS')),hash(archive)+'  '+manifest.artifact+'\n'+hash(file)+'  manifest.json\n')
   assert.equal(hash(archive),manifest.sha256)
   const pkg = JSON.parse(read(join(tree,'package.json')))
-  for (const key of ['name','version','exports','engines','dsh']) assert.deepEqual(manifest[key],pkg[key])
+  for (const key of ['name','version','license','exports','engines','dsh']) assert.deepEqual(manifest[key],pkg[key])
+  assert.equal(manifest.files.length,42)
+  assert.equal(pkg.license,'MIT')
+  assert.ok(pkg.files.includes('LICENSE'))
+  assert.match(read(join(tree,'LICENSE')), /^MIT License\n\nCopyright \(c\) 2026 caorenmei\n/)
   assert.equal(manifest.dshTarget,'0.4.0-rc.2')
   console.log(archive,manifest.sha256,manifest.files.length,'files')
 })
 
 test('inventory rejects missing runtime, duplicates and non-product or private files', () => {
   const paths = manifest.files.map(({path}) => path)
-  for (const path of ['src/host/integration/index.js','packages/contracts/schema.js','src/client/index.js']) {
+  for (const path of ['LICENSE','src/host/integration/index.js','packages/contracts/schema.js','src/client/index.js']) {
     assert.throws(() => inventory(paths.filter(p => p !== path)))
   }
   for (const extra of ['tests/a.js','evidence/data','spikes/probe','.tmp/home','.npmrc','.env',

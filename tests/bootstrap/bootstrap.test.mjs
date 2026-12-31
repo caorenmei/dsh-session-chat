@@ -12,6 +12,8 @@ test('private package, entry points, files and one Host patch stay aligned', () 
   assert.equal(pkg.name, '@dsh-groups/plugin')
   assert.equal(pkg.version, '0.4.0')
   assert.equal(pkg.private, true)
+  assert.equal(pkg.license, 'MIT')
+  assert.ok(read('LICENSE').startsWith('MIT License\n\nCopyright (c) 2026 caorenmei\n'))
   assert.equal(pkg.type, 'module')
   assert.deepEqual(pkg.exports, {
     '.': './src/bootstrap/index.js',
@@ -19,7 +21,7 @@ test('private package, entry points, files and one Host patch stay aligned', () 
     './package.json': './package.json',
   })
   for (const required of [
-    'cordis.patch.yml', 'src/bootstrap/index.js', 'src/bootstrap/assemble.js', 'src/client/index.js',
+    'LICENSE', 'cordis.patch.yml', 'src/bootstrap/index.js', 'src/bootstrap/assemble.js', 'src/client/index.js',
     'src/host/integration/index.js', 'src/host/integration/work.js', 'packages/contracts/index.js',
   ]) assert.ok(pkg.files.includes(required), `missing packaged file: ${required}`)
   assert.ok(!pkg.files.some(file => /^(?:tests|evidence|spikes|\.tmp)\//.test(file)))
