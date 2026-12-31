@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-groups
+      name: '@dsh-groups/plugin'

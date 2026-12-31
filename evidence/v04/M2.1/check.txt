@@ -1,0 +1,24 @@
+Host and Web entries validated (source build)
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+✔ private package, entry points, files and one Host patch stay aligned (5.7661ms)
+✔ scripts run this suite and validate both production entries (0.6854ms)
+✔ Host import, apply and reload leave no globals or effects (4.3632ms)
+✔ assembly awaits setup, resolves only standard on demand and releases resources (1.5282ms)
+✔ unloading during startup prevents late readiness and further registration (0.5093ms)
+✔ failed initializer cancels startup before Cordis disposes the context (0.6385ms)
+✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (1.872ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 196.8724

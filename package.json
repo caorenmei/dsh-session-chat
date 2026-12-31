@@ -1,0 +1,26 @@
+{
+  "name": "@dsh-groups/plugin",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/bootstrap/index.js",
+    "./client": "./src/client/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "src/bootstrap/index.js",
+    "src/bootstrap/assemble.js",
+    "src/client/index.js"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "platform": "web", "inject": [] }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/bootstrap/bootstrap.test.mjs",
+    "check": "node scripts/build.mjs && node --test tests/bootstrap/bootstrap.test.mjs"
+  }
+}

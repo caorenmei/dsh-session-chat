@@ -1,0 +1,10 @@
+v25.9.0 v04-m21-egXbak @dsh-groups/plugin 0.4.0
+DSH 0.4.0-rc.2 Electron Node v24.22.3
+@dsh-groups/plugin host bootstrap ready
+Web 127.0.0.1 56932 token=[redacted]
+Anonymous GET / 401
+Web entry GET 200
+Staged client source matched
+@dsh-groups/plugin host disposed
+Exit 30248 0 null
+After exit ECONNREFUSED
