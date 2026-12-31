@@ -1,0 +1,202 @@
+> git rev-parse HEAD
+3a784f9496dde5800ebc239dfe22b620234bc144
+exit 0
+> git status --short --untracked-files=all
+?? tests/review/G1-check.mjs
+?? tests/review/G1-results.txt
+exit 0
+> git diff-tree --no-commit-id --name-status -r 3a784f9
+A	evidence/v04/M1.1/README.md
+A	evidence/v04/M1.1/files.txt
+A	evidence/v04/M1.1/results.txt
+A	evidence/v04/M1.2/README.md
+A	evidence/v04/M1.2/SHA256SUMS
+A	evidence/v04/M1.2/debug-header.ndjson
+A	evidence/v04/M1.2/debug-missing.ndjson
+A	evidence/v04/M1.2/restart.ndjson
+A	evidence/v04/M1.2/seed.ndjson
+A	evidence/v04/M1.2/verify.ndjson
+A	evidence/v04/M1.3/README.md
+A	evidence/v04/M1.3/SHA256SUMS
+A	evidence/v04/M1.3/after.png
+A	evidence/v04/M1.3/control-after.png
+A	evidence/v04/M1.3/control-initial.png
+A	evidence/v04/M1.3/control.ndjson
+A	evidence/v04/M1.3/initial.png
+A	evidence/v04/M1.3/member.png
+A	evidence/v04/M1.3/nonmember.png
+A	evidence/v04/M1.3/pane.png
+A	evidence/v04/M1.3/restart.ndjson
+A	evidence/v04/M1.3/return.png
+A	evidence/v04/M1.3/seed.ndjson
+A	evidence/v04/M1.3/unknown.png
+A	spikes/v04/identity/files.mjs
+A	spikes/v04/identity/host.mjs
+A	spikes/v04/identity/identity.test.mjs
+A	spikes/v04/integration/README.md
+A	spikes/v04/integration/browser.mjs
+A	spikes/v04/integration/client.js
+A	spikes/v04/integration/cordis.patch.yml
+A	spikes/v04/integration/index.js
+A	spikes/v04/integration/inventory.mjs
+A	spikes/v04/integration/local.cjs
+A	spikes/v04/integration/package.json
+A	spikes/v04/integration/run.mjs
+A	spikes/v04/integration/verify.mjs
+A	spikes/v04/lifecycle/README.md
+A	spikes/v04/lifecycle/cordis.patch.yml
+A	spikes/v04/lifecycle/index.js
+A	spikes/v04/lifecycle/inventory.mjs
+A	spikes/v04/lifecycle/local.cjs
+A	spikes/v04/lifecycle/package.json
+A	spikes/v04/lifecycle/run.mjs
+exit 0
+> node --version
+v25.9.0
+exit 0
+> node --test --test-reporter=spec --import ./tests/review/G1-check.mjs spikes/v04/identity/identity.test.mjs
+Redirecting scratch to tests/review/G1-m11-*
+✔ minimal readonly output, shared directories, filtering and indistinguishable unrelated IDs (186.2736ms)
+✔ off-band session only, no asserted identity, paths, targets or operations (48.5161ms)
+✔ opaque group/session identifiers are contained, including separators and dot segments (99.7769ms)
+✔ canonical input bytes, protected suite and key, strict envelope decoding (95.9823ms)
+✔ external and freshly signed mismatched role (64.6402ms)
+✔ external and freshly signed mismatched sessionId (63.4269ms)
+✔ external and freshly signed mismatched bindingId (63.7721ms)
+✔ signed roster, descriptor, canonical binding and discovery must agree with Host (105.9217ms)
+✔ same session with copied files at different directory or host, and real directory alias (67.5859ms)
+✔ missing, truncated or non-file documents give unknown, never repair or revoke (127.9427ms)
+✔ missing pin, wrong public key, unknown signer and lost Host record (64.1144ms)
+✔ replay of one old document or an entire signed snapshot cannot roll back revision (142.4868ms)
+✔ canonical directory member, archive, uncertainty, pause and live revalidation (107.4399ms)
+✔ valid discovery at a new target cannot move an existing Host binding (54.9745ms)
+✔ lost group folder remains associated via Host, never inferred absent (51.7357ms)
+✔ remove and rejoin change generations, reject old binding even re-signed at new revision (148.0467ms)
+✔ terminal Host record survives loss of signed tombstone and stale active files (60.7895ms)
+✔ archived, unknown and permanently absent admin are distinct, pending requires valid files (89.5365ms)
+✔ interruption leaves old target intact, create and replacement conflicts preserve external bytes (90.0431ms)
+✔ partial multi-file publication cannot advance Host or verify mixed generations (59.883ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1925.2914
+exit 0
+> node spikes/v04/lifecycle/inventory.mjs
+15 files verified
+exit 0
+> node spikes/v04/integration/inventory.mjs
+23 files verified
+exit 0
+> node spikes/v04/integration/verify.mjs
+Control, registrations and per-session DOM checks passed
+nonmember-held session-28d9b814-6b3c-4e03-ac6f-280619a16e4d f7c80770-f130-46c0-821c-bdadd53b9e78 delivered false
+drained session-28d9b814-6b3c-4e03-ac6f-280619a16e4d f7c80770-f130-46c0-821c-bdadd53b9e78 delivered true
+member-held session-9e9a6dce-5edf-4a26-9712-d1a69c6de75e 80722756-0cf7-4140-b9f4-87da638f26e0 delivered false
+cold session-9e9a6dce-5edf-4a26-9712-d1a69c6de75e 80722756-0cf7-4140-b9f4-87da638f26e0 delivered false
+after-resolve session-9e9a6dce-5edf-4a26-9712-d1a69c6de75e 80722756-0cf7-4140-b9f4-87da638f26e0 delivered false
+after-replay session-9e9a6dce-5edf-4a26-9712-d1a69c6de75e 80722756-0cf7-4140-b9f4-87da638f26e0 delivered false
+published-plus-5s session-9e9a6dce-5edf-4a26-9712-d1a69c6de75e 80722756-0cf7-4140-b9f4-87da638f26e0 delivered false
+after-fresh session-9e9a6dce-5edf-4a26-9712-d1a69c6de75e 80722756-0cf7-4140-b9f4-87da638f26e0 delivered true
+exit 0
+> node tests/review/G1-check.mjs
+MISMATCH evidence/v04/M1.1/results.txt manifest 5A3C93F33478FC0050470A3909880BB260F8799AEC84DBE3CC52D3D7D6CB74D8 blob 2526e12beaaf3378e1c5b841e0b6eef5a6d858ae642333931dc3efb78ae2416a local CRLF->LF equals blob true
+MISMATCH packages/contracts/schema.js manifest 52FAE625452A208DAC2107EB1668E0AA19F858A34CA6ABE4EE64FC1730AF2763 blob 6ba6955d02b3bb9739b1479a5f3b7d73edf4c579531f9809709946d92c12162e local CRLF->LF equals blob true
+evidence/v04/M1.1/files.txt exact coverage 7 worktree matches 7 commit matches 5
+MISMATCH packages/contracts/schema.js manifest 52fae625452a208dac2107eb1668e0aa19f858a34ca6abe4ee64fc1730af2763 blob 6ba6955d02b3bb9739b1479a5f3b7d73edf4c579531f9809709946d92c12162e local CRLF->LF equals blob true
+MISMATCH spikes/v04/lifecycle/index.js manifest bb35cb324c03da03659d6cd36f1d2cb290efbf6922f8ff3f0ef4588b2664184b blob d3b3760955521dd90907551ce569c442c61e70cbef9be1b043902b67a0dd1335 local CRLF->LF equals blob true
+MISMATCH spikes/v04/lifecycle/run.mjs manifest 3e54c78e6743fb52c7ed3b0da87c3500413775547cdf82d0816a4dd8985b6551 blob af08883ad6e5c058ffdf1c23ce33af180d413fe47732914370032fc588b8ff23 local CRLF->LF equals blob true
+evidence/v04/M1.2/SHA256SUMS exact coverage 15 worktree matches 15 commit matches 12
+evidence/v04/M1.3/SHA256SUMS exact coverage 23 worktree matches 23 commit matches 23
+Commit scope matches 44 files including manifests
+evidence/v04/M1.2/seed.ndjson rows 21 URL ms 3809 pid 22396
+3478 apply-start  | 3485 sessions  | 3527 delete-refused SessionAlreadyOwnedError | 3528 readSession  | 3540 create  | 3547 create  | 3554 create  | 3566 controller.list  | 3567 readSession  | 3568 decision active | 3620 disposed  | 3636 readSession  | 3647 workspace/session-deleted  | 3647 delete-return  | 3805 read-error SessionQueryError | 3807 controller.list  | 3807 apply-end 
+evidence/v04/M1.2/restart.ndjson rows 39 URL ms 6862 pid 25384
+3509 apply-start  | 3518 sessions  | 3544 anonymous-GET 401 | 6557 barrier  | 6573 readSession  | 6577 readSession  | 6624 resume  | 6625 readSession  | 6625 decision active | 6660 controller-first  | 6660 resume-refused SessionAlreadyOwnedError | 6662 readSession  | 6662 decision refuse_external | 6667 controller.list  | 6669 delete-refused SessionAlreadyOwnedError | 6670 readSession  | 6670 readSession  | 6670 decision refuse_external | 6676 disposed  | 6682 readSession  | 6694 workspace/session-deleted  | 6695 delete-return  | 6848 read-error SessionQueryError | 6850 controller.list  | 6853 readSession  | 6853 fixture-missing  | 6854 read-error SessionQueryError | 6854 decision unknown | 6854 fixture-tampered  | 6855 read-error SessionQueryError | 6856 decision unknown | 6857 read-error SessionQueryError | 6857 decision pending_rebind | 6859 same-directory  | 6859 apply-end 
+evidence/v04/M1.2/verify.ndjson rows 12 URL ms 3483 pid 35380
+3368 apply-start  | 3421 sessions  | 3442 controller.list  | 3445 read-error SessionQueryError | 3451 read-error SessionQueryError | 3466 readSession  | 3480 readSession  | 3481 apply-end 
+evidence/v04/M1.3/control.ndjson rows 17 URL ms 3266 pid 5128
+control-initial 1424 809 button false pane false
+control-after 1424 809 button false pane false
+evidence/v04/M1.3/seed.ndjson rows 48 URL ms 6805 pid 33452
+initial 1424 809 button false pane false
+after 1424 809 button false pane false
+member 1424 809 button true pane false
+pane 1424 809 button true pane true
+nonmember 1424 809 button false pane false
+unknown 1424 809 button false pane false
+return 1424 809 button true pane true
+file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G1-check.mjs:88
+        for (const s of steps.filter(s=>s.events)) console.log(s.ms,s.step,s.events.filter(e=>e.type==='turn/end'||e.type==='user/message').map(e=>e.i+' '+(e.data.reason?.kind??e.data.source.rpcId)).join(', '))
+                                                                                                                                                                   ^
+
+TypeError: Cannot read properties of undefined (reading 'reason')
+    at file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G1-check.mjs:88:164
+    at Array.map (<anonymous>)
+    at audit (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G1-check.mjs:88:141)
+    at file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G1-check.mjs:8:48
+    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)
+    at async node:internal/modules/esm/loader:639:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v25.9.0
+exit 1
+Reviewer parser correction: non-RPC user/message rows omit data. Retaining first run above. Final audit follows.
+> node tests/review/G1-check.mjs
+MISMATCH evidence/v04/M1.1/results.txt manifest 5A3C93F33478FC0050470A3909880BB260F8799AEC84DBE3CC52D3D7D6CB74D8 blob 2526e12beaaf3378e1c5b841e0b6eef5a6d858ae642333931dc3efb78ae2416a local CRLF->LF equals blob true
+MISMATCH packages/contracts/schema.js manifest 52FAE625452A208DAC2107EB1668E0AA19F858A34CA6ABE4EE64FC1730AF2763 blob 6ba6955d02b3bb9739b1479a5f3b7d73edf4c579531f9809709946d92c12162e local CRLF->LF equals blob true
+evidence/v04/M1.1/files.txt exact coverage 7 worktree matches 7 commit matches 5
+MISMATCH packages/contracts/schema.js manifest 52fae625452a208dac2107eb1668e0aa19f858a34ca6abe4ee64fc1730af2763 blob 6ba6955d02b3bb9739b1479a5f3b7d73edf4c579531f9809709946d92c12162e local CRLF->LF equals blob true
+MISMATCH spikes/v04/lifecycle/index.js manifest bb35cb324c03da03659d6cd36f1d2cb290efbf6922f8ff3f0ef4588b2664184b blob d3b3760955521dd90907551ce569c442c61e70cbef9be1b043902b67a0dd1335 local CRLF->LF equals blob true
+MISMATCH spikes/v04/lifecycle/run.mjs manifest 3e54c78e6743fb52c7ed3b0da87c3500413775547cdf82d0816a4dd8985b6551 blob af08883ad6e5c058ffdf1c23ce33af180d413fe47732914370032fc588b8ff23 local CRLF->LF equals blob true
+evidence/v04/M1.2/SHA256SUMS exact coverage 15 worktree matches 15 commit matches 12
+evidence/v04/M1.3/SHA256SUMS exact coverage 23 worktree matches 23 commit matches 23
+Commit scope matches 44 files including manifests
+evidence/v04/M1.2/seed.ndjson rows 21 URL ms 3809 pid 22396
+3478 apply-start  | 3485 sessions  | 3527 delete-refused SessionAlreadyOwnedError | 3528 readSession  | 3540 create  | 3547 create  | 3554 create  | 3566 controller.list  | 3567 readSession  | 3568 decision active | 3620 disposed  | 3636 readSession  | 3647 workspace/session-deleted  | 3647 delete-return  | 3805 read-error SessionQueryError | 3807 controller.list  | 3807 apply-end 
+evidence/v04/M1.2/restart.ndjson rows 39 URL ms 6862 pid 25384
+3509 apply-start  | 3518 sessions  | 3544 anonymous-GET 401 | 6557 barrier  | 6573 readSession  | 6577 readSession  | 6624 resume  | 6625 readSession  | 6625 decision active | 6660 controller-first  | 6660 resume-refused SessionAlreadyOwnedError | 6662 readSession  | 6662 decision refuse_external | 6667 controller.list  | 6669 delete-refused SessionAlreadyOwnedError | 6670 readSession  | 6670 readSession  | 6670 decision refuse_external | 6676 disposed  | 6682 readSession  | 6694 workspace/session-deleted  | 6695 delete-return  | 6848 read-error SessionQueryError | 6850 controller.list  | 6853 readSession  | 6853 fixture-missing  | 6854 read-error SessionQueryError | 6854 decision unknown | 6854 fixture-tampered  | 6855 read-error SessionQueryError | 6856 decision unknown | 6857 read-error SessionQueryError | 6857 decision pending_rebind | 6859 same-directory  | 6859 apply-end 
+evidence/v04/M1.2/verify.ndjson rows 12 URL ms 3483 pid 35380
+3368 apply-start  | 3421 sessions  | 3442 controller.list  | 3445 read-error SessionQueryError | 3451 read-error SessionQueryError | 3466 readSession  | 3480 readSession  | 3481 apply-end 
+evidence/v04/M1.3/control.ndjson rows 17 URL ms 3266 pid 5128
+control-initial 1424 809 button false pane false
+control-after 1424 809 button false pane false
+evidence/v04/M1.3/seed.ndjson rows 48 URL ms 6805 pid 33452
+initial 1424 809 button false pane false
+after 1424 809 button false pane false
+member 1424 809 button true pane false
+pane 1424 809 button true pane true
+nonmember 1424 809 button false pane false
+unknown 1424 809 button false pane false
+return 1424 809 button true pane true
+4679 nonmember-held 11 m13-first, 12 unprojected, 13 unprojected, 14 unprojected
+6286 drained 11 m13-first, 12 unprojected, 13 unprojected, 14 unprojected, 20 completed, 24 m13-next, 27 completed
+6802 member-held 11 m13-first, 12 unprojected, 13 unprojected, 14 unprojected
+evidence/v04/M1.3/restart.ndjson rows 16 URL ms 7525 pid 2208
+3433 cold 11 m13-first, 12 unprojected, 13 unprojected, 14 unprojected, 19 interrupted
+5711 after-resolve 11 m13-first, 12 unprojected, 13 unprojected, 14 unprojected, 19 interrupted
+7522 after-replay 11 m13-first, 12 unprojected, 13 unprojected, 14 unprojected, 19 interrupted
+12530 published-plus-5s 11 m13-first, 12 unprojected, 13 unprojected, 14 unprojected, 19 interrupted
+14556 after-fresh 11 m13-first, 12 unprojected, 13 unprojected, 14 unprojected, 19 interrupted, 25 m13-next, 26 unprojected, 27 unprojected, 31 completed, 35 m13-fresh, 38 completed
+post-publication wait ms 5005
+Manifest mismatches against Git blobs 5
+exit 1
+> git ls-files --eol evidence/v04/M1.1/results.txt packages/contracts/schema.js spikes/v04/lifecycle/index.js spikes/v04/lifecycle/run.mjs
+i/lf    w/crlf  attr/text=auto eol=lf 	evidence/v04/M1.1/results.txt
+i/lf    w/mixed attr/text=auto eol=lf 	packages/contracts/schema.js
+i/lf    w/mixed attr/text=auto eol=lf 	spikes/v04/lifecycle/index.js
+i/lf    w/mixed attr/text=auto eol=lf 	spikes/v04/lifecycle/run.mjs
+exit 0
+> git status --short --untracked-files=all
+?? reviews/v04/G1-review.md
+?? tests/review/G1-check.mjs
+?? tests/review/G1-results.txt
+exit 0
+> git diff --exit-code HEAD
+exit 0
+> Check relative Markdown targets via Test-Path
+links 31 missing 0
+Visual check: System.Drawing in-memory 3x3 preview, control-initial/control-after/initial, after/member/pane, nonmember/unknown/return. Nine PNGs consistent with corresponding DOM and visible queue states.
