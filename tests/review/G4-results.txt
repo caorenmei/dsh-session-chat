@@ -1,0 +1,690 @@
+> node -p JSON.stringify(process.versions)
+{"node":"25.9.0","acorn":"8.16.0","ada":"3.4.4","amaro":"1.1.8","ares":"1.34.6","brotli":"1.2.0","cldr":"48.0","icu":"78.2","lief":"0.17.0","llhttp":"9.3.1","merve":"1.2.2","modules":"141","napi":"10","nbytes":"0.1.3","ncrypto":"0.0.1","nghttp2":"1.68.0","nghttp3":"","ngtcp2":"","openssl":"3.5.5","simdjson":"4.5.0","simdutf":"7.3.3","sqlite":"3.51.3","tz":"2026a","undici":"7.24.4","unicode":"17.0","uv":"1.51.0","uvwasi":"0.0.23","v8":"14.1.146.11-node.25","zlib":"1.3.1-e00f703","zstd":"1.5.7"}
+exit 0
+> git show --format=oneline --name-status 305f978
+305f978b0af3e8e4fbfbeb774e0f78adc52cfd16 feat: add M4.1 messaging, idempotent claim and result core
+A	evidence/v04/M4.1/README.md
+A	evidence/v04/M4.1/SHA256SUMS
+A	evidence/v04/M4.1/check.mjs
+A	evidence/v04/M4.1/results.txt
+A	src/host/messaging/README.md
+A	src/host/messaging/delivery.js
+A	src/host/messaging/gate.js
+A	src/host/messaging/index.js
+A	src/host/messaging/ledger.js
+A	src/host/messaging/messages.js
+A	tests/host/messaging/fixture.js
+A	tests/host/messaging/index.js
+exit 0
+> git show --format=oneline --name-status b22815e
+b22815eb468e0ba253a907e232dbb8656d9eb5c5 feat: add M4.2 atomic dispatch and manual retry module
+A	evidence/v04/M4.2/README.md
+A	evidence/v04/M4.2/SHA256SUMS
+A	evidence/v04/M4.2/check.mjs
+A	evidence/v04/M4.2/messaging.mjs
+A	evidence/v04/M4.2/results.txt
+A	src/host/dispatch/README.md
+A	src/host/dispatch/commands.js
+A	src/host/dispatch/delivery.js
+A	src/host/dispatch/history.js
+A	src/host/dispatch/index.js
+A	tests/host/dispatch/fixture.js
+A	tests/host/dispatch/index.js
+exit 0
+> git diff --exit-code a75ef2e -- packages src/host/runtime src/host/lifecycle src/host/identity src/host/access src/host/store src/host/memory
+exit 0
+> node evidence/v04/M3.1/check.mjs
+node:internal/modules/cjs/loader:1478
+  throw err;
+  ^
+
+Error: Cannot find module 'D:\Users\caoren\source\repos\dsh-ai-chat\evidence\v04\M3.1\check.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v25.9.0
+exit 1
+> node evidence/v04/M3.2/check.mjs
+20 files verified
+exit 0
+> node evidence/v04/M3.3/check.mjs
+23 files verified
+exit 0
+> node evidence/v04/M4.1/check.mjs
+28 files verified
+exit 0
+> node evidence/v04/M4.2/check.mjs
+35 files verified
+exit 0
+> node packages/contracts/generate.js --check
+exit 0
+> node --test --test-reporter=spec packages/contracts/contracts.test.js
+✔ generated declarations match registry (1.5523ms)
+✔ closed identity documents and exact Host locators (0.8409ms)
+✔ canonical UTF-8 bytes cover protected header and payload independently of key order (1.0627ms)
+✔ unknown is never none, verified or a pending admin (0.1785ms)
+✔ only verified permanent absence can enter pending, archive pauses (0.2905ms)
+✔ owner group-mode creation and rebind require new admin and original directory (0.2569ms)
+✔ terminal group deletion retains sessions and binds both tombstones (0.3009ms)
+✔ runtime caller stays outside every model argument (0.468ms)
+✔ sender key, delivery authorization and first terminal result are unique (0.864ms)
+✔ message recipients, wake privacy and budget limits (0.5699ms)
+✔ batch commits require all task, delivery and notification links (0.5492ms)
+✔ self-check, icon, pane and switch disclose only closed fields (0.5293ms)
+✔ default is newest verified ordinary member in canonical directory or room empty state (0.36ms)
+✔ same key reuses only matching content, including dispatch replay (0.4598ms)
+✔ charges cannot replace human root, reset counters or raise ceilings (0.1983ms)
+✔ room entries exclude private data and internal calls (0.1045ms)
+✔ paused and pending retain existing results without admitting new work (0.1659ms)
+✔ manual retries need a linked earlier attempt and separate delivery (0.699ms)
+✔ P1/P2 private replies return only to owner and cannot create a delivery (1.4363ms)
+✔ OwnerSend private target is one exact session, never the owner or a second destination (0.3641ms)
+✔ public routing validates every live target and reserves empty mentions for admin (0.2481ms)
+✔ R0-R4 retry snapshot preserves exact binding, chain, session and new receipt ownership (0.6386ms)
+✔ retry is owner-confirmed, charged and atomic, never a revoked grant, success or cycle (1.5863ms)
+✔ U1 same-group lifecycle must agree, paused and pending retain verified ordinary members (0.2889ms)
+✔ P3/P4 message and room attribution require a distinct parent for sessions (0.1609ms)
+✔ I1 all C0, DEL and C1 controls are invalid inside identifiers (0.1306ms)
+✔ automatic work requires explicit matching Host policy, time and exact costs (0.4507ms)
+✔ claim wins only while active and bound, recovery reuses original grant without new work (0.4343ms)
+✔ memory distinguishes unused, checked absent and versioned empty files (0.0953ms)
+✔ pause causes, failed rebind and late cleanup cannot reactivate a group (0.2059ms)
+✔ private claim recovery discloses only the addressed message to its exact endpoint (0.2902ms)
+✔ dispatch requires exact live admin, every bound target and matching policy charge (0.4315ms)
+✔ RR-1 human messages have no parent and automatic answers never mint a root (1.1995ms)
+✔ RR-1 HostChain joins every public hop to the stored root and exact parent (0.7329ms)
+✔ RR-2 retries verify unique source author, chain, request and exact endpoint (1.3923ms)
+✔ RR-2 first reads bind author to budget, recovery binds stored path without policy (1.0291ms)
+✔ RR-1/RR-2 dispatch, batch retries, task reads and wakes share the pinned chain (1.2362ms)
+✔ R3-1 dispatch, wake, first claim, recovery and retry use the final trigger endpoint (2.3898ms)
+✔ R3-1 retry matches the recorded trigger binding and permits other mentioned recipients (0.8304ms)
+✔ R3-2 message and batch retries join all root, middle and leaf deliveries by ID (3.9316ms)
+✔ R3-2 dispatch, wake and both claim modes reject group or chain changes at every hop (2.1702ms)
+✔ R4-1 either failed endpoint requires explicit multi-mention (0.6745ms)
+✔ R4-1 supplied snapshots enforce one endpoint on wake, first read, recovery and earlier hops (1.2521ms)
+✔ R4-2 one binding per session on both task choices across all reuse branches (1.7812ms)
+✔ R4-1 dispatch checks every supplied ancestor before inserting the batch (0.3694ms)
+✔ R4-2 partial progress, independent batches, reserved IDs and sibling source integrity (1.4382ms)
+✔ R4-1/R4-2 successor attempts keep the original route for messages and batches (0.7771ms)
+✔ R4-2 wake, reads and result submission join supplied siblings and outstanding grant (0.7179ms)
+✔ R5-1 private owner reply uses the stored original delivery and grant binding (0.6151ms)
+✔ R5-2 recovery and result reuse the stored message or task grant (1.6686ms)
+✔ R5-2 first claim requires a fresh ID even when another delivery holds the grant (0.2927ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 168.5411
+exit 0
+Test cwd D:\Users\caoren\source\repos\dsh-ai-chat\tests\review\G4-d762ba9b-c768-40b4-a9ed-54e0d67c2a08
+> node --test --test-reporter=spec D:\Users\caoren\source\repos\dsh-ai-chat/tests/host/messaging/index.js
+✔ owner routing, public projection and untrusted input (340.1251ms)
+✔ private endpoints, human thread only and zero fan-out reply (400.7327ms)
+✔ public explicit multi-hop and durable concurrent replay (325.4373ms)
+✔ hint-only handoff, concurrent claim, first terminal and unknown (392.6271ms)
+✔ paused retains grant and queue without new activity (400.4482ms)
+✔ pending_rebind retains grant and queue without new activity (462.237ms)
+✔ removal serialized with claim, removal first = true (431.3318ms)
+✔ removal serialized with claim, removal first = false (477.0772ms)
+✔ late SQLite callback failure rolls back receipt, counters, fan-out and hints (325.6736ms)
+✔ no defaults and policy drift cannot create work or prevent existing recovery (373.3244ms)
+✔ atomic budget boundary {"hops":1} (315.7177ms)
+✔ atomic budget boundary {"deliveries":2} (322.7122ms)
+✔ atomic budget boundary {"quota":5} (300.6887ms)
+✔ atomic budget boundary {"rate":1} (347.2933ms)
+✔ no preemption, fresh grant IDs, no charge on failure or recovery (422.6933ms)
+✔ memory read versions match actual M3.3 observations and cannot be replaced (408.8772ms)
+✔ a wrong target context or missing binding file rejects every recipient (275.2856ms)
+✔ missing immutable ancestry blocks all effects including recovery (306.0023ms)
+✔ clock rollover during authorization and exhausted notification quota fail closed (315.6197ms)
+✔ dispatch lookup requires original exact admin route including direct private (342.0107ms)
+✔ stored request comparison spans operations and preserves optional fields (365.9625ms)
+✔ revocation denies even terminal replay and prior private reply receipts (546.4294ms)
+✔ a lost transport response spends one attempt and never resends content (334.8882ms)
+✔ overdrawn stored counter cannot be reset by window rollover or a reply (347.9926ms)
+✔ worker restart recovers the same grant and terminal response without new authority (328.3381ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9361.668
+exit 0
+> node --test --test-reporter=spec D:\Users\caoren\source\repos\dsh-ai-chat/tests/host/dispatch/index.js D:\Users\caoren\source\repos\dsh-ai-chat/evidence/v04/M4.2/messaging.mjs
+✔ owner routing, public projection and untrusted input (446.3149ms)
+✔ private endpoints, human thread only and zero fan-out reply (508.9206ms)
+✔ public explicit multi-hop and durable concurrent replay (428.5179ms)
+✔ hint-only handoff, concurrent claim, first terminal and unknown (515.5407ms)
+✔ paused retains grant and queue without new activity (530.2656ms)
+✔ pending_rebind retains grant and queue without new activity (597.4804ms)
+✔ removal serialized with claim, removal first = true (563.8452ms)
+✔ removal serialized with claim, removal first = false (634.6726ms)
+✔ late SQLite callback failure rolls back receipt, counters, fan-out and hints (351.6641ms)
+✔ no defaults and policy drift cannot create work or prevent existing recovery (474.2131ms)
+✔ atomic budget boundary {"hops":1} (430.2469ms)
+✔ atomic budget boundary {"deliveries":2} (405.7693ms)
+✔ atomic budget boundary {"quota":5} (374.1008ms)
+✔ atomic budget boundary {"rate":1} (463.5094ms)
+✔ no preemption, fresh grant IDs, no charge on failure or recovery (432.907ms)
+✔ memory read versions match actual M3.3 observations and cannot be replaced (490.7142ms)
+✔ a wrong target context or missing binding file rejects every recipient (364.7091ms)
+✔ missing immutable ancestry blocks all effects including recovery (426.6973ms)
+✔ clock rollover during authorization and exhausted notification quota fail closed (380.3165ms)
+✔ dispatch lookup requires original exact admin route including direct private (421.6869ms)
+✔ stored request comparison spans operations and preserves optional fields (322.9437ms)
+✔ revocation denies even terminal replay and prior private reply receipts (541.9517ms)
+✔ a lost transport response spends one attempt and never resends content (307.1028ms)
+✔ overdrawn stored counter cannot be reset by window rollover or a reply (309.7819ms)
+✔ worker restart recovers the same grant and terminal response without new authority (336.5403ms)
+✔ private trigger, concurrent duplicate, exact replay, shared keys and durable receipt (487.1535ms)
+✔ whole plan rejected on bad target, duplicate, bounds, configuration, or planner failure (489.2161ms)
+✔ staged store fault rolls back budget, batch, tasks, receipts and notifications (440.8585ms)
+✔ nonadmin, forged inputs, missing authority and trigger substitution cannot plan (495.5035ms)
+✔ budget absence or exhaustion cannot publish even one item (403.6143ms)
+✔ independent outcomes, queued cancellation, warning, linked retry and restart (818.6028ms)
+✔ paused preserves queue and results, blocks new planning, retry and wakes (618.5698ms)
+✔ pending_rebind preserves queue and results, blocks new planning, retry and wakes (705.1016ms)
+✔ revocation and rejoin cannot recover the old recipient generation (956.5022ms)
+✔ multi-hop public trigger, mixed FIFO, unrelated chain and repeated message attempts (819.0285ms)
+✔ changed task, ghost, unexpected delivery, wrong binding or chain block reuse (764.7477ms)
+✔ retry keeps immutable memory, charges once, cannot exceed chain delivery limit (573.6245ms)
+✔ unknown binding, missing root and repeated generated IDs leave no partial publication (439.3779ms)
+✔ cancel and claim serialize, owner alone can cancel the queued retry (578.7058ms)
+✔ receipt resolves a lost response after trigger completion, new work needs an outstanding grant (519.4387ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11219.8632
+exit 0
+> node tests/host/runtime/inventory.mjs
+10 files verified
+exit 0
+> node tests/review/G4-probes.mjs
+M4.1 old then fresh wake/claim [
+  'BUDGET_EXCEEDED',
+  'BUDGET_EXCEEDED',
+  'CLAIM_DENIED',
+  'CLAIM_DENIED'
+] pending [ 'i10', 'i14' ] quotas [ { limit: 5, used: 0 }, { limit: 5, used: 5 } ]
+M4.1 after single field fault { parent: 'FORBIDDEN', replyBody: 'response', receipt: true }
+M4.2 old then fresh wake/claim [
+  'BUDGET_EXCEEDED',
+  'BUDGET_EXCEEDED',
+  'CLAIM_DENIED',
+  'CLAIM_DENIED'
+] pending [ 'i11', 'i16' ] quotas [ { limit: 5, used: 0 }, { limit: 5, used: 5 } ]
+M4.2 after single field fault { parent: 'FORBIDDEN', replyBody: 'response', receipt: true }
+✔ M4.1 private isolation, routing, race and pending recovery (539.7934ms)
+✖ M4.1 exhausted message must not permanently strand a fresh human chain (367.7843ms)
+✖ M4.1 contradictory private author generation must deny history and receipt (511.9734ms)
+✔ M4.2 private isolation, routing, race and pending recovery (528.3953ms)
+✖ M4.2 exhausted message must not permanently strand a fresh human chain (371.3482ms)
+✖ M4.2 contradictory private author generation must deny history and receipt (461.7187ms)
+✔ M4.2 invalid last target, competing plans, late retry rollback and terminal isolation (702.4907ms)
+✔ M4.2 missing sibling task blocks recovery, result, replay and publication (360.6729ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 4
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3852.8189
+
+✖ failing tests:
+
+test at ..\G4-probes.mjs:69:3
+✖ M4.1 exhausted message must not permanently strand a fresh human chain (367.7843ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"code":"CLAIM_DENIED"}
+  
+  false !== true
+  
+      at value (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G4-probes.mjs:17:29)
+      at TestContext.<anonymous> (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G4-probes.mjs:85:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\G4-probes.mjs:88:3
+✖ M4.1 contradictory private author generation must deny history and receipt (511.9734ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"value":{"groupId":"g","messageId":"i8","sender":{"kind":"session","sessionId":"a"},"requestId":"reply","chainId":"i5","scope":{"visibility":"private","recipient":{"kind":"owner"}},"body":"response","parentMessageId":"i4"}}
+  
+  true !== false
+  
+      at reject (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G4-probes.mjs:19:10)
+      at TestContext.<anonymous> (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G4-probes.mjs:109:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\G4-probes.mjs:69:3
+✖ M4.2 exhausted message must not permanently strand a fresh human chain (371.3482ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"code":"CLAIM_DENIED"}
+  
+  false !== true
+  
+      at value (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G4-probes.mjs:17:29)
+      at TestContext.<anonymous> (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G4-probes.mjs:85:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\G4-probes.mjs:88:3
+✖ M4.2 contradictory private author generation must deny history and receipt (461.7187ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"value":{"groupId":"g","messageId":"i8","sender":{"kind":"session","sessionId":"a"},"requestId":"reply","chainId":"i5","scope":{"visibility":"private","recipient":{"kind":"owner"}},"body":"response","parentMessageId":"i4"}}
+  
+  true !== false
+  
+      at reject (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G4-probes.mjs:19:10)
+      at TestContext.<anonymous> (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G4-probes.mjs:109:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit 1
+
+=== Independent R run 2026-12-31T10:53:50.252Z v25.9.0 SQLite 3.51.3 ===
+$ git rev-parse HEAD
+b22815eb468e0ba253a907e232dbb8656d9eb5c5
+exit 0
+$ git diff --name-status a75ef2e HEAD
+A	evidence/v04/M4.1/README.md
+A	evidence/v04/M4.1/SHA256SUMS
+A	evidence/v04/M4.1/check.mjs
+A	evidence/v04/M4.1/results.txt
+A	evidence/v04/M4.2/README.md
+A	evidence/v04/M4.2/SHA256SUMS
+A	evidence/v04/M4.2/check.mjs
+A	evidence/v04/M4.2/messaging.mjs
+A	evidence/v04/M4.2/results.txt
+A	src/host/dispatch/README.md
+A	src/host/dispatch/commands.js
+A	src/host/dispatch/delivery.js
+A	src/host/dispatch/history.js
+A	src/host/dispatch/index.js
+A	src/host/messaging/README.md
+A	src/host/messaging/delivery.js
+A	src/host/messaging/gate.js
+A	src/host/messaging/index.js
+A	src/host/messaging/ledger.js
+A	src/host/messaging/messages.js
+A	tests/host/dispatch/fixture.js
+A	tests/host/dispatch/index.js
+A	tests/host/messaging/fixture.js
+A	tests/host/messaging/index.js
+exit 0
+$ git diff --stat HEAD
+exit 0
+$ git diff --stat 619ff19 HEAD -- packages/contracts
+exit 0
+$ git grep runtime/index.js -- evidence/v04/M3.1/SHA256SUMS evidence/v04/M4.1/SHA256SUMS evidence/v04/M4.2/SHA256SUMS
+evidence/v04/M3.1/SHA256SUMS:00f2824fc8903984b971744937d58005613ee2719557b3d7fa849f2ffdfaafec  src/host/runtime/index.js
+evidence/v04/M3.1/SHA256SUMS:ab8d76e99be54fcc127866f124150639088d8ed1610d139e2f89e123bd467c98  tests/host/runtime/index.js
+evidence/v04/M4.1/SHA256SUMS:00f2824fc8903984b971744937d58005613ee2719557b3d7fa849f2ffdfaafec  src/host/runtime/index.js
+evidence/v04/M4.2/SHA256SUMS:00f2824fc8903984b971744937d58005613ee2719557b3d7fa849f2ffdfaafec  src/host/runtime/index.js
+exit 0
+$ node evidence/v04/M4.1/check.mjs
+28 files verified
+exit 0
+$ node evidence/v04/M4.2/check.mjs
+35 files verified
+exit 0
+$ node --test --test-reporter=spec tests/host/messaging
+✔ owner routing, public projection and untrusted input (358.4699ms)
+✔ private endpoints, human thread only and zero fan-out reply (414.5273ms)
+✔ public explicit multi-hop and durable concurrent replay (379.5588ms)
+✔ hint-only handoff, concurrent claim, first terminal and unknown (419.5752ms)
+✔ paused retains grant and queue without new activity (425.2867ms)
+✔ pending_rebind retains grant and queue without new activity (507.2165ms)
+✔ removal serialized with claim, removal first = true (465.2145ms)
+✔ removal serialized with claim, removal first = false (524.4958ms)
+✔ late SQLite callback failure rolls back receipt, counters, fan-out and hints (292.1746ms)
+✔ no defaults and policy drift cannot create work or prevent existing recovery (345.8756ms)
+✔ atomic budget boundary {"hops":1} (378.7985ms)
+✔ atomic budget boundary {"deliveries":2} (296.0714ms)
+✔ atomic budget boundary {"quota":5} (317.2339ms)
+✔ atomic budget boundary {"rate":1} (349.8224ms)
+✔ no preemption, fresh grant IDs, no charge on failure or recovery (366.7352ms)
+✔ memory read versions match actual M3.3 observations and cannot be replaced (427.263ms)
+✔ a wrong target context or missing binding file rejects every recipient (230.3197ms)
+✔ missing immutable ancestry blocks all effects including recovery (311.7923ms)
+✔ clock rollover during authorization and exhausted notification quota fail closed (368.3001ms)
+✔ dispatch lookup requires original exact admin route including direct private (357.1103ms)
+✔ stored request comparison spans operations and preserves optional fields (359.191ms)
+✔ revocation denies even terminal replay and prior private reply receipts (512.8026ms)
+✔ a lost transport response spends one attempt and never resends content (293.4448ms)
+✔ overdrawn stored counter cannot be reset by window rollover or a reply (283.4835ms)
+✔ worker restart recovers the same grant and terminal response without new authority (339.1524ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9469.5886
+exit 0
+$ node --test --test-reporter=spec tests/host/dispatch evidence/v04/M4.2/messaging.mjs
+✔ owner routing, public projection and untrusted input (494.6731ms)
+✔ private endpoints, human thread only and zero fan-out reply (488.0155ms)
+✔ public explicit multi-hop and durable concurrent replay (435.9507ms)
+✔ hint-only handoff, concurrent claim, first terminal and unknown (483.2771ms)
+✔ paused retains grant and queue without new activity (522.5744ms)
+✔ pending_rebind retains grant and queue without new activity (584.7027ms)
+✔ removal serialized with claim, removal first = true (595.0711ms)
+✔ removal serialized with claim, removal first = false (602.3012ms)
+✔ late SQLite callback failure rolls back receipt, counters, fan-out and hints (369.6915ms)
+✔ no defaults and policy drift cannot create work or prevent existing recovery (473.3454ms)
+✔ atomic budget boundary {"hops":1} (417.5659ms)
+✔ atomic budget boundary {"deliveries":2} (420.8975ms)
+✔ atomic budget boundary {"quota":5} (396.3806ms)
+✔ atomic budget boundary {"rate":1} (443.5147ms)
+✔ no preemption, fresh grant IDs, no charge on failure or recovery (451.9333ms)
+✔ memory read versions match actual M3.3 observations and cannot be replaced (485.1681ms)
+✔ a wrong target context or missing binding file rejects every recipient (341.6595ms)
+✔ missing immutable ancestry blocks all effects including recovery (420.5602ms)
+✔ clock rollover during authorization and exhausted notification quota fail closed (388.6103ms)
+✔ dispatch lookup requires original exact admin route including direct private (379.8312ms)
+✔ stored request comparison spans operations and preserves optional fields (316.5408ms)
+✔ revocation denies even terminal replay and prior private reply receipts (513.1521ms)
+✔ a lost transport response spends one attempt and never resends content (350.3171ms)
+✔ overdrawn stored counter cannot be reset by window rollover or a reply (275.8839ms)
+✔ worker restart recovers the same grant and terminal response without new authority (317.7823ms)
+✔ private trigger, concurrent duplicate, exact replay, shared keys and durable receipt (533.6906ms)
+✔ whole plan rejected on bad target, duplicate, bounds, configuration, or planner failure (472.5375ms)
+✔ staged store fault rolls back budget, batch, tasks, receipts and notifications (428.4664ms)
+✔ nonadmin, forged inputs, missing authority and trigger substitution cannot plan (458.6654ms)
+✔ budget absence or exhaustion cannot publish even one item (407.7202ms)
+✔ independent outcomes, queued cancellation, warning, linked retry and restart (817.6334ms)
+✔ paused preserves queue and results, blocks new planning, retry and wakes (591.848ms)
+✔ pending_rebind preserves queue and results, blocks new planning, retry and wakes (669.9859ms)
+✔ revocation and rejoin cannot recover the old recipient generation (954.5282ms)
+✔ multi-hop public trigger, mixed FIFO, unrelated chain and repeated message attempts (806.7523ms)
+✔ changed task, ghost, unexpected delivery, wrong binding or chain block reuse (766.5891ms)
+✔ retry keeps immutable memory, charges once, cannot exceed chain delivery limit (588.8786ms)
+✔ unknown binding, missing root and repeated generated IDs leave no partial publication (423.5848ms)
+✔ cancel and claim serialize, owner alone can cancel the queued retry (566.5591ms)
+✔ receipt resolves a lost response after trigger completion, new work needs an outstanding grant (497.0042ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11128.9453
+exit 0
+
+=== Independent R run 2026-12-31T10:54:54.780Z v25.9.0 SQLite 3.51.3 ===
+$ node tests/host/runtime/inventory.mjs
+10 files verified
+exit 0
+$ node evidence/v04/M3.2/check.mjs
+20 files verified
+exit 0
+$ node evidence/v04/M3.3/check.mjs
+23 files verified
+exit 0
+$ node packages/contracts/generate.js --check
+exit 0
+$ node --test --test-reporter=spec packages/contracts/contracts.test.js
+✔ generated declarations match registry (1.4971ms)
+✔ closed identity documents and exact Host locators (0.8518ms)
+✔ canonical UTF-8 bytes cover protected header and payload independently of key order (1.0524ms)
+✔ unknown is never none, verified or a pending admin (0.1784ms)
+✔ only verified permanent absence can enter pending, archive pauses (0.2939ms)
+✔ owner group-mode creation and rebind require new admin and original directory (0.2691ms)
+✔ terminal group deletion retains sessions and binds both tombstones (0.2952ms)
+✔ runtime caller stays outside every model argument (0.4819ms)
+✔ sender key, delivery authorization and first terminal result are unique (0.87ms)
+✔ message recipients, wake privacy and budget limits (0.5621ms)
+✔ batch commits require all task, delivery and notification links (0.553ms)
+✔ self-check, icon, pane and switch disclose only closed fields (0.5378ms)
+✔ default is newest verified ordinary member in canonical directory or room empty state (0.3654ms)
+✔ same key reuses only matching content, including dispatch replay (0.4707ms)
+✔ charges cannot replace human root, reset counters or raise ceilings (0.1982ms)
+✔ room entries exclude private data and internal calls (0.1073ms)
+✔ paused and pending retain existing results without admitting new work (0.1612ms)
+✔ manual retries need a linked earlier attempt and separate delivery (0.6799ms)
+✔ P1/P2 private replies return only to owner and cannot create a delivery (1.4902ms)
+✔ OwnerSend private target is one exact session, never the owner or a second destination (0.3824ms)
+✔ public routing validates every live target and reserves empty mentions for admin (0.2621ms)
+✔ R0-R4 retry snapshot preserves exact binding, chain, session and new receipt ownership (0.5652ms)
+✔ retry is owner-confirmed, charged and atomic, never a revoked grant, success or cycle (1.2204ms)
+✔ U1 same-group lifecycle must agree, paused and pending retain verified ordinary members (0.6349ms)
+✔ P3/P4 message and room attribution require a distinct parent for sessions (0.1628ms)
+✔ I1 all C0, DEL and C1 controls are invalid inside identifiers (0.115ms)
+✔ automatic work requires explicit matching Host policy, time and exact costs (0.4404ms)
+✔ claim wins only while active and bound, recovery reuses original grant without new work (0.4289ms)
+✔ memory distinguishes unused, checked absent and versioned empty files (0.0941ms)
+✔ pause causes, failed rebind and late cleanup cannot reactivate a group (0.1925ms)
+✔ private claim recovery discloses only the addressed message to its exact endpoint (0.2879ms)
+✔ dispatch requires exact live admin, every bound target and matching policy charge (0.4283ms)
+✔ RR-1 human messages have no parent and automatic answers never mint a root (1.186ms)
+✔ RR-1 HostChain joins every public hop to the stored root and exact parent (0.729ms)
+✔ RR-2 retries verify unique source author, chain, request and exact endpoint (1.3739ms)
+✔ RR-2 first reads bind author to budget, recovery binds stored path without policy (1.0056ms)
+✔ RR-1/RR-2 dispatch, batch retries, task reads and wakes share the pinned chain (1.2328ms)
+✔ R3-1 dispatch, wake, first claim, recovery and retry use the final trigger endpoint (2.38ms)
+✔ R3-1 retry matches the recorded trigger binding and permits other mentioned recipients (0.7883ms)
+✔ R3-2 message and batch retries join all root, middle and leaf deliveries by ID (3.8142ms)
+✔ R3-2 dispatch, wake and both claim modes reject group or chain changes at every hop (2.0965ms)
+✔ R4-1 either failed endpoint requires explicit multi-mention (0.6765ms)
+✔ R4-1 supplied snapshots enforce one endpoint on wake, first read, recovery and earlier hops (1.2556ms)
+✔ R4-2 one binding per session on both task choices across all reuse branches (1.7478ms)
+✔ R4-1 dispatch checks every supplied ancestor before inserting the batch (0.3768ms)
+✔ R4-2 partial progress, independent batches, reserved IDs and sibling source integrity (1.463ms)
+✔ R4-1/R4-2 successor attempts keep the original route for messages and batches (0.5556ms)
+✔ R4-2 wake, reads and result submission join supplied siblings and outstanding grant (0.9642ms)
+✔ R5-1 private owner reply uses the stored original delivery and grant binding (0.5981ms)
+✔ R5-2 recovery and result reuse the stored message or task grant (1.645ms)
+✔ R5-2 first claim requires a fresh ID even when another delivery holds the grant (0.2884ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 173.9998
+exit 0
+$ node --test --test-reporter=spec tests/review/G4-independent.mjs
+messaging {"b":"i7","fresh":"i15","oldClaim":{"ok":false,"code":"BUDGET_EXCEEDED"},"wake":{"ok":false,"code":"CLAIM_DENIED"},"claim":{"ok":false,"code":"CLAIM_DENIED"},"rows":[["i15","queued"],["i6","succeeded"],["i7","queued"]],"quota":[{"limit":5,"used":0},{"limit":5,"used":4}],"hints":[{"deliveryId":"i6","hint":"claim"},{"deliveryId":"i7","hint":"claim"}]}
+dispatch {"b":"i7","fresh":"i17","oldClaim":{"ok":false,"code":"BUDGET_EXCEEDED"},"wake":{"ok":false,"code":"CLAIM_DENIED"},"claim":{"ok":false,"code":"CLAIM_DENIED"},"rows":[["i17","queued"],["i6","succeeded"],["i7","queued"]],"quota":[{"limit":5,"used":0},{"limit":5,"used":4}],"hints":[{"deliveryId":"i6","hint":"claim"},{"deliveryId":"i7","hint":"claim"}]}
+✖ messaging fresh private message after shared public quota runs low (479.2914ms)
+✖ dispatch fresh private message after shared public quota runs low (448.0944ms)
+✔ dispatch from retried admin message survives completion without a second plan (422.1638ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1500.6934
+
+✖ failing tests:
+
+test at ..\G4-independent.mjs:19:3
+✖ messaging fresh private message after shared public quota runs low (479.2914ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"code":"CLAIM_DENIED"}
+  
+  false !== true
+  
+      at ok (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/host/messaging/fixture.js:18:10)
+      at TestContext.<anonymous> (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G4-independent.mjs:43:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\G4-independent.mjs:19:3
+✖ dispatch fresh private message after shared public quota runs low (448.0944ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"code":"CLAIM_DENIED"}
+  
+  false !== true
+  
+      at ok (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/host/dispatch/fixture.js:18:10)
+      at TestContext.<anonymous> (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G4-independent.mjs:43:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit 1
+$ node --test --test-reporter=spec tests/review/G4-probes.mjs
+M4.1 old then fresh wake/claim [
+  'BUDGET_EXCEEDED',
+  'BUDGET_EXCEEDED',
+  'CLAIM_DENIED',
+  'CLAIM_DENIED'
+] pending [ 'i10', 'i14' ] quotas [ { limit: 5, used: 0 }, { limit: 5, used: 5 } ]
+M4.1 after single field fault { parent: 'FORBIDDEN', replyBody: 'response', receipt: true }
+M4.2 old then fresh wake/claim [
+  'BUDGET_EXCEEDED',
+  'BUDGET_EXCEEDED',
+  'CLAIM_DENIED',
+  'CLAIM_DENIED'
+] pending [ 'i11', 'i16' ] quotas [ { limit: 5, used: 0 }, { limit: 5, used: 5 } ]
+M4.2 after single field fault { parent: 'FORBIDDEN', replyBody: 'response', receipt: true }
+✔ M4.1 private isolation, routing, race and pending recovery (546.0393ms)
+✖ M4.1 exhausted message must not permanently strand a fresh human chain (447.511ms)
+✖ M4.1 contradictory private author generation must deny history and receipt (508.7217ms)
+✔ M4.2 private isolation, routing, race and pending recovery (547.0364ms)
+✖ M4.2 exhausted message must not permanently strand a fresh human chain (386.5826ms)
+✖ M4.2 contradictory private author generation must deny history and receipt (515.4422ms)
+✔ M4.2 invalid last target, competing plans, late retry rollback and terminal isolation (688.8618ms)
+✔ M4.2 missing sibling task blocks recovery, result, replay and publication (359.072ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 4
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4152.1197
+
+✖ failing tests:
+
+test at ..\G4-probes.mjs:69:3
+✖ M4.1 exhausted message must not permanently strand a fresh human chain (447.511ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"code":"CLAIM_DENIED"}
+  
+  false !== true
+  
+      at value (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G4-probes.mjs:17:29)
+      at TestContext.<anonymous> (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G4-probes.mjs:85:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\G4-probes.mjs:88:3
+✖ M4.1 contradictory private author generation must deny history and receipt (508.7217ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"value":{"groupId":"g","messageId":"i8","sender":{"kind":"session","sessionId":"a"},"requestId":"reply","chainId":"i5","scope":{"visibility":"private","recipient":{"kind":"owner"}},"body":"response","parentMessageId":"i4"}}
+  
+  true !== false
+  
+      at reject (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G4-probes.mjs:19:10)
+      at TestContext.<anonymous> (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G4-probes.mjs:109:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\G4-probes.mjs:69:3
+✖ M4.2 exhausted message must not permanently strand a fresh human chain (386.5826ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"code":"CLAIM_DENIED"}
+  
+  false !== true
+  
+      at value (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G4-probes.mjs:17:29)
+      at TestContext.<anonymous> (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G4-probes.mjs:85:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\G4-probes.mjs:88:3
+✖ M4.2 contradictory private author generation must deny history and receipt (515.4422ms)
+  AssertionError [ERR_ASSERTION]: {"ok":true,"value":{"groupId":"g","messageId":"i8","sender":{"kind":"session","sessionId":"a"},"requestId":"reply","chainId":"i5","scope":{"visibility":"private","recipient":{"kind":"owner"}},"body":"response","parentMessageId":"i4"}}
+  
+  true !== false
+  
+      at reject (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G4-probes.mjs:19:10)
+      at TestContext.<anonymous> (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G4-probes.mjs:109:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit 1
