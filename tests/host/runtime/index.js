@@ -88,6 +88,93 @@ test('conflicting groups or sessions and unsupported presets rejected before acq
   assert.deepEqual(calls, [])
 })
 
+const closedDuringStartup = error =>
+  error instanceof AggregateError && error.errors.some(e => e.code === 'CLOSED')
+
+test('close before start or before the first restore turn prevents all inspection', async () => {
+  for (const queued of [false, true]) {
+    const { r, calls } = fixture()
+    const startup = queued && r.start([a])
+    const closing = r.close()
+    await assert.rejects(r.start([a]), { code: 'CLOSED' })
+    if (queued) await assert.rejects(startup, closedDuringStartup)
+    await closing
+    await assert.rejects(r.start([a]), { code: 'CLOSED' })
+    assert.equal(r.phase, 'closed')
+    assert.deepEqual(r.observations(), [])
+    assert.deepEqual(calls, [])
+  }
+})
+
+for (const timing of ['sync', 'microtask']) {
+  for (const check of ['acquisition', 'final']) {
+    test(`close at ${check} live check (${timing}) cancels shared startup before ready`, async () => {
+      const { r, port, live, calls } = fixture()
+      const phases = []
+      let checks = 0
+      let closing
+      function shutdown() {
+        phases.push(r.phase)
+        closing = r.close()
+        phases.push(r.phase)
+      }
+      port.live = id => {
+        const agent = live.get(id)
+        if (agent && ++checks === (check === 'acquisition' ? 1 : 2)) {
+          if (timing === 'sync') shutdown()
+          else queueMicrotask(shutdown)
+        }
+        return agent
+      }
+      const dispose = port.disposeOwned
+      port.disposeOwned = handle => {
+        phases.push(r.phase)
+        dispose(handle)
+      }
+      const startup = r.start([a])
+      assert.equal(r.start([a]), startup)
+      await assert.rejects(startup, closedDuringStartup)
+      await closing
+      assert.deepEqual(phases, ['starting', 'closing', 'closing'])
+      assert.equal(r.phase, 'closed')
+      assert.equal(live.size, 0)
+      assert.deepEqual(calls, ['resume a', 'dispose a'])
+    })
+  }
+}
+
+test('close during header confirmation stops recovery before resume', async () => {
+  const { r, port, calls } = fixture()
+  const gate = pause(port, 'read')
+  const startup = r.start([a, b])
+  await gate.entered
+  const closing = r.close()
+  gate.finish()
+  await assert.rejects(startup, closedDuringStartup)
+  await closing
+  assert.deepEqual(calls, [])
+  assert.equal(r.phase, 'closed')
+})
+
+test('close during failed restore rollback preserves both failure and cancellation', async () => {
+  const { r, port, live, calls } = fixture()
+  const peer = { id: 'b' }
+  live.set('b', peer)
+  const gate = pause(port, 'disposeOwned')
+  const startup = r.start([a, b])
+  await gate.entered
+  const closing = r.close()
+  gate.finish()
+  await assert.rejects(startup, error => {
+    assert.deepEqual(error.errors.map(e => e.code), ['FOREIGN_HANDLE', 'CLOSED'])
+    return true
+  })
+  await closing
+  assert.equal(r.phase, 'closed')
+  assert.equal(live.get('b'), peer)
+  assert.deepEqual(calls, ['resume a', 'dispose a'])
+})
+
 test('close during resume drains late handle, blocks startup and deletion', async () => {
   const { r, port, calls, live } = fixture()
   const gate = pause(port, 'resumeOwnedAdmin')
@@ -97,7 +184,7 @@ test('close during resume drains late handle, blocks startup and deletion', asyn
   assert.equal(r.close(), closing)
   await assert.rejects(r.deleteAdmin(a), { code: 'CLOSED' })
   gate.finish()
-  await assert.rejects(startup, AggregateError)
+  await assert.rejects(startup, closedDuringStartup)
   await closing
   assert.equal(r.phase, 'closed')
   assert.equal(live.size, 0)

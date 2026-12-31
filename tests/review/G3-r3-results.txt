@@ -1,0 +1,580 @@
+v25.9.0 win32 SQLite 3.51.3
+f3d8c575e4e6d928a344d14dfe964d49a5e5f3d7 fix: close Gate 3 memory and startup findings
+1176e92fd21d55e82c3c97e962484699b81cacd4 feat: add M3.3 group and member memory ownership module
+7f14c214aff034d0428850ed31c78a6d85cd26c0 feat: add M3.2 lifecycle state machine and recovery coordinator
+35a697552d2d912a8b4dd2bca7553fe173d22120 feat: add M3.1 admin handle registry and startup barrier
+708c4974d391df108dbb394290d95c5aaed3b2bf docs: record Gate 2 pass and M3.1 readiness
+ M evidence/v04/M3.1/README.md
+ M evidence/v04/M3.1/SHA256SUMS
+ M evidence/v04/M3.1/results.txt
+ M src/host/runtime/index.js
+ M tests/host/runtime/index.js
+?? reviews/v04/G3-rereview.md
+?? tests/review/G3-r3-probes.mjs
+?? tests/review/G3-r3-results.txt
+?? tests/review/G3-r3-run.mjs
+?? tests/review/G3-rereview-probes.mjs
+?? tests/review/G3-rereview-results.txt
+?? tests/review/G3-rereview-run.mjs
+M1.1 16 manifest HEAD verified a6309bb0b42f0925337eef7595c53225cb0f5aaf3134cf8ffa842b889634fc92 tree a6309bb0b42f0925337eef7595c53225cb0f5aaf3134cf8ffa842b889634fc92
+M1.2 15 manifest HEAD verified 5f2e4eba4eabed8164107caf58c6c306a56b96b6dfc8336d307d70503021ed85 tree 5f2e4eba4eabed8164107caf58c6c306a56b96b6dfc8336d307d70503021ed85
+M1.3 23 manifest HEAD verified 068b07b9120a1149c9f8fdb2300beefa9a1473d18bba2a4fc2ff15c9925829b3 tree 068b07b9120a1149c9f8fdb2300beefa9a1473d18bba2a4fc2ff15c9925829b3
+M2.1 14 manifest HEAD verified f20cab4bb866e260cf951ba16951a18ff6e367bf84733c4f05e6efaf51c3d53c tree f20cab4bb866e260cf951ba16951a18ff6e367bf84733c4f05e6efaf51c3d53c
+M2.2 8 manifest HEAD verified 6abbe6cc141ffcd052f65c2679baa25ffb46ad0810830bbf17513c2f54db4d9c tree 6abbe6cc141ffcd052f65c2679baa25ffb46ad0810830bbf17513c2f54db4d9c
+M2.3 12 manifest HEAD verified cb0dcc1bed01f3e9b2f1a39d1eacd98b816f9ffe6e6ea9545a287d00f7e57cef tree cb0dcc1bed01f3e9b2f1a39d1eacd98b816f9ffe6e6ea9545a287d00f7e57cef
+M2.4 21 manifest HEAD verified 5baf7ab525b403e40f2eae8bb9ecc5e8df701c23897bce1a7804d7e00743ac0c tree 5baf7ab525b403e40f2eae8bb9ecc5e8df701c23897bce1a7804d7e00743ac0c
+M3.1 10 manifest HEAD verified a8187a82d7c48e844a5555bf7dbd31c191effbf3bfc7e5767f3b74931e413152 tree 599a31affa580ea0523a3f1cac2e8a1c407613f340bc58bcf69ae890bb16aa4e
+DRIFT M3.2 src/host/runtime/index.js listed a761972e76f20562780af4250d08fc939d2035a281c8ed2d02da5f89320491b6 actual 00f2824fc8903984b971744937d58005613ee2719557b3d7fa849f2ffdfaafec
+M3.2 20 manifest HEAD verified 01135ce4fd53e1e9903f906616286f617a3d4d1b55d57dc01a803f049aad3d56 tree 01135ce4fd53e1e9903f906616286f617a3d4d1b55d57dc01a803f049aad3d56
+DRIFT M3.3 src/host/runtime/index.js listed a761972e76f20562780af4250d08fc939d2035a281c8ed2d02da5f89320491b6 actual 00f2824fc8903984b971744937d58005613ee2719557b3d7fa849f2ffdfaafec
+M3.3 23 manifest HEAD verified 34f440e14e77a7d2163172e7db01705b8cca39018c681bec1e74a9ba9a8fd583 tree 34f440e14e77a7d2163172e7db01705b8cca39018c681bec1e74a9ba9a8fd583
+contracts unchanged since 619ff19, no staged changes, 29 M3 paths since 708c497
+delta evidence/v04/M3.1/README.md d98c6d76864d88c494207e8941c74ee16a12466d90242e891d95290524d48bff => ee1ac646e62e2abc1e118a8aa2332bcc51be6197a678e8df8311a870de39ca9b
+delta evidence/v04/M3.1/SHA256SUMS a8187a82d7c48e844a5555bf7dbd31c191effbf3bfc7e5767f3b74931e413152 => 599a31affa580ea0523a3f1cac2e8a1c407613f340bc58bcf69ae890bb16aa4e
+delta evidence/v04/M3.1/results.txt ece4360294c696fe193cf3a173a0c8f3e88aeb4702a2752aa2fb45f26d1f6636 => 8be90ff22a2d56beb2415661bd5e8fd8f6eef6765ddeedb3f9b5cdc21c8594a5
+delta src/host/runtime/index.js a761972e76f20562780af4250d08fc939d2035a281c8ed2d02da5f89320491b6 => 00f2824fc8903984b971744937d58005613ee2719557b3d7fa849f2ffdfaafec
+delta tests/host/runtime/index.js 9785957378309c9fa01d275abb6814803da2fcb55356f5d0ce4dd4dba0893fb7 => ab8d76e99be54fcc127866f124150639088d8ed1610d139e2f89e123bd467c98
+review reviews/v04/G3-review.md dc62c422e7efb3bb48ef8db8c4402312c45d04db4ab30555e3a5a2e039e0767b
+review tests/review/G3-probes.mjs 00da810a213dc916b2915be05101c36720fb985a5e2de7ec8b4ed65d3e25fb04
+review tests/review/G3-results.txt b7f6475fc9c925b3aa6f83e23f95838326f29221f8026a26975e2d5b2695facf
+review tests/review/G3-run.mjs e575dd348d4a7bae370199928da5776969577b5891de7ae7182fb1a4a934c821
+review reviews/v04/G3-rereview.md de31093b730268d536444b9e5f04b082dd8a8708fee417efaeba3da29275cd4e
+review tests/review/G3-r3-probes.mjs 98ad2926c9eeb2fecfec3a5915f9daaaa0912b9dc1ffeac6e195c669782368c6
+review tests/review/G3-r3-run.mjs cfc885c7da1b38a91a45498ac084d95bd469cbf8e82585ce9e6cd25475692c7c
+review tests/review/G3-rereview-probes.mjs 12df74e8f4e2e3e305b67ff74fc6ff5d04691e01cd5207634d5892a151013ed1
+review tests/review/G3-rereview-results.txt 27ee70abd3bbe90eb4f76060fe1f003e6ce6d5db783e6934f8b31201d644d276
+review tests/review/G3-rereview-run.mjs 778ab5d51c7fa75d71eb9818eb2666d89313dec9abbacf4b1f030d163b909975
+
+$ node spikes/v04/identity/inventory.mjs
+PASS 16 SHA-256 (LF)
+exit 0 expected 0
+
+$ node spikes/v04/lifecycle/inventory.mjs
+15 files verified
+exit 0 expected 0
+
+$ node spikes/v04/integration/inventory.mjs
+23 files verified
+exit 0 expected 0
+
+$ node scripts/m21-inventory.mjs
+14 M2.1 SHA-256 entries verified
+exit 0 expected 0
+
+$ node evidence/v04/M2.2/check.mjs
+Verified LF and SHA-256 for 8 files
+exit 0 expected 0
+
+$ node evidence/v04/M2.3/check.mjs
+Verified LF SHA-256 and Git clean bytes for 12 files
+exit 0 expected 0
+
+$ node evidence/v04/M2.4/check.mjs
+Verified LF SHA-256 and Git clean bytes for 21 files
+exit 0 expected 0
+
+$ node tests/host/runtime/inventory.mjs
+10 files verified
+exit 0 expected 0
+
+$ node evidence/v04/M3.2/check.mjs
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+... Skipped lines
+
+  '090d30d3b23646d4a5d12e94c6c73b03b63374e3485bba29279e6e31082d3d49  evidence/v04/M3.2/README.md\n' +
+    '1df1131960577356bf66e11e94d3395e0c5b6f23990e17bd9f05e79141b12e2a  evidence/v04/M3.2/check.mjs\n' +
+    'f80e91b14e0dd724c2c25bebd321b152476eb523dce8122f850302e883aedb58  evidence/v04/M3.2/results.txt\n' +
+    'f117b803799cafd60a883f259eee0a0d3fb963487939fdfe757f8febbe1ab6fc  packages/contracts/index.js\n' +
+    '6ba6955d02b3bb9739b1479a5f3b7d73edf4c579531f9809709946d92c12162e  packages/contracts/schema.js\n' +
+...
+    '7802a07989aecc2482fd34186bdd3accadeea269ed7378fe4701ef2ded264007  src/host/runtime/dsh.js\n' +
++   'a761972e76f20562780af4250d08fc939d2035a281c8ed2d02da5f89320491b6  src/host/runtime/index.js\n' +
+-   '00f2824fc8903984b971744937d58005613ee2719557b3d7fa849f2ffdfaafec  src/host/runtime/index.js\n' +
+    'adb7aa64b3d21748078e1d54d49aa8f4d2a8d7d525ff45342a9e4368b9c7756c  src/host/store/index.js\n' +
+    '7dba22f13d4fb7673a76b1a38e46be89c3242ee0cb868887f5eae85f03662862  src/host/store/schema.js\n' +
+    '8a05bd2e3dbcedc071f9c6b9a787c6e39df571e5a11425c5721f391e38b32e79  tests/host/lifecycle/index.js\n'
+
+    at file:///D:/Users/caoren/source/repos/dsh-ai-chat/evidence/v04/M3.2/check.mjs:18:13
+    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)
+    at async node:internal/modules/esm/loader:639:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '090d30d3b23646d4a5d12e94c6c73b03b63374e3485bba29279e6e31082d3d49  evidence/v04/M3.2/README.md\n' +
+    '1df1131960577356bf66e11e94d3395e0c5b6f23990e17bd9f05e79141b12e2a  evidence/v04/M3.2/check.mjs\n' +
+    'f80e91b14e0dd724c2c25bebd321b152476eb523dce8122f850302e883aedb58  evidence/v04/M3.2/results.txt\n' +
+    'f117b803799cafd60a883f259eee0a0d3fb963487939fdfe757f8febbe1ab6fc  packages/contracts/index.js\n' +
+    '6ba6955d02b3bb9739b1479a5f3b7d73edf4c579531f9809709946d92c12162e  packages/contracts/schema.js\n' +
+    '1629147a805c693183e0003687e01bd85ae34eab1ccd4e24b24384a2df89fe35  src/host/access/associations.js\n' +
+    '7d5c254b43e484e8ca1e69634ea9e95a37d3b4f6dd47582f76917b9d21cc8a84  src/host/access/index.js\n' +
+    '16355088b366d11859ad9ef8c82338b8d3832c95194474690d9ba1e8034f6a1c  src/host/identity/documents.js\n' +
+    'e939333e0ec33bc1abb6bf940750082b6a5fdceeec7ccaacd11badfc8507f122  src/host/identity/index.js\n' +
+    'b3eb012fc0284305ae0bd3617f5ab0fb20c9431362f0cab43d3d9d13484b384a  src/host/identity/keys.js\n' +
+    '60bb606fdba3cd89032751a239788b7d2105e92ce5c7371dd74b81973ef9752a  src/host/identity/runtime.js\n' +
+    '03c244bc7768a23a4017ff982d28429e7c3e3627bf713413d4642aad4da8e079  src/host/lifecycle/README.md\n' +
+    'd5ab74e70521ff70b5663be3bdac001d56f6e5329d40ab418611d7ca87576e7b  src/host/lifecycle/index.js\n' +
+    '7b2cdd0e8ec8bc763f68ace5eea972f4aa9fa3acf494ee534de75279169592b8  src/host/lifecycle/publication.js\n' +
+    'a67fdce2b71bc641dec6bfa2da5acf7fcb5ee4028860a0fe9ad12448d1675f79  src/host/lifecycle/work.js\n' +
+    '7802a07989aecc2482fd34186bdd3accadeea269ed7378fe4701ef2ded264007  src/host/runtime/dsh.js\n' +
+    'a761972e76f20562780af4250d08fc939d2035a281c8ed2d02da5f89320491b6  src/host/runtime/index.js\n' +
+    'adb7aa64b3d21748078e1d54d49aa8f4d2a8d7d525ff45342a9e4368b9c7756c  src/host/store/index.js\n' +
+    '7dba22f13d4fb7673a76b1a38e46be89c3242ee0cb868887f5eae85f03662862  src/host/store/schema.js\n' +
+    '8a05bd2e3dbcedc071f9c6b9a787c6e39df571e5a11425c5721f391e38b32e79  tests/host/lifecycle/index.js\n',
+  expected: '090d30d3b23646d4a5d12e94c6c73b03b63374e3485bba29279e6e31082d3d49  evidence/v04/M3.2/README.md\n' +
+    '1df1131960577356bf66e11e94d3395e0c5b6f23990e17bd9f05e79141b12e2a  evidence/v04/M3.2/check.mjs\n' +
+    'f80e91b14e0dd724c2c25bebd321b152476eb523dce8122f850302e883aedb58  evidence/v04/M3.2/results.txt\n' +
+    'f117b803799cafd60a883f259eee0a0d3fb963487939fdfe757f8febbe1ab6fc  packages/contracts/index.js\n' +
+    '6ba6955d02b3bb9739b1479a5f3b7d73edf4c579531f9809709946d92c12162e  packages/contracts/schema.js\n' +
+    '1629147a805c693183e0003687e01bd85ae34eab1ccd4e24b24384a2df89fe35  src/host/access/associations.js\n' +
+    '7d5c254b43e484e8ca1e69634ea9e95a37d3b4f6dd47582f76917b9d21cc8a84  src/host/access/index.js\n' +
+    '16355088b366d11859ad9ef8c82338b8d3832c95194474690d9ba1e8034f6a1c  src/host/identity/documents.js\n' +
+    'e939333e0ec33bc1abb6bf940750082b6a5fdceeec7ccaacd11badfc8507f122  src/host/identity/index.js\n' +
+    'b3eb012fc0284305ae0bd3617f5ab0fb20c9431362f0cab43d3d9d13484b384a  src/host/identity/keys.js\n' +
+    '60bb606fdba3cd89032751a239788b7d2105e92ce5c7371dd74b81973ef9752a  src/host/identity/runtime.js\n' +
+    '03c244bc7768a23a4017ff982d28429e7c3e3627bf713413d4642aad4da8e079  src/host/lifecycle/README.md\n' +
+    'd5ab74e70521ff70b5663be3bdac001d56f6e5329d40ab418611d7ca87576e7b  src/host/lifecycle/index.js\n' +
+    '7b2cdd0e8ec8bc763f68ace5eea972f4aa9fa3acf494ee534de75279169592b8  src/host/lifecycle/publication.js\n' +
+    'a67fdce2b71bc641dec6bfa2da5acf7fcb5ee4028860a0fe9ad12448d1675f79  src/host/lifecycle/work.js\n' +
+    '7802a07989aecc2482fd34186bdd3accadeea269ed7378fe4701ef2ded264007  src/host/runtime/dsh.js\n' +
+    '00f2824fc8903984b971744937d58005613ee2719557b3d7fa849f2ffdfaafec  src/host/runtime/index.js\n' +
+    'adb7aa64b3d21748078e1d54d49aa8f4d2a8d7d525ff45342a9e4368b9c7756c  src/host/store/index.js\n' +
+    '7dba22f13d4fb7673a76b1a38e46be89c3242ee0cb868887f5eae85f03662862  src/host/store/schema.js\n' +
+    '8a05bd2e3dbcedc071f9c6b9a787c6e39df571e5a11425c5721f391e38b32e79  tests/host/lifecycle/index.js\n',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v25.9.0
+exit 1 expected 1
+
+$ node evidence/v04/M3.3/check.mjs
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+... Skipped lines
+
+  'e3273ad86fb78c9090a0282f4da46e4bef693ccf641fac1904a1f3824c862ade  evidence/v04/M3.3/README.md\n' +
+    '8282ffc90bbb08f47f8685d009c58212337b7d53b9b16de9feef3d7adda1c89d  evidence/v04/M3.3/check.mjs\n' +
+    'a34ecb6be32d8ec09bcccf1fa1390e2e7bfa6ea6f7ddb3e15dd6e530a05f0f5d  evidence/v04/M3.3/results.txt\n' +
+    'f117b803799cafd60a883f259eee0a0d3fb963487939fdfe757f8febbe1ab6fc  packages/contracts/index.js\n' +
+    '6ba6955d02b3bb9739b1479a5f3b7d73edf4c579531f9809709946d92c12162e  packages/contracts/schema.js\n' +
+...
+    '7802a07989aecc2482fd34186bdd3accadeea269ed7378fe4701ef2ded264007  src/host/runtime/dsh.js\n' +
++   'a761972e76f20562780af4250d08fc939d2035a281c8ed2d02da5f89320491b6  src/host/runtime/index.js\n' +
+-   '00f2824fc8903984b971744937d58005613ee2719557b3d7fa849f2ffdfaafec  src/host/runtime/index.js\n' +
+    'adb7aa64b3d21748078e1d54d49aa8f4d2a8d7d525ff45342a9e4368b9c7756c  src/host/store/index.js\n' +
+    '7dba22f13d4fb7673a76b1a38e46be89c3242ee0cb868887f5eae85f03662862  src/host/store/schema.js\n' +
+    'c45055a862fcff3223301e9589cf4015e993800e47b071bb0d28ed67a0c88905  tests/host/memory/fixture.js\n' +
+    'c4b74b1e622c63f13fdb7e2e334089ac04e39d8be891a56560cd6a61bf6ae42c  tests/host/memory/index.js\n'
+
+    at file:///D:/Users/caoren/source/repos/dsh-ai-chat/evidence/v04/M3.3/check.mjs:18:13
+    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)
+    at async node:internal/modules/esm/loader:639:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'e3273ad86fb78c9090a0282f4da46e4bef693ccf641fac1904a1f3824c862ade  evidence/v04/M3.3/README.md\n' +
+    '8282ffc90bbb08f47f8685d009c58212337b7d53b9b16de9feef3d7adda1c89d  evidence/v04/M3.3/check.mjs\n' +
+    'a34ecb6be32d8ec09bcccf1fa1390e2e7bfa6ea6f7ddb3e15dd6e530a05f0f5d  evidence/v04/M3.3/results.txt\n' +
+    'f117b803799cafd60a883f259eee0a0d3fb963487939fdfe757f8febbe1ab6fc  packages/contracts/index.js\n' +
+    '6ba6955d02b3bb9739b1479a5f3b7d73edf4c579531f9809709946d92c12162e  packages/contracts/schema.js\n' +
+    '1629147a805c693183e0003687e01bd85ae34eab1ccd4e24b24384a2df89fe35  src/host/access/associations.js\n' +
+    '7d5c254b43e484e8ca1e69634ea9e95a37d3b4f6dd47582f76917b9d21cc8a84  src/host/access/index.js\n' +
+    '16355088b366d11859ad9ef8c82338b8d3832c95194474690d9ba1e8034f6a1c  src/host/identity/documents.js\n' +
+    'e939333e0ec33bc1abb6bf940750082b6a5fdceeec7ccaacd11badfc8507f122  src/host/identity/index.js\n' +
+    'b3eb012fc0284305ae0bd3617f5ab0fb20c9431362f0cab43d3d9d13484b384a  src/host/identity/keys.js\n' +
+    '60bb606fdba3cd89032751a239788b7d2105e92ce5c7371dd74b81973ef9752a  src/host/identity/runtime.js\n' +
+    'd5ab74e70521ff70b5663be3bdac001d56f6e5329d40ab418611d7ca87576e7b  src/host/lifecycle/index.js\n' +
+    '7b2cdd0e8ec8bc763f68ace5eea972f4aa9fa3acf494ee534de75279169592b8  src/host/lifecycle/publication.js\n' +
+    'a67fdce2b71bc641dec6bfa2da5acf7fcb5ee4028860a0fe9ad12448d1675f79  src/host/lifecycle/work.js\n' +
+    '8eb57828efeb6b13c9333fdcb62cd37401489ff775a90f913b6f8c8fee6e3411  src/host/memory/README.md\n' +
+    'aed8c6a8929e195042961cba8e96880993adb07c44884edb121d299c8cc0cf6f  src/host/memory/files.js\n' +
+    '2dbe0f55a20d4235da206fd65db2114898ec6274eea968a5b0d53eceb492d509  src/host/memory/index.js\n' +
+    '7802a07989aecc2482fd34186bdd3accadeea269ed7378fe4701ef2ded264007  src/host/runtime/dsh.js\n' +
+    'a761972e76f20562780af4250d08fc939d2035a281c8ed2d02da5f89320491b6  src/host/runtime/index.js\n' +
+    'adb7aa64b3d21748078e1d54d49aa8f4d2a8d7d525ff45342a9e4368b9c7756c  src/host/store/index.js\n' +
+    '7dba22f13d4fb7673a76b1a38e46be89c3242ee0cb868887f5eae85f03662862  src/host/store/schema.js\n' +
+    'c45055a862fcff3223301e9589cf4015e993800e47b071bb0d28ed67a0c88905  tests/host/memory/fixture.js\n' +
+    'c4b74b1e622c63f13fdb7e2e334089ac04e39d8be891a56560cd6a61bf6ae42c  tests/host/memory/index.js\n',
+  expected: 'e3273ad86fb78c9090a0282f4da46e4bef693ccf641fac1904a1f3824c862ade  evidence/v04/M3.3/README.md\n' +
+    '8282ffc90bbb08f47f8685d009c58212337b7d53b9b16de9feef3d7adda1c89d  evidence/v04/M3.3/check.mjs\n' +
+    'a34ecb6be32d8ec09bcccf1fa1390e2e7bfa6ea6f7ddb3e15dd6e530a05f0f5d  evidence/v04/M3.3/results.txt\n' +
+    'f117b803799cafd60a883f259eee0a0d3fb963487939fdfe757f8febbe1ab6fc  packages/contracts/index.js\n' +
+    '6ba6955d02b3bb9739b1479a5f3b7d73edf4c579531f9809709946d92c12162e  packages/contracts/schema.js\n' +
+    '1629147a805c693183e0003687e01bd85ae34eab1ccd4e24b24384a2df89fe35  src/host/access/associations.js\n' +
+    '7d5c254b43e484e8ca1e69634ea9e95a37d3b4f6dd47582f76917b9d21cc8a84  src/host/access/index.js\n' +
+    '16355088b366d11859ad9ef8c82338b8d3832c95194474690d9ba1e8034f6a1c  src/host/identity/documents.js\n' +
+    'e939333e0ec33bc1abb6bf940750082b6a5fdceeec7ccaacd11badfc8507f122  src/host/identity/index.js\n' +
+    'b3eb012fc0284305ae0bd3617f5ab0fb20c9431362f0cab43d3d9d13484b384a  src/host/identity/keys.js\n' +
+    '60bb606fdba3cd89032751a239788b7d2105e92ce5c7371dd74b81973ef9752a  src/host/identity/runtime.js\n' +
+    'd5ab74e70521ff70b5663be3bdac001d56f6e5329d40ab418611d7ca87576e7b  src/host/lifecycle/index.js\n' +
+    '7b2cdd0e8ec8bc763f68ace5eea972f4aa9fa3acf494ee534de75279169592b8  src/host/lifecycle/publication.js\n' +
+    'a67fdce2b71bc641dec6bfa2da5acf7fcb5ee4028860a0fe9ad12448d1675f79  src/host/lifecycle/work.js\n' +
+    '8eb57828efeb6b13c9333fdcb62cd37401489ff775a90f913b6f8c8fee6e3411  src/host/memory/README.md\n' +
+    'aed8c6a8929e195042961cba8e96880993adb07c44884edb121d299c8cc0cf6f  src/host/memory/files.js\n' +
+    '2dbe0f55a20d4235da206fd65db2114898ec6274eea968a5b0d53eceb492d509  src/host/memory/index.js\n' +
+    '7802a07989aecc2482fd34186bdd3accadeea269ed7378fe4701ef2ded264007  src/host/runtime/dsh.js\n' +
+    '00f2824fc8903984b971744937d58005613ee2719557b3d7fa849f2ffdfaafec  src/host/runtime/index.js\n' +
+    'adb7aa64b3d21748078e1d54d49aa8f4d2a8d7d525ff45342a9e4368b9c7756c  src/host/store/index.js\n' +
+    '7dba22f13d4fb7673a76b1a38e46be89c3242ee0cb868887f5eae85f03662862  src/host/store/schema.js\n' +
+    'c45055a862fcff3223301e9589cf4015e993800e47b071bb0d28ed67a0c88905  tests/host/memory/fixture.js\n' +
+    'c4b74b1e622c63f13fdb7e2e334089ac04e39d8be891a56560cd6a61bf6ae42c  tests/host/memory/index.js\n',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v25.9.0
+exit 1 expected 1
+
+$ node packages/contracts/generate.js --check
+exit 0 expected 0
+
+$ node --test --test-reporter=spec packages/contracts/contracts.test.js
+✔ generated declarations match registry (1.5185ms)
+✔ closed identity documents and exact Host locators (0.9937ms)
+✔ canonical UTF-8 bytes cover protected header and payload independently of key order (1.0834ms)
+✔ unknown is never none, verified or a pending admin (0.1876ms)
+✔ only verified permanent absence can enter pending, archive pauses (0.2733ms)
+✔ owner group-mode creation and rebind require new admin and original directory (0.2646ms)
+✔ terminal group deletion retains sessions and binds both tombstones (0.3319ms)
+✔ runtime caller stays outside every model argument (0.4921ms)
+✔ sender key, delivery authorization and first terminal result are unique (0.8463ms)
+✔ message recipients, wake privacy and budget limits (0.6079ms)
+✔ batch commits require all task, delivery and notification links (0.5622ms)
+✔ self-check, icon, pane and switch disclose only closed fields (0.5399ms)
+✔ default is newest verified ordinary member in canonical directory or room empty state (0.3884ms)
+✔ same key reuses only matching content, including dispatch replay (0.4753ms)
+✔ charges cannot replace human root, reset counters or raise ceilings (0.214ms)
+✔ room entries exclude private data and internal calls (0.1033ms)
+✔ paused and pending retain existing results without admitting new work (0.1669ms)
+✔ manual retries need a linked earlier attempt and separate delivery (0.7312ms)
+✔ P1/P2 private replies return only to owner and cannot create a delivery (1.4566ms)
+✔ OwnerSend private target is one exact session, never the owner or a second destination (0.3645ms)
+✔ public routing validates every live target and reserves empty mentions for admin (0.2623ms)
+✔ R0-R4 retry snapshot preserves exact binding, chain, session and new receipt ownership (0.5672ms)
+✔ retry is owner-confirmed, charged and atomic, never a revoked grant, success or cycle (1.5661ms)
+✔ U1 same-group lifecycle must agree, paused and pending retain verified ordinary members (0.2768ms)
+✔ P3/P4 message and room attribution require a distinct parent for sessions (0.1578ms)
+✔ I1 all C0, DEL and C1 controls are invalid inside identifiers (0.114ms)
+✔ automatic work requires explicit matching Host policy, time and exact costs (0.4355ms)
+✔ claim wins only while active and bound, recovery reuses original grant without new work (0.425ms)
+✔ memory distinguishes unused, checked absent and versioned empty files (0.1008ms)
+✔ pause causes, failed rebind and late cleanup cannot reactivate a group (0.1921ms)
+✔ private claim recovery discloses only the addressed message to its exact endpoint (0.2821ms)
+✔ dispatch requires exact live admin, every bound target and matching policy charge (0.4664ms)
+✔ RR-1 human messages have no parent and automatic answers never mint a root (1.2199ms)
+✔ RR-1 HostChain joins every public hop to the stored root and exact parent (0.7388ms)
+✔ RR-2 retries verify unique source author, chain, request and exact endpoint (1.3669ms)
+✔ RR-2 first reads bind author to budget, recovery binds stored path without policy (1.0182ms)
+✔ RR-1/RR-2 dispatch, batch retries, task reads and wakes share the pinned chain (1.237ms)
+✔ R3-1 dispatch, wake, first claim, recovery and retry use the final trigger endpoint (2.3711ms)
+✔ R3-1 retry matches the recorded trigger binding and permits other mentioned recipients (0.8199ms)
+✔ R3-2 message and batch retries join all root, middle and leaf deliveries by ID (3.7802ms)
+✔ R3-2 dispatch, wake and both claim modes reject group or chain changes at every hop (2.1224ms)
+✔ R4-1 either failed endpoint requires explicit multi-mention (0.6855ms)
+✔ R4-1 supplied snapshots enforce one endpoint on wake, first read, recovery and earlier hops (1.5271ms)
+✔ R4-2 one binding per session on both task choices across all reuse branches (1.8496ms)
+✔ R4-1 dispatch checks every supplied ancestor before inserting the batch (0.3826ms)
+✔ R4-2 partial progress, independent batches, reserved IDs and sibling source integrity (1.4304ms)
+✔ R4-1/R4-2 successor attempts keep the original route for messages and batches (0.9199ms)
+✔ R4-2 wake, reads and result submission join supplied siblings and outstanding grant (0.7137ms)
+✔ R5-1 private owner reply uses the stored original delivery and grant binding (0.6068ms)
+✔ R5-2 recovery and result reuse the stored message or task grant (1.6734ms)
+✔ R5-2 first claim requires a fresh ID even when another delivery holds the grant (0.294ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.8474
+exit 0 expected 0
+Temporary R3 cwd, byte-checked store copy, all other suites at original paths
+
+$ node --test --test-reporter=spec tests/host/store
+✔ runtime and SQLite (9.3496ms)
+ℹ Node v25.9.0, Electron -, SQLite 3.51.3
+✔ FIFO read-modify-write, drain close, reopen, audit cursor and record isolation (471.6905ms)
+✔ rollback on validation, swallowed constraint and async callbacks, revoke tx (24.9837ms)
+✔ unique sender/request across operations and unique committed object, original retained (41.4172ms)
+✔ exclusive ownership survives contention and releases on close (206.9093ms)
+✔ append-only audit and immutable receipts enforced by SQLite (35.9038ms)
+✔ v1 verified backup, atomic upgrade once (98.61ms)
+✔ v1 verified backup, failed upgrade preserves v1 (66.0007ms)
+✔ refuse future versions, inconsistent markers, schema drift and corrupt files (220.9794ms)
+✔ damaged synced journal record fails before playback (178.6238ms)
+✔ hard exit commit (145.2936ms)
+ℹ exit=1 signal=null bytes=32768->32768 journal=12824
+✔ hard exit abort (136.8673ms)
+ℹ exit=1 signal=null bytes=32768->32768 journal=8720
+✔ hard exit spill (208.4238ms)
+ℹ exit=1 signal=null bytes=32768->8839168 journal=17920
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1960.1403
+exit 0 expected 0
+
+$ node --test --test-reporter=spec tests/host/identity
+✔ explicit provisioning, independent Ed25519 verification, restart and external pin (29.9216ms)
+✔ missing, damaged and replaced keys never regenerate or grant, restoration retries (28.7473ms)
+✔ strict wire format, domain and signature mutations (19.7761ms)
+✔ native aliases converge and a replacement at the same path changes identity (9.0898ms)
+✔ runtime-only caller, minimal identity, same cwd discovery and multiple groups (26.0031ms)
+✔ wrong host with identical directory, case, copy, unowned and unresolved never grant (23.068ms)
+✔ Host record loss, file changes and outages invalidate immediately without repairs (60.0439ms)
+✔ valid signatures cannot override independent Host claims (29.8694ms)
+✔ live pause causes, member archive, confirmed admin absence and pending rebind (38.8995ms)
+✔ fresh rejoin generation rejects delayed removal, isolated replay and whole backup (42.9583ms)
+✔ create guard, interruption, external edit during CAS and partial publication (14.4304ms)
+✔ Host commit refusal and terminal tombstone both block use (20.6069ms)
+✔ DSH resolver refuses unconfirmed hosts, stale handles, unknown ownership and false absence (29.3896ms)
+✔ mid-read edit, session move, Host revision race and disposal withhold results (23.1124ms)
+✔ one writer wins a generation and disposal during publication cannot accept (25.7105ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 549.1353
+exit 0 expected 0
+
+$ node --test --test-reporter=spec tests/host/access tests/host/tools
+✔ matrix covers all operations for owner, admin, member, file-only and unknown (12.679ms)
+✔ owner cannot remove admin, delete another session or repeat completed cleanup (0.2578ms)
+✔ cross-session memory, leave, forged actors and mismatched caller location fail (1.1944ms)
+✔ private endpoints only, no reply to session private, no visibility conversion (0.6113ms)
+✔ paused and pending only permit retained reads and outstanding grant recovery/results (1.1998ms)
+✔ delivery and grant must match current generation and stored references (0.3959ms)
+✔ fresh authorization inside write fence, sync check before mutation and no reusable decision (0.7137ms)
+✔ reauthorize target sessions and deny switched transaction actors (0.3309ms)
+✔ M2.2 synchronous callback sees concurrent state and rolls back failed writes (58.723ms)
+✔ public dispatch requires a stored trigger for this admin, private reply pins original binding (1.4812ms)
+✔ missing targets, extra fields and unverified membership cannot grant (0.3629ms)
+✔ registered definition projects only own associations and never writes (2.8203ms)
+✔ forged input rejected before lookup, missing, owner or mismatched runtime unavailable (0.6439ms)
+✔ unrelated and missing IDs are identical, discovery failures and malformed answers fail closed (1.1639ms)
+✔ switching callers during evaluation discards the response (0.2979ms)
+✔ real M2.3 signed fixture, overlays, revocation, tombstone and unrelated folder (57.9845ms)
+✔ location resolution failure after caller identification remains unverified (0.2338ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 226.5197
+exit 0 expected 0
+
+$ node --test --test-reporter=spec tests/host/runtime
+✔ one startup plan, duplicates collapse, no ready or delete until final resume (3.5695ms)
+✔ conflicting groups or sessions and unsupported presets rejected before acquisition (0.3145ms)
+✔ close before start or before the first restore turn prevents all inspection (0.5067ms)
+✔ close at acquisition live check (sync) cancels shared startup before ready (0.4257ms)
+✔ close at final live check (sync) cancels shared startup before ready (0.2799ms)
+✔ close at acquisition live check (microtask) cancels shared startup before ready (0.2803ms)
+✔ close at final live check (microtask) cancels shared startup before ready (0.1989ms)
+✔ close during header confirmation stops recovery before resume (0.3101ms)
+✔ close during failed restore rollback preserves both failure and cancellation (0.3693ms)
+✔ close during resume drains late handle, blocks startup and deletion (0.4239ms)
+✔ foreign live blocks restore, rollback releases successful IDs on both sides (0.3728ms)
+✔ resume exception surfaces, cleanup failure retained and retried on unload (0.4526ms)
+✔ foreign replacement even with same id blocks delete and survives cleanup (0.4783ms)
+✔ foreign load during disposal blocks permanent delete (0.2359ms)
+✔ missing is an observation, never delete a later occupant or unmatched pair (0.2465ms)
+✔ unknown read or disappearing handle never proves absence (0.2427ms)
+✔ failed dispose retains handle and never invokes delete (0.2315ms)
+✔ failed delete leaves released record, explicit cold retry serialized exactly once (0.3703ms)
+✔ wrong ids, surviving header and lost response cannot claim success (0.4673ms)
+✔ close interrupts queued and pre-delete work (0.2634ms)
+✔ creation rejects existing sessions, failed registration rolls back, release preserves session (0.6213ms)
+✔ retiring deleted pair allows only a fresh id for the same group (0.2594ms)
+✔ close while creating disposes late handle without publishing an admin (0.1784ms)
+✔ DSH adapter requires exact missing error, standard header and rechecks live after preset resolution (0.6813ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.7958
+exit 0 expected 0
+
+$ node --test --test-reporter=spec tests/host/lifecycle
+✔ close before start permanently rejects startup (45.3292ms)
+✔ close during resume drains a late handle and rejects the shared barrier (142.8432ms)
+✔ close after resume but before fence exit prevents readiness (105.9731ms)
+✔ ready instance stays closed across disposal failure and retry (106.0874ms)
+✔ owner-only create, closed inputs, mode, correlation, CAS and restart (114.1021ms)
+✔ independent pause causes, ignored late events and no archive deletion (271.9747ms)
+✔ permanent delete fails closed on refused (150.5205ms)
+✔ permanent delete fails closed on unchanged (133.7628ms)
+✔ permanent delete fails closed on foreign (122.9452ms)
+✔ missing alone, contradictory header, live agent and invalid file cannot prove absence (305.734ms)
+✔ startup distinguishes unknown from permanent absence and reconciles archive (173.9777ms)
+✔ rebind only at original location, publication compensation, exactly one winner (799.6389ms)
+✔ journal recovers interrupted publication across SQLite reopen (424.0978ms)
+✔ external generation invalidated before commit rolls binding back (302.6848ms)
+✔ signed termination precedes release and cleanup, retries survive reopen (336.4157ms)
+✔ member archive and deletion affect only exact generation (453.4384ms)
+✔ command matrix including terminal rejection in new (37.1994ms)
+✔ command matrix including terminal rejection in active (250.7119ms)
+✔ command matrix including terminal rejection in paused (337.3695ms)
+✔ command matrix including terminal rejection in pending_rebind (294.3136ms)
+✔ command matrix including terminal rejection in deleted (257.3224ms)
+✔ work policy for every state and operation (0.4084ms)
+✔ real access, exact grant recovery and result through pause and pending (680.6858ms)
+✔ remove_member wins before claim and leaves queued work intact (307.4764ms)
+✔ delete_admin_session wins before claim and leaves queued work intact (233.0842ms)
+✔ delete_group wins rebind vs termination at one generation (178.593ms)
+✔ rebind wins rebind vs termination at one generation (220.3528ms)
+✔ every returned permanent deletion is reconciled for the exact binding (206.9021ms)
+✔ restart reconciles member loss and foreign admin restore refuses startup (197.0408ms)
+✔ late SQLite generation change defeats final CAS (160.4393ms)
+✔ targeted owner work requires current signed recipient and valid outer fence (212.4543ms)
+✔ claim before removal preserves history while further access is denied (332.2912ms)
+✔ unarchive alone cannot clear an owner pause (187.5128ms)
+✔ conflicting file blocks cleanup and stale signed files cannot restore a deleted group (305.6479ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8531.9861
+exit 0 expected 0
+
+$ node --test --test-reporter=spec tests/host/memory
+✔ canonical admin and remote self writes, explicit audited owner corrections (572.5925ms)
+✔ rejects impersonation, extra fields, outsider, stale lifecycle and invalid identity (262.9638ms)
+✔ absent, empty, BOM and CRLF, fatal UTF-8, nonblank contract and byte bound (417.2613ms)
+✔ one CAS winner, durable revision, external edits and conditional replacement race (515.5371ms)
+✔ scope rejects unreadable, sandbox denial and hard-linked targets without fallback (366.2482ms)
+✔ pending from active preserves read-only memory until rebind (792.1103ms)
+✔ pending from paused preserves read-only memory until rebind (925.516ms)
+✔ revocation retains bytes, rejoin requires explicit correction for old file (593.6002ms)
+✔ terminal cleanup CAS failure, restart, retry, exact replay and no resurrection (476.3085ms)
+✔ verified absence completes deletion directly (259.2837ms)
+✔ scope is pinned to target session and profile even for owner corrections (326.6472ms)
+✔ loss of fence after publication leaves intent and no false success or overwrite (279.8339ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5924.3279
+exit 0 expected 0
+
+$ node --test --test-reporter=spec tests/review/G3-probes.mjs
+R5 after close start=rejected live=0 snapshot=NOT_READY
+R8 {
+  paused: false,
+  state: 'pending_rebind',
+  ownerPaused: false,
+  access: 'PENDING_REBIND',
+  outcome: 'PENDING_REBIND',
+  phases: [],
+  bytes: 'first'
+}
+R8 {
+  paused: true,
+  state: 'pending_rebind',
+  ownerPaused: false,
+  access: 'PENDING_REBIND',
+  outcome: 'PENDING_REBIND',
+  phases: [],
+  bytes: 'first'
+}
+✔ R1 delayed restore, displacement before readiness, release only original capabilities (2.727ms)
+✔ R2 foreign same-ID substitution blocks lifecycle delete and survives explicit group termination (182.6092ms)
+✔ R3 refused delete, cold retry with returned ID but unknown fact, independent absence on restart (282.2808ms)
+✔ R4 concurrent delete intents use one effect, immutable prior queue and stale event (267.7311ms)
+✔ R5 close then start must not report a successful barrier with no live handle (103.8122ms)
+✔ R6 junction in member path refuses read, creation and correction with no destination change (279.9997ms)
+✔ R7 external empty edit, stale owner CAS, immutable read set and terminal cleanup retry (497.4795ms)
+✔ R8 suspended write must agree with M2.4, prior owner pause=false (354.8645ms)
+✔ R8 suspended write must agree with M2.4, prior owner pause=true (405.6406ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2514.5187
+exit 0 expected 0
+
+$ node --test --test-reporter=spec tests/review/G3-rereview-probes.mjs
+R2 final live check {
+  trace: [ 'starting', 'closing', 'closing', 'closed' ],
+  outcome: { status: 'rejected', closed: true },
+  disposed: 1
+}
+✔ R2 suspended across reopen, absent or existing file, archive=false (854.029ms)
+✔ R2 suspended across reopen, absent or existing file, archive=true (901.1027ms)
+✔ R2 lifecycle close before first turn, during fence return and after normal readiness (1.0891ms)
+✔ R2 registry stops a three-admin plan at second resume and drains both exact capabilities once (0.6244ms)
+✔ R2 synchronous shutdown on final live check cannot publish ready (1.1684ms)
+✔ R2 lifecycle masks same synchronous final-check shutdown on signed restore (16.5407ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1911.489
+exit 0 expected 0
+
+$ node --test --test-reporter=spec tests/review/G3-r3-probes.mjs
+rows 0 CLOSED at cuts 0..1 first ready control 2
+rows 3 CLOSED at cuts 0..16 first ready control 17
+inline cuts [
+  'a1',      'reada',   'headera',
+  'a2',      'resumea', 'returna',
+  'a3',      'b1',      'readb',
+  'headerb', 'b2',      'c1',
+  'readc',   'headerc', 'c2',
+  'resumec', 'returnc', 'c3',
+  'a4',      'b3',      'c4'
+]
+{
+  codes: [ 'CLOSED', 'DISPOSE_FAILED', 'FOREIGN_HANDLE' ],
+  attempts: [ 'a', 'b', 'a', 'a' ],
+  remaining: [ 'c' ]
+}
+✔ R3 consecutive microtask cuts through first ready, rows=0 (3.346ms)
+✔ R3 consecutive microtask cuts through first ready, rows=3 (5.8639ms)
+✔ R3 inline shutdown at every port callback including missing and mixed final sweep (3.3644ms)
+✔ R3 shutdown inside rollback, two disposal failures, retry only retained original (0.6251ms)
+✔ R3 signed lifecycle closes during handoff, verification, member reconciliation and fence return (56.2887ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 193.5986
+exit 0 expected 0
+Status and reviewed hashes unchanged. Stale dependency inventories: [ 'M3.2', 'M3.3' ] unexpected failures: 0

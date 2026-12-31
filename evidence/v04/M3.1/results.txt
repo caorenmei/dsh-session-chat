@@ -1,25 +1,142 @@
-✔ one startup plan, duplicates collapse, no ready or delete until final resume (3.4894ms)
-✔ conflicting groups or sessions and unsupported presets rejected before acquisition (0.3381ms)
-✔ close during resume drains late handle, blocks startup and deletion (0.5052ms)
-✔ foreign live blocks restore, rollback releases successful IDs on both sides (0.4108ms)
-✔ resume exception surfaces, cleanup failure retained and retried on unload (0.6837ms)
-✔ foreign replacement even with same id blocks delete and survives cleanup (0.5739ms)
-✔ foreign load during disposal blocks permanent delete (0.2928ms)
-✔ missing is an observation, never delete a later occupant or unmatched pair (0.2626ms)
-✔ unknown read or disappearing handle never proves absence (0.3209ms)
-✔ failed dispose retains handle and never invokes delete (0.3442ms)
-✔ failed delete leaves released record, explicit cold retry serialized exactly once (0.4283ms)
-✔ wrong ids, surviving header and lost response cannot claim success (0.5598ms)
-✔ close interrupts queued and pre-delete work (0.356ms)
-✔ creation rejects existing sessions, failed registration rolls back, release preserves session (0.7204ms)
-✔ retiring deleted pair allows only a fresh id for the same group (0.2711ms)
-✔ close while creating disposes late handle without publishing an admin (0.1913ms)
-✔ DSH adapter requires exact missing error, standard header and rechecks live after preset resolution (0.6054ms)
-ℹ tests 17
+v25.9.0 win32 SQLite 3.51.3
+
+$ node --test --test-reporter=spec tests/host/runtime
+✔ one startup plan, duplicates collapse, no ready or delete until final resume (3.6253ms)
+✔ conflicting groups or sessions and unsupported presets rejected before acquisition (0.3335ms)
+✔ close before start or before the first restore turn prevents all inspection (0.5141ms)
+✔ close at acquisition live check (sync) cancels shared startup before ready (0.4177ms)
+✔ close at final live check (sync) cancels shared startup before ready (0.2719ms)
+✔ close at acquisition live check (microtask) cancels shared startup before ready (0.2759ms)
+✔ close at final live check (microtask) cancels shared startup before ready (0.2018ms)
+✔ close during header confirmation stops recovery before resume (0.3061ms)
+✔ close during failed restore rollback preserves both failure and cancellation (0.3711ms)
+✔ close during resume drains late handle, blocks startup and deletion (0.421ms)
+✔ foreign live blocks restore, rollback releases successful IDs on both sides (0.3611ms)
+✔ resume exception surfaces, cleanup failure retained and retried on unload (0.4893ms)
+✔ foreign replacement even with same id blocks delete and survives cleanup (0.4686ms)
+✔ foreign load during disposal blocks permanent delete (0.2494ms)
+✔ missing is an observation, never delete a later occupant or unmatched pair (0.2542ms)
+✔ unknown read or disappearing handle never proves absence (0.2327ms)
+✔ failed dispose retains handle and never invokes delete (0.2299ms)
+✔ failed delete leaves released record, explicit cold retry serialized exactly once (0.407ms)
+✔ wrong ids, surviving header and lost response cannot claim success (0.4322ms)
+✔ close interrupts queued and pre-delete work (0.2614ms)
+✔ creation rejects existing sessions, failed registration rolls back, release preserves session (0.615ms)
+✔ retiring deleted pair allows only a fresh id for the same group (0.2691ms)
+✔ close while creating disposes late handle without publishing an admin (0.1919ms)
+✔ DSH adapter requires exact missing error, standard header and rechecks live after preset resolution (0.5535ms)
+ℹ tests 24
 ℹ suites 0
-ℹ pass 17
+ℹ pass 24
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 128.0334
+ℹ duration_ms 129.3293
+exit 0
+
+$ node --test --test-reporter=spec tests/host/lifecycle
+✔ close before start permanently rejects startup (40.0242ms)
+✔ close during resume drains a late handle and rejects the shared barrier (147.7025ms)
+✔ close after resume but before fence exit prevents readiness (109.8527ms)
+✔ ready instance stays closed across disposal failure and retry (122.1457ms)
+✔ owner-only create, closed inputs, mode, correlation, CAS and restart (116.2999ms)
+✔ independent pause causes, ignored late events and no archive deletion (254.3445ms)
+✔ permanent delete fails closed on refused (145.7644ms)
+✔ permanent delete fails closed on unchanged (148.2223ms)
+✔ permanent delete fails closed on foreign (130.3247ms)
+✔ missing alone, contradictory header, live agent and invalid file cannot prove absence (303.3947ms)
+✔ startup distinguishes unknown from permanent absence and reconciles archive (163.8249ms)
+✔ rebind only at original location, publication compensation, exactly one winner (774.4447ms)
+✔ journal recovers interrupted publication across SQLite reopen (411.4421ms)
+✔ external generation invalidated before commit rolls binding back (330.2367ms)
+✔ signed termination precedes release and cleanup, retries survive reopen (288.4838ms)
+✔ member archive and deletion affect only exact generation (439.5335ms)
+✔ command matrix including terminal rejection in new (28.5785ms)
+✔ command matrix including terminal rejection in active (261.1746ms)
+✔ command matrix including terminal rejection in paused (282.7229ms)
+✔ command matrix including terminal rejection in pending_rebind (267.6195ms)
+✔ command matrix including terminal rejection in deleted (218.2978ms)
+✔ work policy for every state and operation (0.2634ms)
+✔ real access, exact grant recovery and result through pause and pending (610.9517ms)
+✔ remove_member wins before claim and leaves queued work intact (297.8796ms)
+✔ delete_admin_session wins before claim and leaves queued work intact (215.8522ms)
+✔ delete_group wins rebind vs termination at one generation (155.6407ms)
+✔ rebind wins rebind vs termination at one generation (194.9514ms)
+✔ every returned permanent deletion is reconciled for the exact binding (254.3962ms)
+✔ restart reconciles member loss and foreign admin restore refuses startup (220.101ms)
+✔ late SQLite generation change defeats final CAS (173.6821ms)
+✔ targeted owner work requires current signed recipient and valid outer fence (207.0963ms)
+✔ claim before removal preserves history while further access is denied (321.7362ms)
+✔ unarchive alone cannot clear an owner pause (180.0277ms)
+✔ conflicting file blocks cleanup and stale signed files cannot restore a deleted group (287.7233ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8245.9487
+exit 0
+
+$ node --test --test-reporter=spec tests/review/G3-probes.mjs
+R5 after close start=rejected live=0 snapshot=NOT_READY
+R8 {
+  paused: false,
+  state: 'pending_rebind',
+  ownerPaused: false,
+  access: 'PENDING_REBIND',
+  outcome: 'PENDING_REBIND',
+  phases: [],
+  bytes: 'first'
+}
+R8 {
+  paused: true,
+  state: 'pending_rebind',
+  ownerPaused: false,
+  access: 'PENDING_REBIND',
+  outcome: 'PENDING_REBIND',
+  phases: [],
+  bytes: 'first'
+}
+✔ R1 delayed restore, displacement before readiness, release only original capabilities (2.7075ms)
+✔ R2 foreign same-ID substitution blocks lifecycle delete and survives explicit group termination (196.5444ms)
+✔ R3 refused delete, cold retry with returned ID but unknown fact, independent absence on restart (288.4496ms)
+✔ R4 concurrent delete intents use one effect, immutable prior queue and stale event (239.9322ms)
+✔ R5 close then start must not report a successful barrier with no live handle (88.0815ms)
+✔ R6 junction in member path refuses read, creation and correction with no destination change (272.5051ms)
+✔ R7 external empty edit, stale owner CAS, immutable read set and terminal cleanup retry (534.516ms)
+✔ R8 suspended write must agree with M2.4, prior owner pause=false (376.1691ms)
+✔ R8 suspended write must agree with M2.4, prior owner pause=true (453.352ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2598.9904
+exit 0
+
+$ node --test --test-reporter=spec tests/review/G3-rereview-probes.mjs
+R2 final live check {
+  trace: [ 'starting', 'closing', 'closing', 'closed' ],
+  outcome: { status: 'rejected', closed: true },
+  disposed: 1
+}
+✔ R2 suspended across reopen, absent or existing file, archive=false (783.4323ms)
+✔ R2 suspended across reopen, absent or existing file, archive=true (888.0916ms)
+✔ R2 lifecycle close before first turn, during fence return and after normal readiness (1.0936ms)
+✔ R2 registry stops a three-admin plan at second resume and drains both exact capabilities once (0.6054ms)
+✔ R2 synchronous shutdown on final live check cannot publish ready (1.1368ms)
+✔ R2 lifecycle masks same synchronous final-check shutdown on signed restore (16.04ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1829.7922
+exit 0

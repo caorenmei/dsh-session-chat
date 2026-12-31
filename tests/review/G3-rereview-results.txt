@@ -1,0 +1,446 @@
+v25.9.0 win32 3.51.3
+f3d8c575e4e6d928a344d14dfe964d49a5e5f3d7 fix: close Gate 3 memory and startup findings
+
+M	evidence/v04/M3.2/README.md
+M	evidence/v04/M3.2/SHA256SUMS
+M	evidence/v04/M3.2/results.txt
+M	evidence/v04/M3.3/README.md
+M	evidence/v04/M3.3/SHA256SUMS
+M	evidence/v04/M3.3/results.txt
+A	reviews/v04/G3-review.md
+M	src/host/lifecycle/README.md
+M	src/host/lifecycle/index.js
+M	src/host/memory/README.md
+M	src/host/memory/index.js
+M	tests/host/lifecycle/index.js
+M	tests/host/memory/index.js
+A	tests/review/G3-probes.mjs
+A	tests/review/G3-results.txt
+A	tests/review/G3-run.mjs
+1176e92fd21d55e82c3c97e962484699b81cacd4 feat: add M3.3 group and member memory ownership module
+
+A	evidence/v04/M3.3/README.md
+A	evidence/v04/M3.3/SHA256SUMS
+A	evidence/v04/M3.3/check.mjs
+A	evidence/v04/M3.3/results.txt
+A	src/host/memory/README.md
+A	src/host/memory/files.js
+A	src/host/memory/index.js
+A	tests/host/memory/fixture.js
+A	tests/host/memory/index.js
+7f14c214aff034d0428850ed31c78a6d85cd26c0 feat: add M3.2 lifecycle state machine and recovery coordinator
+
+A	evidence/v04/M3.2/README.md
+A	evidence/v04/M3.2/SHA256SUMS
+A	evidence/v04/M3.2/check.mjs
+A	evidence/v04/M3.2/results.txt
+A	src/host/lifecycle/README.md
+A	src/host/lifecycle/index.js
+A	src/host/lifecycle/publication.js
+A	src/host/lifecycle/work.js
+A	tests/host/lifecycle/index.js
+35a697552d2d912a8b4dd2bca7553fe173d22120 feat: add M3.1 admin handle registry and startup barrier
+
+A	evidence/v04/M3.1/README.md
+A	evidence/v04/M3.1/SHA256SUMS
+A	evidence/v04/M3.1/results.txt
+A	evidence/v04/M3.1/smoke.txt
+A	src/host/runtime/README.md
+A	src/host/runtime/dsh.js
+A	src/host/runtime/index.js
+A	tests/host/runtime/fixture.mjs
+A	tests/host/runtime/index.js
+A	tests/host/runtime/inventory.mjs
+A	tests/host/runtime/smoke.mjs
+
+contracts unchanged since 619ff19
+M1.1 16 a6309bb0b42f0925337eef7595c53225cb0f5aaf3134cf8ffa842b889634fc92
+M1.2 15 5f2e4eba4eabed8164107caf58c6c306a56b96b6dfc8336d307d70503021ed85
+M1.3 23 068b07b9120a1149c9f8fdb2300beefa9a1473d18bba2a4fc2ff15c9925829b3
+M2.1 14 f20cab4bb866e260cf951ba16951a18ff6e367bf84733c4f05e6efaf51c3d53c
+M2.2 8 6abbe6cc141ffcd052f65c2679baa25ffb46ad0810830bbf17513c2f54db4d9c
+M2.3 12 cb0dcc1bed01f3e9b2f1a39d1eacd98b816f9ffe6e6ea9545a287d00f7e57cef
+M2.4 21 5baf7ab525b403e40f2eae8bb9ecc5e8df701c23897bce1a7804d7e00743ac0c
+M3.1 10 a8187a82d7c48e844a5555bf7dbd31c191effbf3bfc7e5767f3b74931e413152
+M3.2 20 01135ce4fd53e1e9903f906616286f617a3d4d1b55d57dc01a803f049aad3d56
+M3.3 23 34f440e14e77a7d2163172e7db01705b8cca39018c681bec1e74a9ba9a8fd583
+M3 manifest covered 29 plus prior review only
+reviews/v04/G3-review.md dc62c422e7efb3bb48ef8db8c4402312c45d04db4ab30555e3a5a2e039e0767b
+tests/review/G3-probes.mjs 00da810a213dc916b2915be05101c36720fb985a5e2de7ec8b4ed65d3e25fb04
+tests/review/G3-results.txt b7f6475fc9c925b3aa6f83e23f95838326f29221f8026a26975e2d5b2695facf
+tests/review/G3-run.mjs e575dd348d4a7bae370199928da5776969577b5891de7ae7182fb1a4a934c821
+tests/review/G3-rereview-probes.mjs 12df74e8f4e2e3e305b67ff74fc6ff5d04691e01cd5207634d5892a151013ed1
+tests/review/G3-rereview-run.mjs 778ab5d51c7fa75d71eb9818eb2666d89313dec9abbacf4b1f030d163b909975
+
+$ node spikes/v04/identity/inventory.mjs
+PASS 16 SHA-256 (LF)
+exit 0
+
+$ node spikes/v04/lifecycle/inventory.mjs
+15 files verified
+exit 0
+
+$ node spikes/v04/integration/inventory.mjs
+23 files verified
+exit 0
+
+$ node scripts/m21-inventory.mjs
+14 M2.1 SHA-256 entries verified
+exit 0
+
+$ node evidence/v04/M2.2/check.mjs
+Verified LF and SHA-256 for 8 files
+exit 0
+
+$ node evidence/v04/M2.3/check.mjs
+Verified LF SHA-256 and Git clean bytes for 12 files
+exit 0
+
+$ node evidence/v04/M2.4/check.mjs
+Verified LF SHA-256 and Git clean bytes for 21 files
+exit 0
+
+$ node tests/host/runtime/inventory.mjs
+10 files verified
+exit 0
+
+$ node evidence/v04/M3.2/check.mjs
+20 files verified
+exit 0
+
+$ node evidence/v04/M3.3/check.mjs
+23 files verified
+exit 0
+
+$ node packages/contracts/generate.js --check
+exit 0
+
+$ node --test --test-reporter=spec packages/contracts/contracts.test.js
+✔ generated declarations match registry (1.4972ms)
+✔ closed identity documents and exact Host locators (0.848ms)
+✔ canonical UTF-8 bytes cover protected header and payload independently of key order (1.0391ms)
+✔ unknown is never none, verified or a pending admin (0.1797ms)
+✔ only verified permanent absence can enter pending, archive pauses (0.2741ms)
+✔ owner group-mode creation and rebind require new admin and original directory (0.2713ms)
+✔ terminal group deletion retains sessions and binds both tombstones (0.3035ms)
+✔ runtime caller stays outside every model argument (0.4614ms)
+✔ sender key, delivery authorization and first terminal result are unique (0.9362ms)
+✔ message recipients, wake privacy and budget limits (0.6626ms)
+✔ batch commits require all task, delivery and notification links (0.5494ms)
+✔ self-check, icon, pane and switch disclose only closed fields (0.5348ms)
+✔ default is newest verified ordinary member in canonical directory or room empty state (0.3785ms)
+✔ same key reuses only matching content, including dispatch replay (0.4666ms)
+✔ charges cannot replace human root, reset counters or raise ceilings (0.2104ms)
+✔ room entries exclude private data and internal calls (0.1021ms)
+✔ paused and pending retain existing results without admitting new work (0.1712ms)
+✔ manual retries need a linked earlier attempt and separate delivery (0.755ms)
+✔ P1/P2 private replies return only to owner and cannot create a delivery (1.4776ms)
+✔ OwnerSend private target is one exact session, never the owner or a second destination (0.3568ms)
+✔ public routing validates every live target and reserves empty mentions for admin (0.2604ms)
+✔ R0-R4 retry snapshot preserves exact binding, chain, session and new receipt ownership (0.5588ms)
+✔ retry is owner-confirmed, charged and atomic, never a revoked grant, success or cycle (1.2343ms)
+✔ U1 same-group lifecycle must agree, paused and pending retain verified ordinary members (0.6181ms)
+✔ P3/P4 message and room attribution require a distinct parent for sessions (0.1691ms)
+✔ I1 all C0, DEL and C1 controls are invalid inside identifiers (0.1092ms)
+✔ automatic work requires explicit matching Host policy, time and exact costs (0.4544ms)
+✔ claim wins only while active and bound, recovery reuses original grant without new work (0.4389ms)
+✔ memory distinguishes unused, checked absent and versioned empty files (0.094ms)
+✔ pause causes, failed rebind and late cleanup cannot reactivate a group (0.1936ms)
+✔ private claim recovery discloses only the addressed message to its exact endpoint (0.2858ms)
+✔ dispatch requires exact live admin, every bound target and matching policy charge (0.4378ms)
+✔ RR-1 human messages have no parent and automatic answers never mint a root (1.1957ms)
+✔ RR-1 HostChain joins every public hop to the stored root and exact parent (0.74ms)
+✔ RR-2 retries verify unique source author, chain, request and exact endpoint (1.373ms)
+✔ RR-2 first reads bind author to budget, recovery binds stored path without policy (1.0891ms)
+✔ RR-1/RR-2 dispatch, batch retries, task reads and wakes share the pinned chain (1.354ms)
+✔ R3-1 dispatch, wake, first claim, recovery and retry use the final trigger endpoint (2.6067ms)
+✔ R3-1 retry matches the recorded trigger binding and permits other mentioned recipients (0.6856ms)
+✔ R3-2 message and batch retries join all root, middle and leaf deliveries by ID (3.9676ms)
+✔ R3-2 dispatch, wake and both claim modes reject group or chain changes at every hop (2.1261ms)
+✔ R4-1 either failed endpoint requires explicit multi-mention (0.6783ms)
+✔ R4-1 supplied snapshots enforce one endpoint on wake, first read, recovery and earlier hops (1.2672ms)
+✔ R4-2 one binding per session on both task choices across all reuse branches (1.7734ms)
+✔ R4-1 dispatch checks every supplied ancestor before inserting the batch (0.3713ms)
+✔ R4-2 partial progress, independent batches, reserved IDs and sibling source integrity (1.5582ms)
+✔ R4-1/R4-2 successor attempts keep the original route for messages and batches (0.6206ms)
+✔ R4-2 wake, reads and result submission join supplied siblings and outstanding grant (0.929ms)
+✔ R5-1 private owner reply uses the stored original delivery and grant binding (0.6145ms)
+✔ R5-2 recovery and result reuse the stored message or task grant (1.75ms)
+✔ R5-2 first claim requires a fresh ID even when another delivery holds the grant (0.3052ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 184.1892
+exit 0
+
+$ node --test --test-reporter=spec tests/host/store
+✔ runtime and SQLite (1.9227ms)
+ℹ Node v25.9.0, Electron -, SQLite 3.51.3
+✔ FIFO read-modify-write, drain close, reopen, audit cursor and record isolation (576.0914ms)
+✔ rollback on validation, swallowed constraint and async callbacks, revoke tx (25.0752ms)
+✔ unique sender/request across operations and unique committed object, original retained (43.323ms)
+✔ exclusive ownership survives contention and releases on close (219.9145ms)
+✔ append-only audit and immutable receipts enforced by SQLite (36.1452ms)
+✔ v1 verified backup, atomic upgrade once (96.4064ms)
+✔ v1 verified backup, failed upgrade preserves v1 (96.6501ms)
+✔ refuse future versions, inconsistent markers, schema drift and corrupt files (218.1604ms)
+✔ damaged synced journal record fails before playback (188.716ms)
+✔ hard exit commit (148.2906ms)
+ℹ exit=1 signal=null bytes=32768->32768 journal=12824
+✔ hard exit abort (136.8903ms)
+ℹ exit=1 signal=null bytes=32768->32768 journal=8720
+✔ hard exit spill (196.0037ms)
+ℹ exit=1 signal=null bytes=32768->8839168 journal=17920
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2098.456
+exit 0
+
+$ node --test --test-reporter=spec tests/host/identity
+✔ explicit provisioning, independent Ed25519 verification, restart and external pin (34.2896ms)
+✔ missing, damaged and replaced keys never regenerate or grant, restoration retries (30.3261ms)
+✔ strict wire format, domain and signature mutations (20.5143ms)
+✔ native aliases converge and a replacement at the same path changes identity (9.6057ms)
+✔ runtime-only caller, minimal identity, same cwd discovery and multiple groups (26.5607ms)
+✔ wrong host with identical directory, case, copy, unowned and unresolved never grant (19.2621ms)
+✔ Host record loss, file changes and outages invalidate immediately without repairs (56.3064ms)
+✔ valid signatures cannot override independent Host claims (27.3296ms)
+✔ live pause causes, member archive, confirmed admin absence and pending rebind (35.6999ms)
+✔ fresh rejoin generation rejects delayed removal, isolated replay and whole backup (41.7458ms)
+✔ create guard, interruption, external edit during CAS and partial publication (14.7464ms)
+✔ Host commit refusal and terminal tombstone both block use (21.0177ms)
+✔ DSH resolver refuses unconfirmed hosts, stale handles, unknown ownership and false absence (18.2027ms)
+✔ mid-read edit, session move, Host revision race and disposal withhold results (22.8951ms)
+✔ one writer wins a generation and disposal during publication cannot accept (21.3397ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 530.22
+exit 0
+
+$ node --test --test-reporter=spec tests/host/access tests/host/tools
+✔ matrix covers all operations for owner, admin, member, file-only and unknown (12.8197ms)
+✔ owner cannot remove admin, delete another session or repeat completed cleanup (0.2512ms)
+✔ cross-session memory, leave, forged actors and mismatched caller location fail (0.4465ms)
+✔ private endpoints only, no reply to session private, no visibility conversion (0.6235ms)
+✔ paused and pending only permit retained reads and outstanding grant recovery/results (1.2056ms)
+✔ delivery and grant must match current generation and stored references (0.4003ms)
+✔ fresh authorization inside write fence, sync check before mutation and no reusable decision (0.7021ms)
+✔ reauthorize target sessions and deny switched transaction actors (0.343ms)
+✔ M2.2 synchronous callback sees concurrent state and rolls back failed writes (61.1869ms)
+✔ public dispatch requires a stored trigger for this admin, private reply pins original binding (1.3612ms)
+✔ missing targets, extra fields and unverified membership cannot grant (0.4482ms)
+✔ registered definition projects only own associations and never writes (2.7071ms)
+✔ forged input rejected before lookup, missing, owner or mismatched runtime unavailable (0.6084ms)
+✔ unrelated and missing IDs are identical, discovery failures and malformed answers fail closed (1.3698ms)
+✔ switching callers during evaluation discards the response (0.4391ms)
+✔ real M2.3 signed fixture, overlays, revocation, tombstone and unrelated folder (72.218ms)
+✔ location resolution failure after caller identification remains unverified (0.2294ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 237.9727
+exit 0
+
+$ node --test --test-reporter=spec tests/host/runtime
+✔ one startup plan, duplicates collapse, no ready or delete until final resume (4.1747ms)
+✔ conflicting groups or sessions and unsupported presets rejected before acquisition (0.3361ms)
+✔ close during resume drains late handle, blocks startup and deletion (0.4918ms)
+✔ foreign live blocks restore, rollback releases successful IDs on both sides (0.4107ms)
+✔ resume exception surfaces, cleanup failure retained and retried on unload (0.6385ms)
+✔ foreign replacement even with same id blocks delete and survives cleanup (0.5551ms)
+✔ foreign load during disposal blocks permanent delete (0.2956ms)
+✔ missing is an observation, never delete a later occupant or unmatched pair (0.2544ms)
+✔ unknown read or disappearing handle never proves absence (0.336ms)
+✔ failed dispose retains handle and never invokes delete (0.5299ms)
+✔ failed delete leaves released record, explicit cold retry serialized exactly once (0.4209ms)
+✔ wrong ids, surviving header and lost response cannot claim success (0.5466ms)
+✔ close interrupts queued and pre-delete work (0.2616ms)
+✔ creation rejects existing sessions, failed registration rolls back, release preserves session (0.6804ms)
+✔ retiring deleted pair allows only a fresh id for the same group (0.2494ms)
+✔ close while creating disposes late handle without publishing an admin (0.2018ms)
+✔ DSH adapter requires exact missing error, standard header and rechecks live after preset resolution (0.5769ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127.6024
+exit 0
+
+$ node --test --test-reporter=spec tests/host/lifecycle
+✔ close before start permanently rejects startup (41.2629ms)
+✔ close during resume drains a late handle and rejects the shared barrier (115.2674ms)
+✔ close after resume but before fence exit prevents readiness (116.2072ms)
+✔ ready instance stays closed across disposal failure and retry (103.7817ms)
+✔ owner-only create, closed inputs, mode, correlation, CAS and restart (107.2747ms)
+✔ independent pause causes, ignored late events and no archive deletion (239.8138ms)
+✔ permanent delete fails closed on refused (124.0545ms)
+✔ permanent delete fails closed on unchanged (120.7098ms)
+✔ permanent delete fails closed on foreign (124.1582ms)
+✔ missing alone, contradictory header, live agent and invalid file cannot prove absence (233.0209ms)
+✔ startup distinguishes unknown from permanent absence and reconciles archive (168.3611ms)
+✔ rebind only at original location, publication compensation, exactly one winner (786.9953ms)
+✔ journal recovers interrupted publication across SQLite reopen (431.0819ms)
+✔ external generation invalidated before commit rolls binding back (290.607ms)
+✔ signed termination precedes release and cleanup, retries survive reopen (351.7064ms)
+✔ member archive and deletion affect only exact generation (428.4741ms)
+✔ command matrix including terminal rejection in new (25.8605ms)
+✔ command matrix including terminal rejection in active (225.7191ms)
+✔ command matrix including terminal rejection in paused (316.6723ms)
+✔ command matrix including terminal rejection in pending_rebind (276.9572ms)
+✔ command matrix including terminal rejection in deleted (210.7335ms)
+✔ work policy for every state and operation (0.2419ms)
+✔ real access, exact grant recovery and result through pause and pending (639.3415ms)
+✔ remove_member wins before claim and leaves queued work intact (293.1516ms)
+✔ delete_admin_session wins before claim and leaves queued work intact (114.4894ms)
+✔ delete_group wins rebind vs termination at one generation (83.2149ms)
+✔ rebind wins rebind vs termination at one generation (108.9161ms)
+✔ every returned permanent deletion is reconciled for the exact binding (116.3446ms)
+✔ restart reconciles member loss and foreign admin restore refuses startup (124.9665ms)
+✔ late SQLite generation change defeats final CAS (68.6507ms)
+✔ targeted owner work requires current signed recipient and valid outer fence (123.7428ms)
+✔ claim before removal preserves history while further access is denied (275.2226ms)
+✔ unarchive alone cannot clear an owner pause (191.0966ms)
+✔ conflicting file blocks cleanup and stale signed files cannot restore a deleted group (308.5617ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7425.029
+exit 0
+
+$ node --test --test-reporter=spec tests/host/memory
+✔ canonical admin and remote self writes, explicit audited owner corrections (547.4709ms)
+✔ rejects impersonation, extra fields, outsider, stale lifecycle and invalid identity (272.8824ms)
+✔ absent, empty, BOM and CRLF, fatal UTF-8, nonblank contract and byte bound (435.919ms)
+✔ one CAS winner, durable revision, external edits and conditional replacement race (486.145ms)
+✔ scope rejects unreadable, sandbox denial and hard-linked targets without fallback (367.2789ms)
+✔ pending from active preserves read-only memory until rebind (792.9422ms)
+✔ pending from paused preserves read-only memory until rebind (913.0592ms)
+✔ revocation retains bytes, rejoin requires explicit correction for old file (636.759ms)
+✔ terminal cleanup CAS failure, restart, retry, exact replay and no resurrection (439.5752ms)
+✔ verified absence completes deletion directly (278.1775ms)
+✔ scope is pinned to target session and profile even for owner corrections (301.3207ms)
+✔ loss of fence after publication leaves intent and no false success or overwrite (266.5092ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5884.6334
+exit 0
+
+$ node --test --test-reporter=spec tests/review/G3-probes.mjs
+R5 after close start=rejected live=0 snapshot=NOT_READY
+R8 {
+  paused: false,
+  state: 'pending_rebind',
+  ownerPaused: false,
+  access: 'PENDING_REBIND',
+  outcome: 'PENDING_REBIND',
+  phases: [],
+  bytes: 'first'
+}
+R8 {
+  paused: true,
+  state: 'pending_rebind',
+  ownerPaused: false,
+  access: 'PENDING_REBIND',
+  outcome: 'PENDING_REBIND',
+  phases: [],
+  bytes: 'first'
+}
+✔ R1 delayed restore, displacement before readiness, release only original capabilities (2.6002ms)
+✔ R2 foreign same-ID substitution blocks lifecycle delete and survives explicit group termination (177.5416ms)
+✔ R3 refused delete, cold retry with returned ID but unknown fact, independent absence on restart (225.7599ms)
+✔ R4 concurrent delete intents use one effect, immutable prior queue and stale event (229.387ms)
+✔ R5 close then start must not report a successful barrier with no live handle (93.1267ms)
+✔ R6 junction in member path refuses read, creation and correction with no destination change (275.9372ms)
+✔ R7 external empty edit, stale owner CAS, immutable read set and terminal cleanup retry (502.4635ms)
+✔ R8 suspended write must agree with M2.4, prior owner pause=false (351.6357ms)
+✔ R8 suspended write must agree with M2.4, prior owner pause=true (391.7823ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2385.0106
+exit 0
+
+$ node --test --test-reporter=spec tests/review/G3-rereview-probes.mjs
+R2 final live check {
+  trace: [ 'starting', 'closing', 'ready', 'closed' ],
+  outcome: { status: 'resolved', held: true },
+  disposed: 1
+}
+✔ R2 suspended across reopen, absent or existing file, archive=false (809.1534ms)
+✔ R2 suspended across reopen, absent or existing file, archive=true (918.9791ms)
+✔ R2 lifecycle close before first turn, during fence return and after normal readiness (1.1107ms)
+✔ R2 registry stops a three-admin plan at second resume and drains both exact capabilities once (0.5979ms)
+✖ R2 synchronous shutdown on final live check cannot publish ready (2.1144ms)
+✔ R2 lifecycle masks same synchronous final-check shutdown on signed restore (16.0857ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1887.2212
+
+✖ failing tests:
+
+test at tests\review\G3-rereview-probes.mjs:116:1
+✖ R2 synchronous shutdown on final live check cannot publish ready (2.1144ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   held: true,
+  +   status: 'resolved'
+  -   closed: true,
+  -   status: 'rejected'
+    }
+  
+      at TestContext.<anonymous> (file:///D:/Users/caoren/source/repos/dsh-ai-chat/tests/review/G3-rereview-probes.mjs:147:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 'resolved', held: true },
+    expected: { status: 'rejected', closed: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit 1
+tracked tree clean ?? tests/review/G3-rereview-probes.mjs
+?? tests/review/G3-rereview-results.txt
+?? tests/review/G3-rereview-run.mjs
+

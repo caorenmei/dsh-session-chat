@@ -72,6 +72,7 @@ export class AdminHandleRegistry {
       this.#open()
       const admins = plan(input)
       const key = JSON.stringify(admins)
+      this.#open()
       if (this.#startup) {
         if (this.#plan !== key) throw new AdminRuntimeError('START_CONFLICT')
         return this.#startup
@@ -93,23 +94,28 @@ export class AdminHandleRegistry {
       this.#rows.set(row.sessionId, row)
       this.#used.add(row.sessionId)
       try {
-        if (await this.#inspect(row) === 'missing') row.state = 'missing'
+        const status = await this.#inspect(row)
+        this.#open()
+        if (status === 'missing') row.state = 'missing'
         else await this.#acquire(row)
       } catch (cause) {
         errors.push(failure(row, cause, 'RESTORE_FAILED'))
       }
     }
     // Earlier acquisitions can change while later resumes are pending.
-    if (!this.#closing) {
-      for (const row of this.#rows.values()) {
-        if (row.code) continue
-        try { this.#checkLive(row) }
-        catch (cause) { errors.push(failure(row, cause, 'INSPECT_FAILED')) }
-      }
-    } else errors.push(new AdminRuntimeError('CLOSED'))
-    if (errors.length) {
+    for (const row of this.#rows.values()) {
+      if (this.#closing) break
+      if (row.code) continue
+      try { this.#checkLive(row) }
+      catch (cause) { errors.push(failure(row, cause, 'INSPECT_FAILED')) }
+    }
+    // live() can initiate shutdown inline or queue it for the next microtask.
+    // Keep the last cancellation check and ready publication in one turn.
+    await Promise.resolve()
+    if (this.#closing || errors.length) {
       errors.push(...await this.#drain())
       if (!this.#closing) this.#phase = 'failed'
+      else if (!errors.some(e => e.code === 'CLOSED')) errors.push(new AdminRuntimeError('CLOSED'))
       throw new AggregateError(errors, 'Admin recovery failed')
     }
     this.#phase = 'ready'
@@ -133,6 +139,7 @@ export class AdminHandleRegistry {
 
   async #inspect(row) {
     this.#checkLive(row)
+    this.#open()
     const status = await this.#port.read(row.sessionId)
     this.#open()
     this.#checkLive(row)
