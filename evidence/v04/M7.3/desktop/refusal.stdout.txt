@@ -2,4 +2,4 @@
 Checking for update
 Update for version 0.4.0-rc.2 is not available (latest version: 0.4.0-rc.2, downgrade is disallowed).
 @dsh-groups/plugin host disposed
-dsh web: http://127.0.0.1:57307/?token=[redacted]
+dsh web: http://127.0.0.1:58606/?token=[redacted]

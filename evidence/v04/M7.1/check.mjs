@@ -40,10 +40,11 @@ for (const phrase of [manifest.artifact+' '+sha+' DSH_HOME ',manifest.artifact+'
 assert.equal(log('yaml.txt'),'>>> ELECTRON_RUN_AS_NODE=1 "DeepSeek Harness.exe" tests/release/workflow.cjs\n'+
   'Workflow YAML parsed. Triggers, read permission and four commands verified locally.\nexit 0\n')
 export const ci = JSON.parse(log('github-actions.txt'))
-assert.deepEqual(ci,{workflowName:'Release artifact',databaseId:52980198987,status:'completed',
-  conclusion:'success',headSha:'2a48ba0a9ca800f7d7efe5b5eae68850a60c5014',
-  url:'https://github.com/caorenmei/dsh-ai-group/actions/runs/52980198987'})
-for (const value of [sha,ci.url,'2a48ba0']) assert.ok(log('README.md').includes(value))
+assert.deepEqual(ci,{workflowName:'Release artifact',databaseId:52982208663,status:'completed',
+  conclusion:'success',headSha:'9d6c65ea01b1734e4ddfcae1e8ea063170dfd5dc',
+  url:'https://github.com/caorenmei/dsh-ai-group/actions/runs/52982208663'})
+for (const value of [sha,ci.url,'9d6c65e','https://github.com/caorenmei/dsh-ai-group/releases/tag/v0.4.0'])
+  assert.ok(log('README.md').includes(value))
 
 function walk(folder) {
   return readdirSync(folder,{withFileTypes:true}).flatMap(entry=>{

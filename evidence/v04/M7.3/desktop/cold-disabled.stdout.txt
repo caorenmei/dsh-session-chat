@@ -1,6 +1,6 @@
 
 Checking for update
 Update for version 0.4.0-rc.2 is not available (latest version: 0.4.0-rc.2, downgrade is disallowed).
-dsh web: http://127.0.0.1:57171/?token=[redacted]
+dsh web: http://127.0.0.1:58458/?token=[redacted]
 Groups restored administrators 1
 @dsh-groups/plugin host bootstrap ready

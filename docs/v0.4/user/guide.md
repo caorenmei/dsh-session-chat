@@ -1,8 +1,8 @@
 # DSH 群组插件用户手册（v0.4 发布候选）
 
-**Desktop 验收通过，待独立 Gate6 复审与发布**。候选包已在真实的 DeepSeek Harness Desktop `0.4.0-rc.2` 中使用隔离 profile 完成[全新安装、重启、停用与启用验收](../../../evidence/v04/M7.3/README.md)。Web 仅用于回归。请按[发布说明](../release/release-notes.md)核对候选包的 SHA-256。
+**v0.4.0 已发布**：[GitHub Release v0.4.0](https://github.com/caorenmei/dsh-ai-group/releases/tag/v0.4.0)，构件 SHA-256 为 `dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da`。发布包已在真实的 DeepSeek Harness Desktop `0.4.0-rc.2` 中使用隔离 profile 完成[全新安装、重启、停用与启用验收](../../../evidence/v04/M7.3/README.md)，包括从 GitHub 下载的发布资产。Web 仅用于回归。独立复核记录见 [reviews/v04](../../../reviews/v04)。
 
-[公开仓库 dsh-ai-group](https://github.com/caorenmei/dsh-ai-group) 采用 MIT 许可证，Copyright (c) 2026 caorenmei。首次推送 `2a48ba0` 的 [GitHub Actions 构件检查](https://github.com/caorenmei/dsh-ai-group/actions/runs/52980198987)已通过，最终证据提交推送后将重新运行。
+[公开仓库 dsh-ai-group](https://github.com/caorenmei/dsh-ai-group) 采用 MIT 许可证，Copyright (c) 2026 caorenmei。`9d6c65e` 的 [GitHub Actions 构件检查](https://github.com/caorenmei/dsh-ai-group/actions/runs/52982208663)已通过；发布资产已下载并核对哈希。
 
 ## 1. 安装与部署前提
 

@@ -1,8 +1,8 @@
 {
   "conclusion": "success",
-  "databaseId": 52980198987,
-  "headSha": "2a48ba0a9ca800f7d7efe5b5eae68850a60c5014",
+  "databaseId": 52982208663,
+  "headSha": "9d6c65ea01b1734e4ddfcae1e8ea063170dfd5dc",
   "status": "completed",
-  "url": "https://github.com/caorenmei/dsh-ai-group/actions/runs/52980198987",
+  "url": "https://github.com/caorenmei/dsh-ai-group/actions/runs/52982208663",
   "workflowName": "Release artifact"
 }

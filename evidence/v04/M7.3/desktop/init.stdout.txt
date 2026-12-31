@@ -1,5 +1,5 @@
 
 Checking for update
-Generated new staging user ID: 5e78c52b-3dc1-51e4-8d75-bf52032e2720
+Generated new staging user ID: 525cba4d-8711-51c5-b68c-46b618a9c617
 Update for version 0.4.0-rc.2 is not available (latest version: 0.4.0-rc.2, downgrade is disallowed).
-dsh web: http://127.0.0.1:56983/?token=[redacted]
+dsh web: http://127.0.0.1:57975/?token=[redacted]

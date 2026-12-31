@@ -5,7 +5,7 @@ import { once } from 'node:events'
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync,
   realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:net'
-import { join, resolve, sep } from 'node:path'
+import { join, relative, resolve, sep } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { setTimeout as delay } from 'node:timers/promises'
 import { openStore } from '../../src/host/store/index.js'
@@ -403,7 +403,7 @@ try {
     assert.ok(existsSync(published),'release archive missing: '+published)
     assert.equal(hash(published),candidate.manifest.sha256,'release archive differs from packed candidate')
     candidate.archive = published
-    summary.archive = published
+    summary.archive = relative(root, published).split(sep).join('/')
   }
   const {sha256,files,artifact} = candidate.manifest
   summary.candidate = {artifact,sha256,files:files.length}

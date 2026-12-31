@@ -13,7 +13,7 @@ Target: DSH Desktop 0.4.0-rc.2. [M7.3](../M7.3/README.md) records Desktop accept
 | Web regression | PASS · CLI installation, 42 installed hashes, Chrome Groups panel, owner POST 200 with empty state, listener closed |
 | Workflow YAML | PASS · bundled Electron parser checked triggers, read permission and four commands |
 
-See [manifest](manifest.json), [command output](results.txt), [YAML output](yaml.txt) and [hosted run metadata](github-actions.txt). GitHub Actions [Release artifact #52980198987](https://github.com/caorenmei/dsh-ai-group/actions/runs/52980198987) succeeded on the first push, `2a48ba0`. The final evidence push will trigger a separate run. Independent Gate6 review and release remain pending.
+See [manifest](manifest.json), [command output](results.txt), [YAML output](yaml.txt) and [hosted run metadata](github-actions.txt). GitHub Actions [Release artifact #52982208663](https://github.com/caorenmei/dsh-ai-group/actions/runs/52982208663) succeeded on `9d6c65e`. The candidate is published as [GitHub Release v0.4.0](https://github.com/caorenmei/dsh-ai-group/releases/tag/v0.4.0); [M7.3](../M7.3/README.md) records clean Desktop installation from the downloaded release asset. Independent review records are under [reviews/v04](../../../reviews/v04).
 
 ## Reproduce in PowerShell
 
@@ -30,7 +30,7 @@ Remove-Item Env:M71_REQUIRE_DSH
 $env:ELECTRON_RUN_AS_NODE = '1'
 & "$env:LOCALAPPDATA\Programs\DeepSeek Harness\DeepSeek Harness.exe" tests/release/workflow.cjs
 Remove-Item Env:ELECTRON_RUN_AS_NODE
-gh run view 52980198987 --repo caorenmei/dsh-ai-group --json databaseId,headSha,conclusion,status,url,workflowName
+gh run view 52982208663 --repo caorenmei/dsh-ai-group --json databaseId,headSha,conclusion,status,url,workflowName
 node evidence/v04/M7.1/check.mjs
 ```
 

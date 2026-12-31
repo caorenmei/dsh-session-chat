@@ -22,7 +22,7 @@
   "launches": [
     {
       "name": "init",
-      "pid": 36556,
+      "pid": 39384,
       "desktop": "0.4.0-rc.2",
       "initialized": true,
       "passed": true,
@@ -33,7 +33,7 @@
     },
     {
       "name": "core",
-      "pid": 37748,
+      "pid": 38140,
       "desktop": "0.4.0-rc.2",
       "initial": {
         "entry": true,
@@ -43,16 +43,16 @@
       },
       "http": 200,
       "status": "ready",
-      "instance": "ff3d73e3-d119-48c5-833d-80db4ac961f0",
+      "instance": "150d72b7-6531-41c6-b8a5-04641305c667",
       "empty": "no_groups",
       "saved": {
-        "groupId": "44a01a0eab2b85ba999f79d3ad315323",
-        "admin": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
+        "groupId": "350a1167d3313a2a56475d777d0cbbe4",
+        "admin": "93530c8d-36bd-44e9-9155-8bc3ce80dbe1",
         "role": "admin",
         "state": "active",
-        "messageId": "f9eca160-d0d2-4a0c-9c80-1b37b5189480",
+        "messageId": "f110d39e-25d9-4d04-94ab-bdd1d96ba689",
         "body": "desktop acceptance",
-        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "deliveryId": "fb823613-e6d1-4f7b-9cf0-015cdafe1bfa",
         "revision": 1
       },
       "ui": {
@@ -70,8 +70,8 @@
       "stopped": true,
       "stoppedInbox": {
         "rows": 1,
-        "recipient": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
-        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "recipient": "93530c8d-36bd-44e9-9155-8bc3ce80dbe1",
+        "deliveryId": "fb823613-e6d1-4f7b-9cf0-015cdafe1bfa",
         "status": "queued"
       },
       "stdout": "core.stdout.txt",
@@ -79,7 +79,7 @@
     },
     {
       "name": "restart",
-      "pid": 19468,
+      "pid": 7600,
       "desktop": "0.4.0-rc.2",
       "ui": {
         "entry": true,
@@ -89,15 +89,15 @@
       },
       "http": 200,
       "status": "ready",
-      "instance": "d76fec59-9970-4960-9808-fced3283cf8c",
+      "instance": "05ca1183-df8c-4524-8282-0b7bb791b68a",
       "saved": {
-        "groupId": "44a01a0eab2b85ba999f79d3ad315323",
-        "admin": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
+        "groupId": "350a1167d3313a2a56475d777d0cbbe4",
+        "admin": "93530c8d-36bd-44e9-9155-8bc3ce80dbe1",
         "role": "admin",
         "state": "active",
-        "messageId": "f9eca160-d0d2-4a0c-9c80-1b37b5189480",
+        "messageId": "f110d39e-25d9-4d04-94ab-bdd1d96ba689",
         "body": "desktop acceptance",
-        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "deliveryId": "fb823613-e6d1-4f7b-9cf0-015cdafe1bfa",
         "revision": 1
       },
       "passed": true,
@@ -105,8 +105,8 @@
       "stopped": true,
       "stoppedInbox": {
         "rows": 1,
-        "recipient": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
-        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "recipient": "93530c8d-36bd-44e9-9155-8bc3ce80dbe1",
+        "deliveryId": "fb823613-e6d1-4f7b-9cf0-015cdafe1bfa",
         "status": "queued"
       },
       "stdout": "restart.stdout.txt",
@@ -114,7 +114,7 @@
     },
     {
       "name": "disable",
-      "pid": 23568,
+      "pid": 38292,
       "desktop": "0.4.0-rc.2",
       "ui": {
         "entry": true,
@@ -124,15 +124,15 @@
       },
       "http": 200,
       "status": "ready",
-      "instance": "04640ac5-70db-40ec-b85f-cf6fe714fd76",
+      "instance": "8840d5a3-9b3d-45bd-82f3-b7ae5ce334d7",
       "saved": {
-        "groupId": "44a01a0eab2b85ba999f79d3ad315323",
-        "admin": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
+        "groupId": "350a1167d3313a2a56475d777d0cbbe4",
+        "admin": "93530c8d-36bd-44e9-9155-8bc3ce80dbe1",
         "role": "admin",
         "state": "active",
-        "messageId": "f9eca160-d0d2-4a0c-9c80-1b37b5189480",
+        "messageId": "f110d39e-25d9-4d04-94ab-bdd1d96ba689",
         "body": "desktop acceptance",
-        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "deliveryId": "fb823613-e6d1-4f7b-9cf0-015cdafe1bfa",
         "revision": 1
       },
       "afterDisable": {
@@ -151,8 +151,8 @@
       "stopped": true,
       "stoppedInbox": {
         "rows": 1,
-        "recipient": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
-        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "recipient": "93530c8d-36bd-44e9-9155-8bc3ce80dbe1",
+        "deliveryId": "fb823613-e6d1-4f7b-9cf0-015cdafe1bfa",
         "status": "queued"
       },
       "stdout": "disable.stdout.txt",
@@ -160,7 +160,7 @@
     },
     {
       "name": "cold-disabled",
-      "pid": 30284,
+      "pid": 35660,
       "desktop": "0.4.0-rc.2",
       "beforeEnable": {
         "handle": false,
@@ -194,15 +194,15 @@
       },
       "http": 200,
       "status": "ready",
-      "instance": "7d322920-a84d-4794-9a6f-86b23046f34c",
+      "instance": "1ce7320b-dc79-4c52-90bd-5e35d7e98b84",
       "saved": {
-        "groupId": "44a01a0eab2b85ba999f79d3ad315323",
-        "admin": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
+        "groupId": "350a1167d3313a2a56475d777d0cbbe4",
+        "admin": "93530c8d-36bd-44e9-9155-8bc3ce80dbe1",
         "role": "admin",
         "state": "active",
-        "messageId": "f9eca160-d0d2-4a0c-9c80-1b37b5189480",
+        "messageId": "f110d39e-25d9-4d04-94ab-bdd1d96ba689",
         "body": "desktop acceptance",
-        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "deliveryId": "fb823613-e6d1-4f7b-9cf0-015cdafe1bfa",
         "revision": 1
       },
       "passed": true,
@@ -210,8 +210,8 @@
       "stopped": true,
       "stoppedInbox": {
         "rows": 1,
-        "recipient": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
-        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "recipient": "93530c8d-36bd-44e9-9155-8bc3ce80dbe1",
+        "deliveryId": "fb823613-e6d1-4f7b-9cf0-015cdafe1bfa",
         "status": "queued"
       },
       "stdout": "cold-disabled.stdout.txt",
@@ -219,7 +219,7 @@
     },
     {
       "name": "cold-enabled",
-      "pid": 39576,
+      "pid": 10420,
       "desktop": "0.4.0-rc.2",
       "ui": {
         "entry": true,
@@ -229,15 +229,15 @@
       },
       "http": 200,
       "status": "ready",
-      "instance": "4a95e4e3-f8cd-4836-a68c-fb9265122812",
+      "instance": "213bd315-a87c-47ef-a5ef-587a4b27f88f",
       "saved": {
-        "groupId": "44a01a0eab2b85ba999f79d3ad315323",
-        "admin": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
+        "groupId": "350a1167d3313a2a56475d777d0cbbe4",
+        "admin": "93530c8d-36bd-44e9-9155-8bc3ce80dbe1",
         "role": "admin",
         "state": "active",
-        "messageId": "f9eca160-d0d2-4a0c-9c80-1b37b5189480",
+        "messageId": "f110d39e-25d9-4d04-94ab-bdd1d96ba689",
         "body": "desktop acceptance",
-        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "deliveryId": "fb823613-e6d1-4f7b-9cf0-015cdafe1bfa",
         "revision": 1
       },
       "enabled": {
@@ -258,8 +258,8 @@
       "stopped": true,
       "stoppedInbox": {
         "rows": 1,
-        "recipient": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
-        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "recipient": "93530c8d-36bd-44e9-9155-8bc3ce80dbe1",
+        "deliveryId": "fb823613-e6d1-4f7b-9cf0-015cdafe1bfa",
         "status": "queued"
       },
       "stdout": "cold-enabled.stdout.txt",
@@ -267,7 +267,7 @@
     },
     {
       "name": "refusal-init",
-      "pid": 8656,
+      "pid": 18968,
       "desktop": "0.4.0-rc.2",
       "initialized": true,
       "passed": true,
@@ -278,7 +278,7 @@
     },
     {
       "name": "refusal",
-      "pid": 34088,
+      "pid": 15192,
       "desktop": "0.4.0-rc.2",
       "hostDisposed": true,
       "http": 405,
@@ -291,28 +291,29 @@
   ],
   "cleanup": [
     {
-      "home": "v04-desktop-yx5Nrp",
+      "home": "v04-desktop-PIhxqL",
       "pids": [
-        36556,
-        37748,
-        19468,
-        23568,
-        30284,
-        39576
+        39384,
+        38140,
+        7600,
+        38292,
+        35660,
+        10420
       ],
       "remaining": [],
       "removed": true
     },
     {
-      "home": "v04-desktop-j2Vpwo",
+      "home": "v04-desktop-pgTUc3",
       "pids": [
-        8656,
-        34088
+        18968,
+        15192
       ],
       "remaining": [],
       "removed": true
     }
   ],
+  "archive": ".tmp/release-v0.4.0/downloaded/dsh-groups-plugin-0.4.0.tgz",
   "candidate": {
     "artifact": "dsh-groups-plugin-0.4.0.tgz",
     "sha256": "dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da",

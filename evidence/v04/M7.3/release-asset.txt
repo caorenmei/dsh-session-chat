@@ -1,0 +1,9 @@
+release https://github.com/caorenmei/dsh-ai-group/releases/tag/v0.4.0
+tag v0.4.0
+target 9d6c65ea01b1734e4ddfcae1e8ea063170dfd5dc
+draft false
+prerelease false
+asset dsh-groups-plugin-0.4.0.tgz 83634 dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da
+asset manifest.json 6445 f84e65ed77ee47a1d8437f42e9339a9a037e913da3d6b794a35e561825136416
+asset SHA256SUMS 174 c20d820adc91226ccfd77bd50923858bed744f7788451d0b9bc55f9ef09b162c
+downloaded .tmp/release-v0.4.0/downloaded/dsh-groups-plugin-0.4.0.tgz dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da

@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { ci, manifest, passed, read, verifyIndex, walk } from '../M7.1/check.mjs'
 
 const dir = 'evidence/v04/M7.3'
 const log = name => read(dir+'/'+name)
+const manifestHash = createHash('sha256').update(read('evidence/v04/M7.1/manifest.json')).digest('hex')
 for (const file of ['manifest.json','artifact.sha256']) {
   assert.deepEqual(readFileSync(dir+'/'+file),readFileSync('evidence/v04/M7.1/'+file))
 }
@@ -17,6 +19,13 @@ passed(regression,9)
 const summary = JSON.parse(log('desktop/summary.json'))
 assert.equal(summary.result,'PASS')
 assert.deepEqual(summary.candidate,{artifact,sha256,files:42})
+assert.equal(summary.archive,'.tmp/release-v0.4.0/downloaded/'+artifact)
+const release = 'https://github.com/caorenmei/dsh-ai-group/releases/tag/v0.4.0'
+const assets = log('release-asset.txt')
+for (const line of ['release '+release,'tag v0.4.0','target '+ci.headSha,'draft false','prerelease false',
+  'asset '+artifact+' 83634 '+sha256,'asset manifest.json 6445 '+manifestHash,
+  'asset SHA256SUMS 174 c20d820adc91226ccfd77bd50923858bed744f7788451d0b9bc55f9ef09b162c',
+  'downloaded .tmp/release-v0.4.0/downloaded/'+artifact+' '+sha256]) assert.ok(assets.includes(line),line)
 for (const install of [summary.install,summary.finalInstall,summary.refusalInstall]) {
   assert.deepEqual(install,{name,version,files:42,sha256,registrations:1})
 }
@@ -90,14 +99,14 @@ const docs = ['docs/v0.4/user/guide.md','docs/v0.4/release/release-notes.md']
 const report = dir+'/README.md'
 for (const file of [...docs,report,'evidence/v04/M7.1/README.md']) {
   const body = read(file)
-  assert.ok(body.includes(ci.url) && body.includes('2a48ba0'))
+  assert.ok(body.includes(ci.url) && body.includes('9d6c65e') && body.includes(release) && body.includes(sha256))
   if (docs.includes(file)) {
-    assert.ok(body.includes('Desktop 验收通过，待独立 Gate6 复审与发布'))
+    assert.ok(body.includes('已发布'))
     assert.ok(body.includes('](../../../'+report+')'))
   }
   for (const [,path] of body.matchAll(/\]\(([^)]+)\)/g)) {
     if (path.startsWith('https://')) {
-      assert.ok([ci.url,'https://github.com/caorenmei/dsh-ai-group'].includes(path),path)
+      assert.ok(path.startsWith('https://github.com/caorenmei/dsh-ai-group'),path)
     } else assert.ok(existsSync(resolve(dirname(file),path)),path)
   }
   assert.doesNotMatch(body,/simulat|upgrade (?:acceptance|pass|verified)|升级验收通过/i)
