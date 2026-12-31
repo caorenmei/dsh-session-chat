@@ -1,0 +1,63 @@
+npm run build
+
+> @dsh-groups/plugin@0.4.0 build
+> node scripts/build.mjs
+
+Host and Web entries validated (source build)
+npm run check
+
+> @dsh-groups/plugin@0.4.0 check
+> node scripts/build.mjs && node --test tests/bootstrap/bootstrap.test.mjs
+
+Host and Web entries validated (source build)
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+✔ private package, entry points, files and one Host patch stay aligned (3.0672ms)
+✔ scripts run this suite and validate both production entries (0.3413ms)
+✔ Host import, apply and reload leave no globals or effects (2.5225ms)
+✔ assembly awaits setup, resolves only standard on demand and releases resources (0.9267ms)
+✔ unloading during startup prevents late readiness and further registration (0.2886ms)
+✔ failed initializer cancels startup before Cordis disposes the context (0.4117ms)
+✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (1.8136ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119.3482
+npm run test
+
+> @dsh-groups/plugin@0.4.0 test
+> node --test tests/bootstrap/bootstrap.test.mjs
+
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+✔ private package, entry points, files and one Host patch stay aligned (2.9836ms)
+✔ scripts run this suite and validate both production entries (0.3459ms)
+✔ Host import, apply and reload leave no globals or effects (2.4771ms)
+✔ assembly awaits setup, resolves only standard on demand and releases resources (0.8961ms)
+✔ unloading during startup prevents late readiness and further registration (0.2898ms)
+✔ failed initializer cancels startup before Cordis disposes the context (0.3771ms)
+✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (1.5995ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 117.5287

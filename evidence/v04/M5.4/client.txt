@@ -1,0 +1,21 @@
+✔ contract projections and complete DSH slot lifecycle (3.7187ms)
+✔ owner commands, admin protection, scoped public room and rejection (5.4627ms)
+✔ paused, rebind, delete confirmation and inaccessible groups (7.317ms)
+✔ loading, error, localized empty and narrow disclosure (1.9247ms)
+✔ Host newest canonical ordinary member only, no local fallback (4.0688ms)
+✔ lit multi-group confirmation, cancel, selection, view-only navigation (1.9649ms)
+✔ unlit multi-group confirmation, cancel, selection, view-only navigation (1.3264ms)
+✔ unknown multi-group confirmation, cancel, selection, view-only navigation (1.6835ms)
+✔ invalidation blocks old callbacks and removes stale content (1.5982ms)
+✔ caller pane, admin, pending, negative identities, no roster or owner data (1.5752ms)
+✔ verified admin lights discovery but never supplies an ordinary default (1.3124ms)
+✔ explicitly invalid confirmations, missing mappings and stale destructive actions (1.2445ms)
+✔ unverified and conflict reasons, completed cleanup and management access (2.3755ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157.4031
