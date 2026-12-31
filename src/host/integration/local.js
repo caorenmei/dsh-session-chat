@@ -93,16 +93,20 @@ export function local(ctx, profileId, store, runtime, signal) {
     async function publish(name, content, expected) {
       const { file, abort, info, bytes } = await snapshot(name)
       if ((bytes === null ? null : digest(bytes)) !== expected) return false
+      const targetId = policy?.binding?.sessionId
+      const targetAgent = targetId && ctx.agents.get(targetId)
+      if (targetId) check(targetAgent?.id === targetId && wd.get(targetAgent.session) === path &&
+        wd.host(targetAgent.session) === undefined && registry.resolveBySession(targetId)?.id)
       let sandbox
-      if (fs.sandboxMode !== undefined) {
-        const policies = ctx.get('sandboxPolicy')
+      const policies = (targetId || fs.sandboxMode !== undefined) && ctx.get('sandboxPolicy')
+      if (fs.sandboxMode !== undefined || policies) {
         check(policies)
-        const agents = registry.list().flatMap(w => w.sessionIds).map(id => ctx.agents.get(id))
+        const agents = targetAgent ? [targetAgent] : registry.list().flatMap(w => w.sessionIds).map(id => ctx.agents.get(id))
           .filter(a => a && wd.get(a.session) === path && wd.host(a.session) === undefined)
-        if (policy?.binding) check(agents.some(a => a.id === policy.binding.sessionId))
         const modes = agents.map(a => policies.resolve({session:a.session}))
         if (!modes.length) modes.push(policies.resolve())
         check(modes.every(p => p.mode === 'danger-full-access' || p.mode === 'workspace-write'))
+        if (fs.sandboxMode === undefined) check(modes.every(p => p.mode === 'danger-full-access'))
         sandbox = modes.find(p => p.mode === 'workspace-write') ?? modes[0]
       }
       if (content === null) await fs.deleteFile(file,{version:info.version},abort,sandbox)

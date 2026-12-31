@@ -3,6 +3,14 @@ window.__ModuleLoader__.load({
   id: '@dsh-groups/plugin',
   factory(require) {
     const copy = {
+      progress:['Dispatch progress','派发进度'],cancelTask:['Cancel task','取消任务'],
+      retry:['Retry attempt','重新执行'],retryNote:['Retrying may repeat external actions even if no result arrived. Confirm this risk to continue.',
+        '即使没有收到结果，重新执行也可能重复外部操作。确认接受此风险后继续。'],
+      memory:['Memory','记忆'],groupMemory:['Group memory','群记忆'],correctMemory:['Save correction','保存纠错'],
+      readMemory:['Read memory','读取记忆'],absent:['File absent','文件不存在'],audit:['Recent audit','最近审计'],
+      committed:['Committed','已写入'],intent:['Intent','写入意向'],reads:['Memory read set','记忆读取记录'],
+      attempts:['Delivery attempts','投递记录'],retryOf:['Retry of','重做来源'],
+      memoryError:['Unavailable or changed. Read again before correcting.','不可用或版本已变化，请重新读取后纠错。'],
       deleteAdmin:['Delete administrator session','永久删除管理员会话'],
       deleteAdminNote:['Permanently delete the administrator session and DSH descendants. The group remains awaiting rebind.','永久删除管理员会话及其 DSH 子会话，群保留并进入待重绑。'],
       cleanup:['Retry cleanup','重试清理'], wake:['Retry pending hints','重试待发送提示'],
@@ -55,7 +63,8 @@ window.__ModuleLoader__.load({
 .dsg-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}
 .dsg-stack{display:grid;gap:10px;align-content:start;min-width:0}
 .dsg-btn,.dsg-panel textarea,.dsg-panel select,.dsg-dialog select{font:inherit;color:inherit;background:var(--dsw-alias-interactive-bg-hover);border:1px solid transparent;border-radius:9px;padding:7px 11px;max-width:100%;white-space:normal}
-.dsg-panel form{display:grid;gap:10px;justify-items:start}
+.dsg-panel summary{cursor:pointer;font-weight:600;padding:8px 0}
+.dsg-panel form{min-width:0;grid-template-columns:minmax(0,1fr);display:grid;gap:10px;justify-items:start}
 .dsg-btn,.dsg-icon{cursor:pointer}
 .dsg-btn:hover,.dsg-btn[aria-pressed=true]{color:var(--dsw-alias-state-business-primary);border-color:currentColor}
 .dsg-btn:focus-visible,.dsg-icon:focus-visible,.dsg-dialog select:focus-visible,.dsg-panel textarea:focus-visible{outline:2px solid var(--dsw-focus-ring-color,var(--dsw-alias-state-business-primary));outline-offset:2px}
@@ -114,6 +123,7 @@ window.__ModuleLoader__.load({
             headers:{'Content-Type':'application/json'},body:JSON.stringify(command),signal:AbortSignal.timeout(12000)})
           if (!response.ok) throw Error('Unavailable')
           const view = await response.json()
+          if (view.reply) return view.reply
           if (ticket === serial) replace(view)
         } catch (error) {
           if (ticket === serial && !command) replace({status:'error'})
@@ -134,8 +144,9 @@ window.__ModuleLoader__.load({
           const key = JSON.stringify(args)
           if (retry?.key !== key) retry = {key,requestId:crypto.randomUUID()}
           try {
-            await refresh({...args,requestId:retry.requestId})
+            const reply = await refresh({...args,requestId:c.type === 'retry' ? c.requestId : retry.requestId})
             retry = undefined
+            return reply
           }
           finally { busy = false }
         }
@@ -252,6 +263,40 @@ window.__ModuleLoader__.load({
           view.directory.length ? line(view.directory.map(({target:{sessionId}}) =>
             h(SessionEntry,{ key:sessionId, sessionId, expanded:true }))) : note('noSessions'))
       }
+      function Memory({groupId,detail,active}) {
+        const [target,select] = useState('')
+        const [file,show] = useState(null)
+        const [busy,lock] = useState(false)
+        const [failed,fail] = useState(false)
+        const slot = target ? {kind:'member',sessionId:target} : {kind:'group'}
+        async function load(body) {
+          lock(true)
+          fail(false)
+          try {
+            const input = body === undefined ? {type:'readMemory'} :
+              {type:'correctMemory',body,expectedRevision:file.revision}
+            show(await port.ownerCommand({groupId,...slot,...input}))
+          } catch { fail(true) }
+          finally { lock(false) }
+        }
+        return h('details',null,h('summary',null,t('memory')),
+          line(h('select',{value:target,disabled:busy,'aria-label':t('memory'),
+            onChange:e => { select(e.target.value); show(null); fail(false) }},
+            h('option',{value:''},t('groupMemory')),detail.members.map(m =>
+              h('option',{key:m.sessionId,value:m.sessionId},m.name+' · '+m.sessionId))),
+          button(t('readMemory'),() => load(),{disabled:busy})),
+          failed && note('memoryError'),
+          file && h('form',{key:file.revision ?? 'absent',onSubmit:e => {
+            e.preventDefault()
+            if (active && !busy) load(e.currentTarget.elements.correction.value)
+          }},
+          h('small',null,file.revision ? [t(file.role || 'unknown'),file.revision,file.contentHash].join(' · ') : t('absent')),
+          h('textarea',{name:'correction','aria-label':t('memory'),rows:5,defaultValue:file.body ?? '',
+            readOnly:!active || busy,required:true}),
+          active && h('button',{className:'dsg-btn',disabled:busy,type:'submit'},t('correctMemory')),
+          h('h3',null,t('audit')),file.audit.map(a => h('p',{key:a.seq},
+            [a.timestamp,t(a.role),t(a.phase),a.revision].join(' · ')))))
+      }
       function GroupPanel() {
         const view = useView()
         const [selected, select] = useState(null)
@@ -308,6 +353,35 @@ window.__ModuleLoader__.load({
             view.sessions && group.state !== 'pending_rebind' && action('deleteAdmin'),
             action('delete'))
         }
+        function workflows() {
+          const {attempts,batches} = detail
+          const active = group.state === 'active'
+          const retry = a => active && ['failed','unknown'].includes(a.status) &&
+            !attempts.some(b => b.retryOf === a.deliveryId) && button(t('retry'),async () => {
+              const {deliveryId} = a
+              try {
+                const {requestId} = await port.ownerCommand({type:'prepareRetry',groupId,deliveryId})
+                if (read() === view) ask({type:'retry',view,groupId,deliveryId,requestId})
+              } catch { report('error') }
+            })
+          return h('section',{className:'dsg-stack',style:{overflowWrap:'anywhere'}},
+            batches.map(({batchId,tasks}) => h('div',{key:batchId},
+              h('h3',null,t('progress')+' · '+batchId),
+              tasks.map(task => {
+                const a = attempts.find(a => a.deliveryId === task.deliveryId)
+                return h('div',{key:task.taskId},line(h('span',null,a.sessionId),h('strong',null,t(task.status)),
+                  task.status === 'queued' && button(t('cancelTask'),() => command('cancelTask',
+                    {groupId,batchId,taskId:task.taskId,deliveryId:task.deliveryId})),retry(a)),
+                  h('small',null,task.taskId+' · '+task.deliveryId))
+              }))),
+            attempts.length > 0 && h('details',null,h('summary',null,t('attempts')),
+              attempts.map(a => h('div',{key:a.deliveryId},
+                line(a.deliveryId,t(a.status),!a.taskId && retry(a)),
+                a.retryOf && h('small',null,t('retryOf')+' · '+a.retryOf),
+                a.reads.map(r => h('p',{key:r.kind},[t('reads'),t(r.kind==='group'?'groupMemory':'member'),
+                  r.revision ?? t('absent'),r.contentHash].filter(Boolean).join(' · ')))))),
+            h(Memory,{groupId,detail,active,key:JSON.stringify([groupId,view.revisions[groupId],detail.members])}))
+        }
         function room() {
           if (!group) return note('empty')
           if (group.state === 'deleted') return line(note(group.cleanup),view.sessions && group.cleanup === 'pending' && action('cleanup'))
@@ -335,6 +409,7 @@ window.__ModuleLoader__.load({
                 h('option',{key:m.sessionId,value:m.sessionId},t('private')+' · '+m.name+' · '+m.sessionId))),
             h('textarea',{ name:'body',required:true,'aria-label':t('message'),placeholder:t('message') }),
             h('button',{type:'submit',className:'dsg-btn'},t(view.sessions?'submit':'send'))) : note('readOnly'),
+            detail.attempts && workflows(),
             button(t('members'),() => toggle(!expanded),{className:'dsg-btn dsg-toggle','aria-expanded':expanded}))
         }
         return h('main',{className:'dsg-panel'},
@@ -353,9 +428,10 @@ window.__ModuleLoader__.load({
               pending?.view === view && pending.groupId === groupId && h(Dialog,{
                 title:t(pending.type)+(groupId?' · '+groupId:''), cancel:() => ask(null),
                 confirm:() => { ask(null); command(pending.type,pending.type === 'create' ? {workspaceId:pending.value}
+                  : pending.type === 'retry' ? {groupId,deliveryId:pending.deliveryId,requestId:pending.requestId,sideEffectsAcknowledged:true}
                   : pending.type === 'add' ? {groupId,sessionId:pending.value} : {groupId,...(view.sessions && {confirmed:true})}) }
               },pending.choices ? h('select',{value:pending.value,onChange:e => ask({...pending,value:e.target.value})},
-                pending.choices.map(c => h('option',{key:c.id,value:c.id},c.label))) : note(pending.type+'Note'))))
+                pending.choices.map(c => h('option',{key:c.id,value:c.id},c.label))) : pending.type === 'retry' ? h('div',null,pending.deliveryId,note('retryNote')) : note(pending.type+'Note'))))
       }
 
       ctx.effect(() => {

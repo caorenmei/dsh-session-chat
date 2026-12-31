@@ -1,0 +1,342 @@
+v25.9.0
+npm.cmd run build
+
+> @dsh-groups/plugin@0.4.0 build
+> node scripts/build.mjs
+
+Host and Web entries validated (source build)
+exit 0
+npm.cmd test
+
+> @dsh-groups/plugin@0.4.0 test
+> node --test tests/bootstrap/bootstrap.test.mjs
+
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+✔ private package, entry points, files and one Host patch stay aligned (2.8655ms)
+✔ scripts run this suite and validate both production entries (0.2771ms)
+✔ Host import exposes the production injection contract without globals (39.807ms)
+✔ assembly awaits setup, resolves only standard on demand and releases resources (1.4001ms)
+✔ unloading during startup prevents late readiness and further registration (0.2722ms)
+✔ failed initializer cancels startup before Cordis disposes the context (0.3224ms)
+✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (1.8826ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157.3803
+exit 0
+npm.cmd run check
+
+> @dsh-groups/plugin@0.4.0 check
+> node scripts/build.mjs && node --test tests/bootstrap/bootstrap.test.mjs
+
+Host and Web entries validated (source build)
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+@dsh-groups/plugin host disposed
+✔ private package, entry points, files and one Host patch stay aligned (2.8842ms)
+✔ scripts run this suite and validate both production entries (0.2885ms)
+✔ Host import exposes the production injection contract without globals (40.8004ms)
+✔ assembly awaits setup, resolves only standard on demand and releases resources (1.4768ms)
+✔ unloading during startup prevents late readiness and further registration (0.2473ms)
+✔ failed initializer cancels startup before Cordis disposes the context (0.3224ms)
+✔ lazy Web factory installs only a scoped diagnostic, leaving slots and globals untouched (1.9223ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157.449
+exit 0
+node --test tests/integration/*.test.js tests/client/ui.test.mjs tests/e2e/*.test.js
+✔ contract projections and complete DSH slot lifecycle (3.9299ms)
+✔ owner commands, admin protection, scoped public room and rejection (5.7308ms)
+✔ paused, rebind, delete confirmation and inaccessible groups (8.3711ms)
+✔ loading, error, localized empty and narrow disclosure (2.9441ms)
+✔ Host newest canonical ordinary member only, no local fallback (3.0758ms)
+✔ lit multi-group confirmation, cancel, selection, view-only navigation (2.0353ms)
+✔ unlit multi-group confirmation, cancel, selection, view-only navigation (2.0412ms)
+✔ unknown multi-group confirmation, cancel, selection, view-only navigation (1.5959ms)
+✔ invalidation blocks old callbacks and removes stale content (1.84ms)
+✔ caller pane, admin, pending, negative identities, no roster or owner data (1.5737ms)
+✔ verified admin lights discovery but never supplies an ordinary default (1.4941ms)
+✔ explicitly invalid confirmations, missing mappings and stale destructive actions (1.5259ms)
+✔ unverified and conflict reasons, completed cleanup and management access (2.8486ms)
+Groups pending wake UNAVAILABLE
+✔ rejoin after cold hint, first grant = false (1097.8221ms)
+✔ rejoin after cold hint, first grant = true (1055.5737ms)
+✔ shared busy session / pause (855.1902ms)
+✔ shared busy session / delete (766.1702ms)
+✔ shared busy session / grant (810.9424ms)
+✔ shared busy session / ambiguous (712.7265ms)
+✔ offline baseline public, private, pause, rebind and cold recovery (1066.0797ms)
+✔ messaging cold FIFO quota 2, lost ACK false (726.4707ms)
+✔ messaging cold FIFO quota 3, lost ACK false (778.2076ms)
+✔ messaging cold FIFO quota 2, lost ACK true (621.427ms)
+✔ messaging cold FIFO quota 3, lost ACK true (746.4575ms)
+✔ messaging cold backlog advances even when this pass exhausts the head (496.3639ms)
+✔ messaging rate wait preserves FIFO, failed successor reservation rolls back (539.4877ms)
+✔ dispatch cold FIFO quota 2, lost ACK false (560.1924ms)
+✔ dispatch cold FIFO quota 3, lost ACK false (668.6181ms)
+✔ dispatch cold FIFO quota 2, lost ACK true (553.9521ms)
+✔ dispatch cold FIFO quota 3, lost ACK true (654.5158ms)
+✔ dispatch cold backlog advances even when this pass exhausts the head (383.6251ms)
+✔ dispatch rate wait preserves FIFO, failed successor reservation rolls back (434.1712ms)
+✔ mixed FIFO advances from spent messages to task and spent task to message (586.1647ms)
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups pending wake UNKNOWN_HANDOFF
+✔ default uses current exact ordinary candidates and rejects mixed states (1.6801ms)
+✔ HTTP ownership is authenticated before parsing input (1.0406ms)
+✔ private command, protected lookup, forged input, removal, suspended queues and ambiguous handoff (919.3685ms)
+✔ queue transport sends closed hints only and requires positive receipt (0.791ms)
+✔ planner requires explicit bounds and lossless bounded JSON, aborts slow adapter (51.9421ms)
+✔ native turn and grant required, atomic rejection, idempotent batch, partial progress and warned retry (1177.0211ms)
+✔ agent slots, owner CAS and audit, suspension, rejoin and rebind continuity (1251.9707ms)
+✔ local scope checks exact target sandbox, cwd and hard links before publishing (8.9778ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7989.7609
+exit 0
+node --test tests/host/access tests/host/identity tests/host/store tests/host/runtime tests/host/lifecycle tests/host/memory tests/host/messaging tests/host/dispatch tests/host/dispatch/recovery.test.js tests/host/tools
+✔ matrix covers all operations for owner, admin, member, file-only and unknown (13.5348ms)
+✔ owner cannot remove admin, delete another session or repeat completed cleanup (0.2885ms)
+✔ cross-session memory, leave, forged actors and mismatched caller location fail (1.1113ms)
+✔ private endpoints only, no reply to session private, no visibility conversion (0.6572ms)
+✔ paused and pending only permit retained reads and outstanding grant recovery/results (1.2712ms)
+✔ delivery and grant must match current generation and stored references (0.4525ms)
+✔ fresh authorization inside write fence, sync check before mutation and no reusable decision (0.7738ms)
+✔ reauthorize target sessions and deny switched transaction actors (0.3567ms)
+✔ M2.2 synchronous callback sees concurrent state and rolls back failed writes (76.3401ms)
+✔ public dispatch requires a stored trigger for this admin, private reply pins original binding (1.5306ms)
+✔ missing targets, extra fields and unverified membership cannot grant (0.3894ms)
+✔ private trigger, concurrent duplicate, exact replay, shared keys and durable receipt (581.6603ms)
+✔ whole plan rejected on bad target, duplicate, bounds, configuration, or planner failure (666.0939ms)
+✔ staged store fault rolls back budget, batch, tasks, receipts and notifications (548.978ms)
+✔ nonadmin, forged inputs, missing authority and trigger substitution cannot plan (597.615ms)
+✔ budget absence or exhaustion cannot publish even one item (521.0204ms)
+✔ independent outcomes, queued cancellation, warning, linked retry and restart (974.2118ms)
+✔ paused preserves queue and results, blocks new planning, retry and wakes (739.6569ms)
+✔ pending_rebind preserves queue and results, blocks new planning, retry and wakes (879.4763ms)
+✔ revocation and rejoin cannot recover the old recipient generation (1248.701ms)
+✔ multi-hop public trigger, mixed FIFO, unrelated chain and repeated message attempts (1049.0642ms)
+✔ changed task, ghost, unexpected delivery, wrong binding or chain block reuse (983.7713ms)
+✔ retry keeps immutable memory, charges once, cannot exceed chain delivery limit (694.7081ms)
+✔ unknown binding, missing root and repeated generated IDs leave no partial publication (529.4602ms)
+✔ cancel and claim serialize, owner alone can cancel the queued retry (632.8133ms)
+✔ receipt resolves a lost response after trigger completion, new work needs an outstanding grant (575.7663ms)
+✔ spent messages yield to a task and spent siblings yield to a new message (811.0075ms)
+✔ M6.1 cold notified hint needs a fresh transport ID, never another grant (771.7177ms)
+✔ explicit provisioning, independent Ed25519 verification, restart and external pin (37.2637ms)
+✔ missing, damaged and replaced keys never regenerate or grant, restoration retries (42.9473ms)
+✔ strict wire format, domain and signature mutations (31.9347ms)
+✔ native aliases converge and a replacement at the same path changes identity (15.0091ms)
+✔ runtime-only caller, minimal identity, same cwd discovery and multiple groups (38.6775ms)
+✔ wrong host with identical directory, case, copy, unowned and unresolved never grant (28.1087ms)
+✔ Host record loss, file changes and outages invalidate immediately without repairs (63.9958ms)
+✔ valid signatures cannot override independent Host claims (35.2058ms)
+✔ live pause causes, member archive, confirmed admin absence and pending rebind (44.1461ms)
+✔ fresh rejoin generation rejects delayed removal, isolated replay and whole backup (51.6813ms)
+✔ create guard, interruption, external edit during CAS and partial publication (19.1052ms)
+✔ Host commit refusal and terminal tombstone both block use (26.1652ms)
+✔ DSH resolver refuses unconfirmed hosts, stale handles, unknown ownership and false absence (23.8132ms)
+✔ mid-read edit, session move, Host revision race and disposal withhold results (30.4521ms)
+✔ one writer wins a generation and disposal during publication cannot accept (29.2441ms)
+✔ close before start permanently rejects startup (57.7617ms)
+✔ close during resume drains a late handle and rejects the shared barrier (197.026ms)
+✔ close after resume but before fence exit prevents readiness (181.9984ms)
+✔ ready instance stays closed across disposal failure and retry (171.8961ms)
+✔ owner-only create, closed inputs, mode, correlation, CAS and restart (183.8125ms)
+✔ independent pause causes, ignored late events and no archive deletion (411.1602ms)
+✔ permanent delete fails closed on refused (212.687ms)
+✔ permanent delete fails closed on unchanged (230.2754ms)
+✔ permanent delete fails closed on foreign (222.5025ms)
+✔ missing alone, contradictory header, live agent and invalid file cannot prove absence (450.1499ms)
+✔ startup distinguishes unknown from permanent absence and reconciles archive (289.803ms)
+✔ rebind only at original location, publication compensation, exactly one winner (1297.8182ms)
+✔ journal recovers interrupted publication across SQLite reopen (651.9523ms)
+✔ external generation invalidated before commit rolls binding back (495.3388ms)
+✔ signed termination precedes release and cleanup, retries survive reopen (525.5144ms)
+✔ member archive and deletion affect only exact generation (759.5455ms)
+✔ command matrix including terminal rejection in new (50.1242ms)
+✔ command matrix including terminal rejection in active (363.2285ms)
+✔ command matrix including terminal rejection in paused (492.843ms)
+✔ command matrix including terminal rejection in pending_rebind (449.4541ms)
+✔ command matrix including terminal rejection in deleted (401.4291ms)
+✔ work policy for every state and operation (0.2578ms)
+✔ real access, exact grant recovery and result through pause and pending (1009.4455ms)
+✔ remove_member wins before claim and leaves queued work intact (433.8157ms)
+✔ delete_admin_session wins before claim and leaves queued work intact (362.5001ms)
+✔ delete_group wins rebind vs termination at one generation (261.8593ms)
+✔ rebind wins rebind vs termination at one generation (307.501ms)
+✔ every returned permanent deletion is reconciled for the exact binding (360.7205ms)
+✔ restart reconciles member loss and foreign admin restore refuses startup (354.2354ms)
+✔ late SQLite generation change defeats final CAS (236.5935ms)
+✔ targeted owner work requires current signed recipient and valid outer fence (325.0879ms)
+✔ claim before removal preserves history while further access is denied (410.2166ms)
+✔ unarchive alone cannot clear an owner pause (267.5794ms)
+✔ conflicting file blocks cleanup and stale signed files cannot restore a deleted group (367.963ms)
+✔ canonical admin and remote self writes, explicit audited owner corrections (803.8905ms)
+✔ rejects impersonation, extra fields, outsider, stale lifecycle and invalid identity (403.7831ms)
+✔ absent, empty, BOM and CRLF, fatal UTF-8, nonblank contract and byte bound (617.0419ms)
+✔ one CAS winner, durable revision, external edits and conditional replacement race (769.3933ms)
+✔ scope rejects unreadable, sandbox denial and hard-linked targets without fallback (579.1683ms)
+✔ pending from active preserves read-only memory until rebind (1161.0938ms)
+✔ pending from paused preserves read-only memory until rebind (1350.7851ms)
+✔ revocation retains bytes, rejoin requires explicit correction for old file (941.0256ms)
+✔ terminal cleanup CAS failure, restart, retry, exact replay and no resurrection (698.0928ms)
+✔ verified absence completes deletion directly (455.5268ms)
+✔ scope is pinned to target session and profile even for owner corrections (526.8381ms)
+✔ loss of fence after publication leaves intent and no false success or overwrite (458.2569ms)
+✔ owner routing, public projection and untrusted input (600.5657ms)
+✔ private endpoints, human thread only and zero fan-out reply (673.2679ms)
+✔ public explicit multi-hop and durable concurrent replay (596.069ms)
+✔ hint-only handoff, concurrent claim, first terminal and unknown (641.5457ms)
+✔ paused retains grant and queue without new activity (667.1324ms)
+✔ pending_rebind retains grant and queue without new activity (776.8667ms)
+✔ removal serialized with claim, removal first = true (792.0515ms)
+✔ removal serialized with claim, removal first = false (775.0281ms)
+✔ late SQLite callback failure rolls back receipt, counters, fan-out and hints (512.845ms)
+✔ no defaults and policy drift cannot create work or prevent existing recovery (583.7792ms)
+✔ atomic budget boundary {"hops":1} (553.0758ms)
+✔ atomic budget boundary {"deliveries":2} (545.7814ms)
+✔ atomic budget boundary {"quota":5} (563.244ms)
+✔ atomic budget boundary {"rate":1} (552.7645ms)
+✔ no preemption, fresh grant IDs, no charge on failure or recovery (556.774ms)
+✔ memory read versions match actual M3.3 observations and cannot be replaced (585.4243ms)
+✔ a wrong target context or missing binding file rejects every recipient (418.7555ms)
+✔ missing immutable ancestry blocks all effects including recovery (499.5124ms)
+✔ clock rollover during authorization and exhausted notification quota fail closed (522.4301ms)
+✔ dispatch lookup requires original exact admin route including direct private (524.3582ms)
+✔ stored request comparison spans operations and preserves optional fields (430.5379ms)
+✔ revocation denies even terminal replay and prior private reply receipts (614.1283ms)
+✔ a lost transport response spends one attempt and never resends content (330.7418ms)
+✔ overdrawn stored counter cannot be reset by window rollover or a reply (319.2367ms)
+✔ worker restart recovers the same grant and terminal response without new authority (367.6879ms)
+✔ spent public delivery yields after restart, failed handoff = false (482.2874ms)
+✔ spent public delivery yields after restart, failed handoff = true (442.7206ms)
+✔ reply spends last quota before wake, direct advancement waits through pause (445.2086ms)
+✔ rate waits preserve FIFO at exact claim price and full hop and delivery caps (398.4734ms)
+✔ private reply generation must match original inbox on read and replay after reopen (609.4ms)
+✔ unverified prior policy and a failed successor insert cannot retire a head (370.7278ms)
+✔ one startup plan, duplicates collapse, no ready or delete until final resume (3.7926ms)
+✔ conflicting groups or sessions and unsupported presets rejected before acquisition (0.3451ms)
+✔ close before start or before the first restore turn prevents all inspection (0.5396ms)
+✔ close at acquisition live check (sync) cancels shared startup before ready (0.5946ms)
+✔ close at final live check (sync) cancels shared startup before ready (0.3255ms)
+✔ close at acquisition live check (microtask) cancels shared startup before ready (0.3232ms)
+✔ close at final live check (microtask) cancels shared startup before ready (0.207ms)
+✔ close during header confirmation stops recovery before resume (0.3594ms)
+✔ close during failed restore rollback preserves both failure and cancellation (0.3903ms)
+✔ close during resume drains late handle, blocks startup and deletion (0.6054ms)
+✔ foreign live blocks restore, rollback releases successful IDs on both sides (0.6883ms)
+✔ resume exception surfaces, cleanup failure retained and retried on unload (0.6817ms)
+✔ foreign replacement even with same id blocks delete and survives cleanup (0.5541ms)
+✔ foreign load during disposal blocks permanent delete (0.3259ms)
+✔ missing is an observation, never delete a later occupant or unmatched pair (0.332ms)
+✔ unknown read or disappearing handle never proves absence (0.2631ms)
+✔ failed dispose retains handle and never invokes delete (0.2987ms)
+✔ failed delete leaves released record, explicit cold retry serialized exactly once (0.4882ms)
+✔ wrong ids, surviving header and lost response cannot claim success (0.4539ms)
+✔ close interrupts queued and pre-delete work (0.2959ms)
+✔ creation rejects existing sessions, failed registration rolls back, release preserves session (0.6971ms)
+✔ retiring deleted pair allows only a fresh id for the same group (0.328ms)
+✔ close while creating disposes late handle without publishing an admin (0.1843ms)
+✔ DSH adapter requires exact missing error, standard header and rechecks live after preset resolution (0.5878ms)
+✔ runtime and SQLite (1.2309ms)
+ℹ Node v25.9.0, Electron -, SQLite 3.51.3
+✔ FIFO read-modify-write, drain close, reopen, audit cursor and record isolation (981.5685ms)
+✔ rollback on validation, swallowed constraint and async callbacks, revoke tx (52.8196ms)
+✔ unique sender/request across operations and unique committed object, original retained (72.5857ms)
+✔ exclusive ownership survives contention and releases on close (243.0999ms)
+✔ append-only audit and immutable receipts enforced by SQLite (74.7211ms)
+✔ v1 verified backup, atomic upgrade once (216.5469ms)
+✔ v1 verified backup, failed upgrade preserves v1 (224.8744ms)
+✔ refuse future versions, inconsistent markers, schema drift and corrupt files (462.3677ms)
+✔ damaged synced journal record fails before playback (232.7763ms)
+✔ hard exit commit (198.2906ms)
+ℹ exit=1 signal=null bytes=32768->32768 journal=12824
+✔ hard exit abort (173.976ms)
+ℹ exit=1 signal=null bytes=32768->32768 journal=8720
+✔ hard exit spill (216.7811ms)
+ℹ exit=1 signal=null bytes=32768->8839168 journal=17920
+✔ registered definition projects only own associations and never writes (2.9339ms)
+✔ forged input rejected before lookup, missing, owner or mismatched runtime unavailable (0.6873ms)
+✔ unrelated and missing IDs are identical, discovery failures and malformed answers fail closed (1.2856ms)
+✔ switching callers during evaluation discards the response (0.3063ms)
+✔ real M2.3 signed fixture, overlays, revocation, tombstone and unrelated folder (66.7899ms)
+✔ location resolution failure after caller identification remains unverified (0.2429ms)
+ℹ tests 163
+ℹ suites 0
+ℹ pass 163
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17159.9787
+exit 0
+node --test tests/review/G4-independent.mjs tests/review/G4-probes.mjs tests/review/G4-rereview-probes.mjs tests/review/G5-e2e-probes.mjs
+messaging {"b":"i7","fresh":"i15","oldClaim":{"ok":false,"code":"BUDGET_EXCEEDED"},"wake":{"ok":true,"value":{"notified":true,"attempts":1}},"claim":{"ok":true,"value":{"claimId":"i18","access":"first","work":{"message":{"groupId":"g","messageId":"i13","sender":{"kind":"owner"},"requestId":"new","chainId":"i14","scope":{"visibility":"private","recipient":{"kind":"session","sessionId":"b"}},"body":"hello"}}}},"rows":[["i15","claimed"],["i6","succeeded"],["i7","cancelled"]],"quota":[{"limit":5,"used":3},{"limit":5,"used":4}],"hints":[{"deliveryId":"i6","hint":"claim"},{"deliveryId":"i7","hint":"claim"},{"deliveryId":"i15","hint":"claim"}]}
+dispatch {"b":"i7","fresh":"i17","oldClaim":{"ok":false,"code":"BUDGET_EXCEEDED"},"wake":{"ok":true,"value":{"notified":true,"attempts":1}},"claim":{"ok":true,"value":{"claimId":"i21","access":"first","work":{"message":{"groupId":"g","messageId":"i15","sender":{"kind":"owner"},"requestId":"new","chainId":"i16","scope":{"visibility":"private","recipient":{"kind":"session","sessionId":"b"}},"body":"hello"}}}},"rows":[["i17","claimed"],["i6","succeeded"],["i7","cancelled"]],"quota":[{"limit":5,"used":3},{"limit":5,"used":4}],"hints":[{"deliveryId":"i6","hint":"claim"},{"deliveryId":"i7","hint":"claim"},{"deliveryId":"i17","hint":"claim"}]}
+✔ messaging fresh private message after shared public quota runs low (719.09ms)
+✔ dispatch fresh private message after shared public quota runs low (733.1389ms)
+✔ dispatch from retried admin message survives completion without a second plan (721.8066ms)
+M4.1 old then fresh wake/claim [ 'BUDGET_EXCEEDED', 'BUDGET_EXCEEDED', true, true ] pending [] quotas [ { limit: 5, used: 3 }, { limit: 5, used: 5 } ]
+M4.1 after single field fault { parent: 'FORBIDDEN', replyBody: undefined, receipt: false }
+M4.2 old then fresh wake/claim [ 'BUDGET_EXCEEDED', 'BUDGET_EXCEEDED', true, true ] pending [] quotas [ { limit: 5, used: 3 }, { limit: 5, used: 5 } ]
+M4.2 after single field fault { parent: 'FORBIDDEN', replyBody: undefined, receipt: false }
+✔ M4.1 private isolation, routing, race and pending recovery (823.1407ms)
+✔ M4.1 exhausted message must not permanently strand a fresh human chain (684.4279ms)
+✔ M4.1 contradictory private author generation must deny history and receipt (845.4322ms)
+✔ M4.2 private isolation, routing, race and pending recovery (769.3339ms)
+✔ M4.2 exhausted message must not permanently strand a fresh human chain (526.795ms)
+✔ M4.2 contradictory private author generation must deny history and receipt (511.4631ms)
+✔ M4.2 invalid last target, competing plans, late retry rollback and terminal isolation (741.5246ms)
+✔ M4.2 missing sibling task blocks recovery, result, replay and publication (378.3338ms)
+✔ messaging ambiguous twice, lone head, unknown identity, FIFO and durable retirement (772.4935ms)
+✔ messaging private history across rejoin, two records disagree with original inbox (952.8328ms)
+✔ dispatch ambiguous twice, lone head, unknown identity, FIFO and durable retirement (738.1868ms)
+✔ dispatch private history across rejoin, two records disagree with original inbox (811.0678ms)
+✔ dispatch spent task retry yields without rewriting unknown or creating a successor (585.7215ms)
+quota old claim BUDGET_EXCEEDED
+quota send drain { accepted: 1, skipped: 0, failures: [] } explicit drain { accepted: 0, skipped: 0, failures: [ 'BUDGET_EXCEEDED' ] } transport calls 2 inbox [ [ 'i11', 'queued' ], [ 'i6', 'cancelled' ] ]
+quota direct guarded wake of successor { ok: false, code: 'FORBIDDEN' }
+rejoin old claim FORBIDDEN
+rejoin send drain { accepted: 1, skipped: 1, failures: [] } explicit drain { accepted: 1, skipped: 1, failures: [] } transport calls 3 inbox [ [ 'i13', 'queued' ], [ 'i6', 'queued' ] ]
+rejoin direct guarded wake of successor { ok: false, code: 'FORBIDDEN' }
+claimed-rejoin old claim FORBIDDEN
+claimed-rejoin send drain { accepted: 1, skipped: 1, failures: [] } explicit drain { accepted: 1, skipped: 1, failures: [] } transport calls 3 inbox [ [ 'i15', 'queued' ], [ 'i6', 'claimed' ] ]
+claimed-rejoin direct guarded wake of successor { ok: false, code: 'FORBIDDEN' }
+recovery { accepted: 0, skipped: 0, failures: [ 'BUDGET_EXCEEDED' ] }
+reprice old claim undefined
+reprice send drain { accepted: 0, skipped: 2, failures: [] } explicit drain { accepted: 0, skipped: 2, failures: [] } transport calls 1 inbox [ [ 'i13', 'queued' ], [ 'i6', 'claimed' ] ]
+reprice direct guarded wake of successor { ok: false, code: 'CLAIM_DENIED' }
+✔ quota (645.2492ms)
+✔ rejoin (962.0653ms)
+✔ claimed-rejoin (925.7499ms)
+✔ reprice (542.6041ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5474.6835
+exit 0

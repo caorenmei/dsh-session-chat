@@ -39,7 +39,12 @@ export async function browser({ url, home, evidence, env, log, stage }) {
   }
   async function capture(label) {
     if (stage === 'restart') label = 'restart-' + label
-    const dom = await evaluate(`({text:document.body.innerText.slice(0,1500),
+    if (stage === 'e3') await evaluate(`(() => {
+      const node = '${label}' === 'retried' ? document.querySelector('.dsg-panel details[open] p')
+        : document.querySelector('[name=correction]') ?? document.querySelector('.dsg-panel article h3')
+      node?.scrollIntoView({block:'center'})
+    })()`)
+    const dom = await evaluate(`({text:document.body.innerText.slice(0,5000),memory:document.querySelector('[name=correction]')?.value,
       buttons:[...document.querySelectorAll('button')].filter(b=>b.offsetWidth).map(b=>b.innerText),
       path:location.pathname, ready:document.readyState})`)
     log({ label, dom })

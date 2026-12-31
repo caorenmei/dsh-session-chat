@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { join,resolve } from 'node:path'
 import { is } from '../../packages/contracts/index.js'
 
-const dir = resolve(import.meta.dirname,'../../evidence/v04/M6.1')
+const dir = resolve(import.meta.dirname,'../../evidence/v04/M6.1',process.argv.includes('--e3-baseline')?'e3':'')
 const lines = name => readFileSync(join(dir,name+'.ndjson'),'utf8').trim().split('\n').map(x => JSON.parse(x))
 const seed = lines('seed'), restart = lines('restart')
 const dom = label => [...seed,...restart].find(r => r.label === label).dom.text

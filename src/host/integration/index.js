@@ -1,3 +1,4 @@
+import { planning, retryWarnings, turnReader } from './workflows.js'
 import { randomUUID } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, realpathSync } from 'node:fs'
 import { isAbsolute, join, relative, resolve, sep } from 'node:path'
@@ -102,14 +103,18 @@ export async function initialize(ctx,bootstrap) {
       return is('EffectiveMember',identity) ? lifecycle.identity.query(exec,id) : identity
     }
     const memory = createMemory({...ports,lifecycle})
+    const turn = turnReader(ctx,store,ports.sessionCaller)
+    const warnings = retryWarnings(owner)
     const api = createDispatch({...ports,lifecycle,policy:config.policy,id:randomUUID,now:Date.now,
+      ...planning(config.planner,() => ctx.get('groupPlanner'),signal),
+      trigger:turn, warningShown:warnings.warningShown,
       transport:transport(ctx,signal)})
     function run(task) {
       const result = tail.then(() => { signal.throwIfAborted(); return task() })
       tail = result.catch(() => {})
       return result
     }
-    const service = { run, ports, owner, memory, lifecycle, store, api }
+    const service = { turn, warnings, run, ports, owner, memory, lifecycle, store, api }
     register(ctx,defineTool,service,sessions)
     await run(async () => {
       const {failures} = await drain(service,true)

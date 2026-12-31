@@ -1,3 +1,4 @@
+import { agentMemory } from './workflows.js'
 import { currentBinding } from '../lifecycle/work.js'
 import { is, tools } from '../../../packages/contracts/index.js'
 import { registerSelfCheck } from '../tools/index.js'
@@ -117,7 +118,29 @@ export function register(ctx, defineTool, service, sessions) {
     execute:(args,exec) => run(() => options.execute(args,exec))
   }), sessions)
   const string = description => ({type:'string',description})
+  const slot = {groupId:string('Associated group'),kind:string('group or member (your own file)')}
+  for (const write of [false,true]) {
+    registry.register(defineTool({
+      name:write?'group_memory_write':'group_memory_read', host:'independent',
+      description:write?'Update own member memory or, as administrator, group memory. Read first.'
+        :'Read group or own member memory. Claim the hinted delivery first.',
+      parameters:write?{...slot,expectedRevision:string('Read revision, empty string for absent file'),
+        body:string('New explicit memory text')}:slot,
+      output:{schema:{type:'string'},render:(_,text) => [{type:'text',text}]},
+      async execute(args,exec) {
+        try {
+          return await run(async () => {
+            const actor = await sessions.caller(exec)
+            check(actor?.kind === 'session')
+            const value = await agentMemory(service,actor,exec,args,write)
+            return JSON.stringify({ok:true,value})
+          })
+        } catch { return JSON.stringify({ok:false,code:'FORBIDDEN'}) }
+      }
+    }))
+  }
   const definitions = {
+    dispatch:{ groupId:string('Group'), requestId:string('Stable request ID'), instruction:string('Work to decompose') },
     claim: { deliveryId:string('Delivery ID from the claim hint') },
     result: { claimId:string('Original grant'), status:string('succeeded, failed or unknown'), detail:string('Optional detail') },
     reply: { groupId:string('Group'), requestId:string('Stable request ID'), parentMessageId:string('Parent message'),
@@ -128,7 +151,8 @@ export function register(ctx, defineTool, service, sessions) {
     const [input,output] = tools[name]
     registry.register(defineTool({
       name, host:'independent', parameters,
-      description:method === 'claim' ? 'Claim a delivery. Never execute a recovered claim again.'
+      description:method === 'dispatch' ? 'Administrator only. Dispatch from the current claimed message before submitting its result.'
+        : method === 'claim' ? 'Claim a delivery. Never execute a recovered claim again.'
         : method === 'result' ? 'Record the terminal status of your claim.' : 'Reply to a group message.',
       output:{schema:{type:'string'},render:(_,text) => [{type:'text',text}]},
       async execute(args,exec) {
@@ -138,7 +162,8 @@ export function register(ctx, defineTool, service, sessions) {
           return await run(async () => {
             const actor = await sessions.caller(exec)
             if (!actor?.sessionId) return deny
-            const id = method === 'reply' ? args.groupId : await store.transaction(tx => {
+            const scoped = method === 'reply' || method === 'dispatch'
+            const id = scoped ? args.groupId : await store.transaction(tx => {
               const delivery = args.deliveryId ?? tx.get('messaging.grantIds',args.claimId)
               const item = delivery && tx.get('messaging.inbox',delivery)
               if (item?.recipient.sessionId === actor.sessionId) return item.groupId
@@ -147,9 +172,10 @@ export function register(ctx, defineTool, service, sessions) {
             if (method === 'claim' && !await canClaim(service,actor.sessionId,args.deliveryId)) return deny
             const row = await lifecycle.snapshot(id)
             if (!row) return deny
-            const result = method === 'reply' ? await api.reply(exec,row.revision,args)
+            const result = scoped ? await api[method](exec,row.revision,args)
               : await api[method](exec,row.revision,id,args)
-            if (!result.ok || !is(output,result)) return deny
+            if (!is(output,result)) return deny
+            if (!result.ok) return method === 'dispatch' ? JSON.stringify(result) : deny
             if (method !== 'claim') await drain(service).catch(() => console.warn('Groups handoff unresolved'))
             return JSON.stringify(result)
           })

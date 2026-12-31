@@ -17,12 +17,35 @@ export async function apply(ctx) {
   const provider='m61-local',model='offline'
   const ids = JSON.parse(readFileSync(join(home,'fixture.json')))
   const c = ctx.sessionController
+  if (stage === 'e3') {
+    ctx.provide('groupPlanner',{plan(instruction) {
+      log('plan',{instruction})
+      const tasks = ['complete','fail once','hold'].map(instruction=>({sessionId:ids.member,instruction}))
+      if (instruction === 'invalid') tasks[1].sessionId = ids.nonmember
+      return JSON.stringify(tasks)
+    }})
+    const seen = new Set(Object.values(ids))
+    ctx.effect(() => {
+      const timer = setInterval(async () => {
+        for (const w of ctx.workspaceRegistry.list()) for (const sessionId of w.sessionIds) {
+          if (seen.has(sessionId)) continue
+          seen.add(sessionId)
+          try {
+            await c.selectModel({sessionId,provider,model})
+            log('selected',{sessionId})
+          } catch (e) { log('selection-failure',{error:e.message}) }
+        }
+      },150)
+      return () => clearInterval(timer)
+    })
+  }
+  let failedOnce = false
   class Local extends llm.LlmAdapter {
     async listModels() { return [await this.resolveModel(provider,model)] }
     async *stream(options) {
       let call
       if (llm.isAgentLoopRequest(options)) {
-        const {events} = await ctx.sessionQuery.readSession(ids.member)
+        const {events} = await ctx.sessionQuery.readSession(stage === 'e3' ? options.sessionId : ids.member)
         const start = events.findLastIndex(e => e.type === 'turn/start')
         const turn = events.slice(start)
         const hint = turn.find(e => e.type === 'user/message' && e.data.source?.rpcId)?.data
@@ -34,9 +57,43 @@ export async function apply(ctx) {
           yield {type:'finish',reason:{kind:'stop'}}
           return
         }
+        if (stage === 'e3' && options.sessionId === ids.member &&
+            events.filter(e => e.type === 'user/message' && e.data.source?.rpcId).length === 3) {
+          log('held-before-claim')
+          yield {type:'text-delta',index:0,text:'held for owner cancellation'}
+          yield {type:'finish',reason:{kind:'stop'}}
+          return
+        }
         if (hint && !results.length) call=['group_self_check',{}]
         if (hint && results.length===1) call=['group_claim',{deliveryId:JSON.parse(hint.content[0].text).deliveryId}]
-        if (hint && results.length===2) call=['group_result',{claimId:JSON.parse(results.at(-1).content[0].text).value.claimId,status:'succeeded'}]
+        if (stage === 'e3' && hint && results.length>=2) {
+          const values = results.map(m=>JSON.parse(m.content[0].text).value)
+          const {groupId,identity} = values[0][0]
+          const {claimId,work} = values[1]
+          const group = {groupId,kind:'group'}
+          const member = {groupId,kind:'member'}
+          const dispatch = instruction => ['group_dispatch',{groupId,requestId:instruction,instruction}]
+          const read = slot => ['group_memory_read',slot]
+          const write = (slot,body,revision) => ['group_memory_write',{...slot,body,expectedRevision:revision??''}]
+          const result = status => ['group_result',{claimId,status}]
+          if (work.message?.body === 'continue') {
+            call = [read(group),write(group,'new admin notes',values[2]?.revision),result('succeeded')][results.length-2]
+          } else if (work.message?.body === 'rejoined') {
+            call = [read(member),result('succeeded')][results.length-2]
+          } else if (identity.role === 'admin') {
+            call = [read(group),write(group,'admin notes',values[2]?.revision),
+              dispatch('invalid'),dispatch('split'),dispatch('split'),result('succeeded')][results.length-2]
+          } else if (work.instruction === 'complete') {
+            call = [read(group),read(member),write(group,'denied',values[2]?.revision),
+              write(member,'member notes',values[3]?.revision),dispatch('denied'),result('succeeded')][results.length-2]
+          } else if (work.instruction === 'fail once') {
+            if (results.length === 2) call = read(group)
+            if (results.length === 3) {
+              call = result(failedOnce?'succeeded':'failed')
+              failedOnce = true
+            }
+          }
+        } else if (hint && results.length===2) call=['group_result',{claimId:JSON.parse(results.at(-1).content[0].text).value.claimId,status:'succeeded'}]
       }
       if (call) yield {type:'tool-call-delta',index:0,id:randomUUID(),name:call[0],argumentsDelta:JSON.stringify(call[1])}
       else yield {type:'text-delta',index:0,text:'offline done'}
@@ -48,7 +105,7 @@ export async function apply(ctx) {
     if (options.provider!==provider) throw Error('external provider refused')
     return next()
   },{global:true})
-  if (stage==='seed') {
+  if (stage==='seed' || stage==='e3') {
     const workspace = await ctx.workspaceRegistry.create(join(home,'work'))
     for (const role of ['member','nonmember']) {
       const sessionId = ids[role]

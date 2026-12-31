@@ -46,11 +46,93 @@ export async function flow({capture,log,evaluate,wait,stage}) {
   async function add() {
     await button('添加成员')
     log({options:await evaluate("document.querySelector('dialog')?.innerText")})
-    await evaluate("const picker=document.querySelector('dialog select');picker.value=[...picker.options].find(o=>o.text.includes('M61 member')).value;picker.dispatchEvent(new Event('change',{bubbles:true}))")
+    await evaluate("(() => {const picker=document.querySelector('dialog select');picker.value=[...picker.options].find(o=>o.text.includes('M61 member')).value;picker.dispatchEvent(new Event('change',{bubbles:true}))})()")
     await confirm()
   }
   await add()
   await capture('members')
+  if (stage === 'e3') {
+    await evaluate(`(() => {
+      const target=document.querySelector('select[name=targetSession]')
+      target.value=[...target.options].find(o=>o.text.startsWith('@') && !o.text.includes('M61 member')).value
+      document.querySelector('textarea[name=body]').value='split the work'
+    })()`)
+    await button('发送')
+    async function until(text) {
+      for (let i=0;i<40;i++) {
+        if (await evaluate("document.querySelector('.dsg-panel').innerText.includes('"+text+"')")) return
+        await wait(500)
+      }
+      throw Error('missing state '+text)
+    }
+    await until('重新执行')
+    await wait(1800)
+    await capture('progress')
+    await button('取消任务')
+    await click('.dsg-panel summary','记忆')
+    await button('读取记忆')
+    async function correct(body) {
+      await evaluate("document.querySelector('[name=correction]').value='"+body+"'")
+      await button('保存纠错')
+    }
+    await correct('owner notes')
+    await capture('audit')
+    await button('重新执行')
+    await capture('warning')
+    await confirm()
+    await wait(5500)
+    await click('.dsg-panel summary','投递记录')
+    await capture('retried')
+    log({work:await evaluate(`(async () => {
+      const response = await fetch('/dsh-groups/v04',{method:'POST',
+        headers:{'Content-Type':'application/json'},body:'null'})
+      const {attempts,batches} = (await response.json()).rooms[0]
+      return {attempts,batches}
+    })()`)})
+    await evaluate(`(() => {
+      const target=document.querySelector('select[aria-label=记忆]')
+      target.value=[...target.options].find(o=>o.text.includes('M61 member')).value
+      target.dispatchEvent(new Event('change',{bubbles:true}))
+    })()`)
+    await button('读取记忆')
+    await capture('member-memory')
+    await correct('owner member notes')
+    await capture('member-correction')
+    async function readGroup() {
+      await evaluate("document.querySelector('.dsg-panel details:last-child').open=true")
+      await button('读取记忆')
+    }
+    await button('暂停')
+    await readGroup()
+    await capture('paused')
+    await button('恢复')
+    await button('永久删除管理员会话')
+    await confirm()
+    await readGroup()
+    await capture('pending')
+    await button('新建并绑定管理员')
+    await confirm()
+    await readGroup()
+    await capture('rebound')
+    await evaluate(`(() => {
+      const target=document.querySelector('select[name=targetSession]')
+      target.value=[...target.options].find(o=>o.text.startsWith('@') && !o.text.includes('M61 member')).value
+      document.querySelector('textarea[name=body]').value='continue'
+    })()`)
+    await button('发送')
+    await wait(4400)
+    await readGroup()
+    await capture('continued')
+    await button('移除')
+    await add()
+    await post('@','rejoined')
+    await wait(2000)
+    await capture('rejoined')
+    await button('删除群组')
+    await confirm()
+    await capture('deleted')
+    return
+  }
   await click('.dsg-panel button[data-icon=unlit]')
   await capture('switch')
   await click('.dsg-dialog button','取消')

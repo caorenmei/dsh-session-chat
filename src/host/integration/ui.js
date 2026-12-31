@@ -11,6 +11,48 @@ export function selectDefault(groupId,canonical,candidates) {
   return selection
 }
 
+export async function workView({store,api,owner},groupId,revision) {
+  const attempts = await store.transaction(tx => tx.scan('messaging.inbox')
+    .map(r => r.value).filter(i => i.groupId === groupId)
+    .map(({deliveryId,source,recipient,status,retryOf,memory}) => ({
+      deliveryId,taskId:source.taskId,batchId:source.batchId,sessionId:recipient.sessionId,
+      status,retryOf,reads:Object.entries(memory).map(([field,id]) => ({
+        kind:field === 'groupRevision'?'group':'member',revision:id,
+        contentHash:id === null ? null : tx.get('integration.hashes',id)
+      }))
+    })))
+  const batches = []
+  for (const id of new Set(attempts.map(a => a.batchId).filter(Boolean))) {
+    const result = await api.progress(owner,revision,groupId,id)
+    check(result.ok)
+    batches.push(result.value)
+  }
+  return {attempts,batches}
+}
+
+async function ownerMemory(s,c) {
+  const {groupId,kind,sessionId,revision,expectedRevision,body} = c
+  const slot = {groupId,kind}
+  const file = c.type === 'correctMemory'
+    ? await s.memory.correct(s.owner,revision,{...slot,expectedRevision,body},sessionId)
+    : await s.memory.read(s.owner,revision,slot,sessionId)
+  const audit = await s.store.transaction(tx => {
+    const entries = []
+    let after = 0
+    for (;;) {
+      const page = tx.audit(after)
+      for (const {seq,value:v} of page) {
+        after = seq
+        if (v.groupId === groupId && v.target?.kind === kind && v.target.sessionId === sessionId &&
+            ['correct_memory','write_group_memory','write_member_memory'].includes(v.operation))
+          entries.push({seq,role:v.author.role,phase:v.phase,timestamp:v.timestamp,revision:v.revision})
+      }
+      if (page.length < 100) return entries.slice(-10).reverse()
+    }
+  })
+  return {body:file.body,revision:file.revision,contentHash:file.contentHash,role:file.author?.role,audit}
+}
+
 export async function snapshot(ctx,s) {
   const { lifecycle, api, owner, store, ports } = s
   const groups = [], rooms = [], panes = [], directory = [], sessions = [], revisions = {}
@@ -87,7 +129,7 @@ export async function snapshot(ctx,s) {
         return value.status !== 'queued' ? value.status : hint?.status === 'notified' ? 'notified'
           : hint?.attempts ? 'handoff_unknown' : 'queued'
       }))
-    rooms.push({groupId,members,messages:room.value,deliveries})
+    rooms.push({groupId,members,messages:room.value,deliveries,...await workView(s,groupId,revision)})
   }
   const panel = groups.length ? {groups} : {empty:'no_groups'}
   check(is('GroupPanel',panel))
@@ -98,6 +140,9 @@ export async function command(s,c) {
   const { lifecycle, api, owner, ports } = s
   check(is('Identifier',c.requestId))
   const fields = new Map([
+    ['readMemory',['kind','sessionId']],['correctMemory',['kind','sessionId','expectedRevision','body']],
+    ['cancelTask',['batchId','taskId','deliveryId']],['prepareRetry',['deliveryId']],
+    ['retry',['deliveryId','sideEffectsAcknowledged']],
     ['create',['workspaceId']],['add',['sessionId']],['remove',['sessionId']],
     ['send',['body','mentions','privateTo']],['pause',[]],['resume',[]],['wake',[]],['cleanup',[]],
     ['delete',['confirmed']],['deleteAdmin',['confirmed']],['rebind',['confirmed']]
@@ -109,7 +154,29 @@ export async function command(s,c) {
   const row = await lifecycle.snapshot(groupId)
   const expectedRevision = c.type === 'create' ? null : c.revision
   if (c.type === 'wake') check(row?.revision === expectedRevision && row.record.state === 'active')
-  if (c.type === 'send') {
+  if (['readMemory','correctMemory'].includes(c.type)) {
+    check(row && row.revision === expectedRevision)
+    return ownerMemory(s,c)
+  }
+  if (c.type === 'prepareRetry') {
+    check(row?.revision === expectedRevision && row.record.state === 'active')
+    const {attempts} = await workView(s,groupId,expectedRevision)
+    check(attempts.some(a => a.deliveryId === c.deliveryId && ['failed','unknown'].includes(a.status)) &&
+      !attempts.some(a => a.retryOf === c.deliveryId))
+    return {requestId:s.warnings.issue(c)}
+  }
+  if (c.type === 'retry') {
+    check(s.warnings.valid(c) && c.sideEffectsAcknowledged === true)
+    const result = await api.retry(owner,expectedRevision,{groupId,deliveryId:c.deliveryId,
+      requestId:c.requestId,sideEffectsAcknowledged:true})
+    check(result.ok,result.code)
+  } else if (c.type === 'cancelTask') {
+    const {batchId,taskId,deliveryId} = c
+    const progress = await api.progress(owner,expectedRevision,groupId,batchId)
+    check(progress.ok && progress.value.tasks.some(t => t.taskId === taskId && t.deliveryId === deliveryId))
+    const result = await api.cancel(owner,expectedRevision,{groupId,batchId,taskId})
+    check(result.ok,result.code)
+  } else if (c.type === 'send') {
     if ('privateTo' in c) check(is('SessionId',c.privateTo) && !('mentions' in c))
     const scope = c.privateTo ? {visibility:'private',recipient:{kind:'session',sessionId:c.privateTo}}
       : {visibility:'public',mentions:c.mentions ?? []}
@@ -132,7 +199,7 @@ export async function command(s,c) {
     if (c.type === 'deleteAdmin') input.sessionId = row.record.adminSessionId
     await lifecycle.command(owner,input)
   }
-  if (['send','resume','rebind','wake'].includes(c.type)) {
+  if (['send','resume','rebind','wake','retry','cancelTask'].includes(c.type)) {
     const {accepted,failures} = await drain(s,c.type === 'wake',groupId)
     if (c.type === 'wake') check(accepted > 0 && !failures.length)
     if (failures.length) console.warn('Groups pending wake',failures.join(','))
@@ -151,14 +218,14 @@ export function route(ctx,s) {
           req.headers['content-type'] === 'application/json')
         let body = ''
         req.setEncoding('utf8')
-        for await (const part of req) { body += part; check(body.length <= 65536) }
+        for await (const part of req) { body += part; check(body.length <= 1600000) }
         const data = JSON.parse(body)
-        check(JSON.stringify(data) === body)
+        check(JSON.stringify(data) === body && (body.length <= 65536 || data?.type === 'correctMemory'))
         const view = await s.run(async () => {
           peer.signal.throwIfAborted()
-          if (data !== null) await command(s,data)
+          const reply = data !== null && await command(s,data)
           peer.signal.throwIfAborted()
-          return snapshot(ctx,s)
+          return reply ? {reply} : snapshot(ctx,s)
         })
         peer.signal.throwIfAborted()
         res.end(JSON.stringify(view))
