@@ -1,0 +1,25 @@
+✔ one startup plan, duplicates collapse, no ready or delete until final resume (3.4894ms)
+✔ conflicting groups or sessions and unsupported presets rejected before acquisition (0.3381ms)
+✔ close during resume drains late handle, blocks startup and deletion (0.5052ms)
+✔ foreign live blocks restore, rollback releases successful IDs on both sides (0.4108ms)
+✔ resume exception surfaces, cleanup failure retained and retried on unload (0.6837ms)
+✔ foreign replacement even with same id blocks delete and survives cleanup (0.5739ms)
+✔ foreign load during disposal blocks permanent delete (0.2928ms)
+✔ missing is an observation, never delete a later occupant or unmatched pair (0.2626ms)
+✔ unknown read or disappearing handle never proves absence (0.3209ms)
+✔ failed dispose retains handle and never invokes delete (0.3442ms)
+✔ failed delete leaves released record, explicit cold retry serialized exactly once (0.4283ms)
+✔ wrong ids, surviving header and lost response cannot claim success (0.5598ms)
+✔ close interrupts queued and pre-delete work (0.356ms)
+✔ creation rejects existing sessions, failed registration rolls back, release preserves session (0.7204ms)
+✔ retiring deleted pair allows only a fresh id for the same group (0.2711ms)
+✔ close while creating disposes late handle without publishing an admin (0.1913ms)
+✔ DSH adapter requires exact missing error, standard header and rechecks live after preset resolution (0.6054ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 128.0334

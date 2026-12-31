@@ -1,0 +1,12 @@
+v25.9.0 D:\Users\caoren\source\repos\dsh-ai-chat\.tmp\v04-m31-lWS7If
+M31 seed 0.4.0-rc.2 v24.22.3 44.11.5
+M31 listed 2
+M31 PASS seed
+seed 6560 closed null SIGTERM
+M31 restart 0.4.0-rc.2 v24.22.3 44.11.5
+M31 listed 2
+M31 resumed one, refused controller-owned two
+M31 listed 1
+M31 deleted one, exact missing read
+M31 PASS restart
+restart 35904 closed null SIGTERM
