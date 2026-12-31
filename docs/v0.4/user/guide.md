@@ -4,7 +4,7 @@
 
 ## 1. 安装与部署前提
 
-- 目标宿主：DeepSeek Harness `0.4.0-rc.2`，使用同一 Host/profile。当前验收平台为 Windows 上的 Desktop/Web 组合与隔离 `web` profile；不承诺其他版本。
+- 目标宿主：DeepSeek Harness `0.4.0-rc.2`，使用同一 Host/profile。已安装发布物验收仅为 Windows 上的隔离 Web profile；Desktop 包装仅有隔离 Host 探针级证据，尚未纳入发布候选验收；不承诺其他版本。
 - 当前构建候选可由 `tools/release/pack.mjs` 生成 `.tgz`；将来从 GitHub 发布物安装时，应下载固定版本并核对发布记录/校验和。隔离测试使用 DSH 插件管理器离线添加：`plugin --profile web add <absolute-tarball> --offline --ignore-scripts`（具体 CLI 由宿主提供），或通过插件界面从受支持的本地/版本化来源添加，然后重启 profile。发布包必须由 `pack.mjs` 生成并由清单核对，不能只复制源码目录。
 - 当前候选**需要宿主配置**：在 profile 目录提供 `groups-host.json`。首次启动前确认数据目录 `<profile>/groups-v04` 不存在，并设置 `provision: true` 允许首次创建密钥；成功启动后改为 `"provision": false`，后续缺失数据目录时不会重新借出密钥。`policy` 必须由所有者选定并符合冻结的 `BudgetPolicy`；其中数值只是部署选择，不是产品默认。一个仅用于部署说明的示例（不是推荐预算）：
 
@@ -24,7 +24,7 @@
 }
 ```
 
-`planner` 四值必须分别为正数且在冻结上限内（任务≤100、指令≤65536字节、响应≤1048576字节、超时≤30000ms）。缺少有效 `policy` 会拒绝启动；离线安装示例还需要 `--offline --ignore-scripts`，且不要使用真实账号凭据进行测试。实际可用示例和路径以当前部署的 `tests/release/live.mjs` 及发布证据为准。
+`planner` 四值必须分别为正的安全整数且在冻结上限内（任务≤100、指令≤65536字节、响应≤1048576字节、超时≤30000ms）。缺少有效 `policy` 会拒绝启动；离线安装示例还需要 `--offline --ignore-scripts`，且不要使用真实账号凭据进行测试。实际可用示例和路径以当前部署的 `tests/release/live.mjs` 及发布证据为准。
 - 拆解派发要求宿主组合额外提供名为 `groupPlanner`、带 `plan(instruction, signal)` 的受信任服务；其配置 `config.planner` 给出上述四界。没有该服务或未正确配置时，管理员派发 fail-closed、不会回退到无界规划。当前证据使用无凭据受控 planner；真实账号模型规划质量与真实凭据登录未验收。M7 隔离安装适配器本身不提供 planner。
 - 插件数据、密钥和 SQLite 账本位于 profile 下的受管 `groups-v04` 数据目录，不在工作区；身份声明与记忆 Markdown 按群文件协议写入绑定工作目录。不要把密钥或群身份文件复制到仓库。
 - 首次运行前确认目标会话工作目录可被 DSH 访问并允许对应权限；成员可以由不同工作区组成，但不支持跨 Host/进程。
@@ -88,5 +88,5 @@
 - 未发布到 GitHub/npm；许可证待所有者选择。
 - GitHub Actions 工作流只在本地验证 YAML，尚未在 GitHub 运行。
 - 真实账号模型规划、严格受限/远端 sandbox 的在线策略等价性、Desktop 包装、HMR、真实登录证据未完成。已安装隔离 Web profile 的管理器禁用/重启用和本地模拟升级/回滚已本地验证（见 M7.3 报告）。
-- 早期构建产生的重叠领取授权不会被新版本自动合并；当前没有迁移脚本或历史版本兼容性验证。升级正式版本前必须暂停、备份并人工核对此类数据，或使用明确排除的受支持存储；不得把模拟升级当成真实历史升级。
+- 早期构建产生的重叠领取授权不会被新版本自动合并；当前没有迁移脚本或历史版本兼容性验证。升级正式版本前必须暂停群、私密备份整个 `groups-v04` 数据目录，并运行只读审计 `node tools/release/legacy-audit.mjs <备份的host.sqlite>`：同一会话跨群或同群出现多条未终结领取时退出码为 2，工具只报告、不自动修复，由所有者核对结果与外部副作用后决定排除或人工处理；不得把模拟升级当成真实历史升级。
 - 不跨 Host/进程，不提供多人账户、群中群、附件或自治定时工作流。
