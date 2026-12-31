@@ -1,0 +1,23 @@
+✔ explicit provisioning, independent Ed25519 verification, restart and external pin (30.7825ms)
+✔ missing, damaged and replaced keys never regenerate or grant, restoration retries (28.5164ms)
+✔ strict wire format, domain and signature mutations (20.0265ms)
+✔ native aliases converge and a replacement at the same path changes identity (10.0992ms)
+✔ runtime-only caller, minimal identity, same cwd discovery and multiple groups (26.706ms)
+✔ wrong host with identical directory, case, copy, unowned and unresolved never grant (19.8483ms)
+✔ Host record loss, file changes and outages invalidate immediately without repairs (59.2632ms)
+✔ valid signatures cannot override independent Host claims (28.688ms)
+✔ live pause causes, member archive, confirmed admin absence and pending rebind (38.9901ms)
+✔ fresh rejoin generation rejects delayed removal, isolated replay and whole backup (49.824ms)
+✔ create guard, interruption, external edit during CAS and partial publication (15.1236ms)
+✔ Host commit refusal and terminal tombstone both block use (20.61ms)
+✔ DSH resolver refuses unconfirmed hosts, stale handles, unknown ownership and false absence (18.5747ms)
+✔ mid-read edit, session move, Host revision race and disposal withhold results (23.7411ms)
+✔ one writer wins a generation and disposal during publication cannot accept (22.6301ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 556.9077
