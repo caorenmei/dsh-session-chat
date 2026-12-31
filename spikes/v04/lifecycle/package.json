@@ -1,0 +1,8 @@
+{
+  "name": "dsh-m12-probe",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "exports": "./index.js",
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

@@ -1,0 +1,30 @@
+v25.9.0
+✔ minimal readonly output, shared directories, filtering and indistinguishable unrelated IDs (186.5317ms)
+✔ off-band session only, no asserted identity, paths, targets or operations (48.8343ms)
+✔ opaque group/session identifiers are contained, including separators and dot segments (101.0562ms)
+✔ canonical input bytes, protected suite and key, strict envelope decoding (100.2295ms)
+✔ external and freshly signed mismatched role (65.8355ms)
+✔ external and freshly signed mismatched sessionId (64.5957ms)
+✔ external and freshly signed mismatched bindingId (64.9364ms)
+✔ signed roster, descriptor, canonical binding and discovery must agree with Host (90.7211ms)
+✔ same session with copied files at different directory or host, and real directory alias (55.9649ms)
+✔ missing, truncated or non-file documents give unknown, never repair or revoke (128.4335ms)
+✔ missing pin, wrong public key, unknown signer and lost Host record (59.8512ms)
+✔ replay of one old document or an entire signed snapshot cannot roll back revision (140.0644ms)
+✔ canonical directory member, archive, uncertainty, pause and live revalidation (105.5473ms)
+✔ valid discovery at a new target cannot move an existing Host binding (52.788ms)
+✔ lost group folder remains associated via Host, never inferred absent (49.3495ms)
+✔ remove and rejoin change generations, reject old binding even re-signed at new revision (141.5452ms)
+✔ terminal Host record survives loss of signed tombstone and stale active files (57.8092ms)
+✔ archived, unknown and permanently absent admin are distinct, pending requires valid files (77.2028ms)
+✔ interruption leaves old target intact, create and replacement conflicts preserve external bytes (74.9947ms)
+✔ partial multi-file publication cannot advance Host or verify mixed generations (60.4826ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1857.7806
+exit 0
