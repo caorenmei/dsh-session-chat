@@ -41,12 +41,14 @@ export async function browser({ url, home, evidence, env, log, stage }) {
     if (stage === 'restart') label = 'restart-' + label
     if (stage === 'e3') await evaluate(`(() => {
       const node = '${label}' === 'retried' ? document.querySelector('.dsg-panel details[open] p')
-        : document.querySelector('[name=correction]') ?? document.querySelector('.dsg-panel article h3')
+        : document.querySelector('[name=correction]') ?? document.querySelector('.dsg-panel .dsg-card h3')
       node?.scrollIntoView({block:'center'})
     })()`)
+    if (stage === 'e3b') await evaluate(`document.querySelector('.dsg-panel [role=alert], .dsg-panel input:checked')?.scrollIntoView({block:'center'})`)
     const dom = await evaluate(`({text:document.body.innerText.slice(0,5000),memory:document.querySelector('[name=correction]')?.value,
       buttons:[...document.querySelectorAll('button')].filter(b=>b.offsetWidth).map(b=>b.innerText),
       path:location.pathname, ready:document.readyState})`)
+    if (stage === 'e3b') dom.text = dom.text.replaceAll('direct-sample','[private]')
     log({ label, dom })
     const { data } = await send('Page.captureScreenshot', { format: 'png' })
     writeFileSync(join(evidence, label + '.png'), Buffer.from(data, 'base64'))

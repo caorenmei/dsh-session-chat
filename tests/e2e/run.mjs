@@ -10,8 +10,9 @@ import { createInterface } from 'node:readline'
 
 const src = import.meta.dirname
 const root = resolve(src, '../..')
+const e3b = process.argv.includes('--e3b')
 const e3 = process.argv.includes('--e3')
-const evidence = join(root, 'evidence/v04/M6.1',e3?'e3':'')
+const evidence = join(root, 'evidence/v04/M6.1',e3b?'e3b':e3?'e3':'')
 const app = join(process.env.LOCALAPPDATA, 'Programs/DeepSeek Harness')
 const exe = join(app, 'DeepSeek Harness.exe')
 const packages = join(app, 'resources/app.asar/dsh/node_modules/@deepseek-ai')
@@ -34,7 +35,7 @@ writeFileSync(join(profile, 'package.json'), JSON.stringify({
 }))
 writeFileSync(join(profile, 'cordis.yml'), '[]\n')
 writeFileSync(join(profile, 'cordis.patch.yml'), '[]\n')
-const ids = Object.fromEntries(['member','nonmember','unknown'].map(k => [k,'session-' + randomUUID()]))
+const ids = Object.fromEntries(['member','nonmember','unknown',...(e3b?['second']:[])].map(k => [k,'session-' + randomUUID()]))
 mkdirSync(join(home, 'work'))
 writeFileSync(join(home,'fixture.json'), JSON.stringify(ids))
 const plugin = join(profile,'node_modules/@dsh-groups/plugin')
@@ -51,7 +52,7 @@ const env = {
   ELECTRON_RUN_AS_NODE: '1', DSH_HOME: home, DSH_INSTALL_DIR: join(packages, 'dsh'),
 }
 console.log(home)
-const stages = e3 ? ['e3'] : ['seed','restart']
+const stages = e3b ? ['e3b'] : e3 ? ['e3'] : ['seed','restart']
 for (const stage of stages) writeFileSync(join(evidence, stage + '.ndjson'), '')
 async function phase(stage) {
   const file = join(evidence, stage + '.ndjson')

@@ -300,3 +300,53 @@ test('unverified and conflict reasons, completed cleanup and management access',
   assert.match(render().text,/No public messages/)
   assert.match(render().text,/Add member/)
 })
+
+test('structured mentions stay pinned, private mode requires one endpoint, and failures retain drafts', async () => {
+  const {view,render,calls,port,update} = setup()
+  view.sessions = []
+  view.revisions = {Atlas:1}
+  const choose = value => render().find('input').find(n=>n.props.value===value).props.onChange({target:{checked:true}})
+  const submit = async value => {
+    const body = {value}
+    await render().find('form')[0].props.onSubmit({preventDefault(){},currentTarget:{elements:{body}}})
+    return body.value
+  }
+  assert.equal(await submit('@all review'),'@all review')
+  assert.match(render().text,/member picker/)
+  assert.equal(calls.length,0)
+  choose('m')
+  choose('admin')
+  assert.equal(await submit('both'),'')
+  assert.deepEqual(calls.pop(),{type:'send',groupId:'Atlas',body:'both',mentions:['m','admin']})
+  update({...view,revisions:{Atlas:2}})
+  assert.match(render().text,/Recipients changed/)
+  assert.equal(await submit('still here'),'still here')
+  render().click('Clear recipients')
+  render().click('Private message')
+  assert.equal(await submit('private'),'private')
+  assert.equal(calls.length,0)
+  choose('admin')
+  choose('m')
+  await submit('only one')
+  assert.deepEqual(calls.pop(),{type:'send',groupId:'Atlas',body:'only one',privateTo:'m'})
+  port.ownerCommand = async () => { throw Error('hidden') }
+  assert.equal(await submit('keep'),'keep')
+  assert.doesNotMatch(render().text,/hidden/)
+})
+
+test('owner private thread is on demand, scoped to group, absent from article and session pane', async () => {
+  const {view,render,port} = setup()
+  view.sessions = []
+  view.revisions = {Atlas:1}
+  const threads = [{sessionId:'m',messageId:'p',body:'restricted',replies:[{messageId:'r',body:'response'}]}]
+  port.ownerCommand = async () => ({groupId:'Harbor',threads})
+  await render().click('Private threads')
+  assert.doesNotMatch(render().text,/restricted/)
+  port.ownerCommand = async () => ({groupId:'Atlas',threads})
+  await render().click('Private threads')
+  assert.match(render().text,/restricted.*response/)
+  assert.doesNotMatch(render().find('article')[0].text,/restricted|response/)
+  assert.doesNotMatch(render(pane).text,/restricted|response/)
+  render().click('Close')
+  assert.doesNotMatch(render().text,/restricted|response/)
+})

@@ -43,18 +43,22 @@ export async function flow({capture,log,evaluate,wait,stage}) {
   await button('创建群组')
   await confirm()
   await capture('created')
-  async function add() {
+  async function add(name='M61 member') {
     await button('添加成员')
     log({options:await evaluate("document.querySelector('dialog')?.innerText")})
-    await evaluate("(() => {const picker=document.querySelector('dialog select');picker.value=[...picker.options].find(o=>o.text.includes('M61 member')).value;picker.dispatchEvent(new Event('change',{bubbles:true}))})()")
+    await evaluate("(() => {const picker=document.querySelector('dialog select');picker.value=[...picker.options].find(o=>o.text.includes('"+name+"')).value;picker.dispatchEvent(new Event('change',{bubbles:true}))})()")
     await confirm()
   }
   await add()
   await capture('members')
+  if (stage === 'e3b') {
+    const {messaging} = await import('./messaging.mjs')
+    return messaging({capture,log,evaluate,wait,button,click,add,confirm})
+  }
   if (stage === 'e3') {
     await evaluate(`(() => {
-      const target=document.querySelector('select[name=targetSession]')
-      target.value=[...target.options].find(o=>o.text.startsWith('@') && !o.text.includes('M61 member')).value
+      const admin = [...document.querySelectorAll('[name=targetSession]')].find(o=>o.parentNode.innerText.includes('管理员'))
+      if (!admin.checked) admin.click()
       document.querySelector('textarea[name=body]').value='split the work'
     })()`)
     await button('发送')
@@ -115,8 +119,8 @@ export async function flow({capture,log,evaluate,wait,stage}) {
     await readGroup()
     await capture('rebound')
     await evaluate(`(() => {
-      const target=document.querySelector('select[name=targetSession]')
-      target.value=[...target.options].find(o=>o.text.startsWith('@') && !o.text.includes('M61 member')).value
+      const admin = [...document.querySelectorAll('[name=targetSession]')].find(o=>o.parentNode.innerText.includes('管理员'))
+      if (!admin.checked) admin.click()
       document.querySelector('textarea[name=body]').value='continue'
     })()`)
     await button('发送')
@@ -142,9 +146,11 @@ export async function flow({capture,log,evaluate,wait,stage}) {
   if (await evaluate("!!document.querySelector('[data-dsg],.dsg-pane,.dsg-panel')")) throw Error('unexpected outsider controls')
   await click('button','群组')
   async function post(prefix,body) {
+    await button(prefix==='@'?'公开消息':'私信')
+    if (await evaluate("!!document.querySelector('[name=targetSession]:disabled')")) await button('清空收件人')
     await evaluate(`(() => {
-      const target=document.querySelector('select[name=targetSession]')
-      target.value=[...target.options].find(o=>o.text.startsWith('${prefix}') && o.text.includes('M61 member')).value
+      const target=[...document.querySelectorAll('[name=targetSession]')].find(o=>o.parentNode.innerText.includes('M61 member'))
+      if (!target.checked) target.click()
       document.querySelector('textarea[name=body]').value='${body}'
     })()`)
     await button('发送')

@@ -118,6 +118,22 @@ export function register(ctx, defineTool, service, sessions) {
     execute:(args,exec) => run(() => options.execute(args,exec))
   }), sessions)
   const string = description => ({type:'string',description})
+  registry.register(defineTool({
+    name:'group_room',host:'independent',parameters:{groupId:string('Associated group')},
+    description:'Read public group messages and parent IDs. This does not grant work.',
+    output:{schema:{type:'string'},render:(_,text) => [{type:'text',text}]},
+    async execute(args,exec) {
+      try {
+        return await run(async () => {
+          check(is('SelfCheckInput',args) && args.groupId && (await sessions.caller(exec))?.kind === 'session')
+          const row = await lifecycle.snapshot(args.groupId)
+          const result = await api.room(exec,row.revision,args.groupId)
+          check(result.ok)
+          return JSON.stringify(result)
+        })
+      } catch { return JSON.stringify({ok:false,code:'FORBIDDEN'}) }
+    }
+  }))
   const slot = {groupId:string('Associated group'),kind:string('group or member (your own file)')}
   for (const write of [false,true]) {
     registry.register(defineTool({
@@ -152,8 +168,9 @@ export function register(ctx, defineTool, service, sessions) {
     registry.register(defineTool({
       name, host:'independent', parameters,
       description:method === 'dispatch' ? 'Administrator only. Dispatch from the current claimed message before submitting its result.'
-        : method === 'claim' ? 'Claim a delivery. Never execute a recovered claim again.'
-        : method === 'result' ? 'Record the terminal status of your claim.' : 'Reply to a group message.',
+        : method === 'claim' ? 'Claim a hinted delivery. Handle first grants, use group_reply for messages, then group_result. Never execute a recovered claim again.'
+        : method === 'result' ? 'Record the terminal status of your claim.'
+        : 'Reply explicitly to a parent message. Private replies must target the original owner message and omit mentions. For public replies use concrete session IDs. Empty mentions route to the administrator.',
       output:{schema:{type:'string'},render:(_,text) => [{type:'text',text}]},
       async execute(args,exec) {
         const deny = JSON.stringify({ok:false,code:'FORBIDDEN'})

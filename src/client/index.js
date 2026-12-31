@@ -3,6 +3,12 @@ window.__ModuleLoader__.load({
   id: '@dsh-groups/plugin',
   factory(require) {
     const copy = {
+      inbox:['Private threads','私信会话'], refresh:['Refresh','刷新'], close:['Close','关闭'],
+      noPrivate:['No private messages','暂无私信'], replyTo:['Reply to','回复'],
+      recipients:['Choose @ members below. Leave empty for the administrator.','在下方选择 @ 成员，不选则由管理员处理。'],
+      one:['Choose one recipient','请选择一位收件人'], reset:['Clear recipients','清空收件人'],
+      stale:['Recipients changed. Clear and select again.','收件人已变化，请清空后重新选择。'],
+      invalid:['Use the member picker for @ mentions.','请通过成员列表选择 @ 对象。'],
       progress:['Dispatch progress','派发进度'],cancelTask:['Cancel task','取消任务'],
       retry:['Retry attempt','重新执行'],retryNote:['Retrying may repeat external actions even if no result arrived. Confirm this risk to continue.',
         '即使没有收到结果，重新执行也可能重复外部操作。确认接受此风险后继续。'],
@@ -71,9 +77,12 @@ window.__ModuleLoader__.load({
 .dsg-icon{position:relative;display:inline-flex;align-items:center;gap:6px;padding:0;background:none;border:0;color:var(--dsw-alias-label-secondary)}
 .dsg-btn .dsg-icon small{position:static;border-radius:8px;padding:3px}
 .dsg-panel nav .dsg-btn[aria-label]{background:transparent;color:var(--dsw-alias-label-secondary);font-size:13px;padding:2px}
-.dsg-panel article form{display:grid;justify-items:end;gap:8px;margin-top:24px}
-.dsg-panel article button[type=submit]{background:var(--accent);color:var(--dsw-alias-bg-base)}
-.dsg-panel article p{white-space:pre-wrap}
+.dsg-card form{display:grid;justify-items:end;gap:8px;margin-top:24px}
+.dsg-card button[type=submit]{background:var(--accent);color:var(--dsw-alias-bg-base)}
+.dsg-panel article p,.dsg-dialog .dsg-card p{white-space:pre-wrap}
+.dsg-panel label.dsg-line{flex-wrap:nowrap;cursor:pointer;align-items:baseline}
+.dsg-panel label small{display:block;color:var(--dsw-alias-label-secondary)}
+.dsg-panel form [role=alert]{justify-self:start}
 .dsg-icon[data-icon=lit],.dsg-btn[data-icon=lit]{color:var(--dsw-alias-state-business-primary)}
 .dsg-icon small{position:absolute;right:-3px;top:-6px;font:bold 10px system-ui;background:var(--dsw-alias-bg-base)}
 .dsg-dialog{width:min(430px,90vw);border:none;border-radius:16px;text-align:start;white-space:normal}
@@ -190,7 +199,7 @@ window.__ModuleLoader__.load({
           strokeWidth:2, 'aria-hidden':true }, h('circle',{ cx:9, cy:8, r:4 }),
           h('path',{ d:'M2 21v-2a7 6 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 2q4 1 4 7' }))
       }
-      function Dialog({ title, children, cancel, confirm }) {
+      function Dialog({ title, children, cancel, confirm, refresh }) {
         const ref = useRef(null)
         useLayoutEffect(() => {
           const dialog = ref.current
@@ -201,7 +210,8 @@ window.__ModuleLoader__.load({
         }, [])
         return h('dialog', { ref, className:'dsg-dialog', 'aria-label':title,
           onClick:e => e.stopPropagation(), onCancel:e => { e.preventDefault(); cancel() } },
-          h('h2',null,title), children, line(button(t('cancel'),cancel),button(t('confirm'),confirm)))
+          h('h2',null,title), children, refresh ? line(button(t('close'),cancel),button(t('refresh'),refresh))
+            : line(button(t('cancel'),cancel),button(t('confirm'),confirm)))
       }
       function SessionEntry({ sessionId, expanded }) {
         const view = useView()
@@ -297,6 +307,62 @@ window.__ModuleLoader__.load({
           h('h3',null,t('audit')),file.audit.map(a => h('p',{key:a.seq},
             [a.timestamp,t(a.role),t(a.phase),a.revision].join(' · ')))))
       }
+      function PrivateInbox({groupId,members}) {
+        const [threads,show] = useState(null)
+        const [failed,fail] = useState(false)
+        const ticket = useRef(0)
+        async function load() {
+          const current = ++ticket.current
+          fail(false)
+          try {
+            const data = await port.ownerCommand({type:'readPrivate',groupId})
+            if (data.groupId !== groupId || !Array.isArray(data.threads)) throw Error()
+            if (ticket.current === current) show(data.threads)
+          } catch {
+            if (ticket.current === current) { show(null); fail(true) }
+          }
+        }
+        return h('section',null,button(t('inbox'),load),failed && note('error'),
+          threads && h(Dialog,{title:t('inbox'),refresh:load,cancel:() => { ticket.current++; show(null) }},
+            h('div',null,threads.length ? threads.map(({sessionId,messageId,body,replies}) =>
+              h('section',{key:messageId,className:'dsg-card'},
+                h('strong',null,members.find(m => m.sessionId === sessionId)?.name,' · ',sessionId),
+                h('p',null,t('owner'),' · ',body),
+                replies.map(r => h('p',{key:r.messageId},members.find(m => m.sessionId === sessionId)?.name ?? sessionId,' · ',r.body)))) : note('noPrivate'))))
+      }
+      function Composer({groupId,members,revision,command,live}) {
+        const [privateMode,changeMode] = useState(false)
+        const [targets,select] = useState([])
+        const [version,pin] = useState(null)
+        const [error,report] = useState(null)
+        const stale = targets.length > 0 && (version !== revision ||
+          targets.some(id => !members.some(m => m.sessionId === id)))
+        function choose(ids) { select(ids); pin(revision); report(null) }
+        return h('form',{onSubmit:async e => {
+          e.preventDefault()
+          const field = e.currentTarget.elements.body
+          const body = field.value
+          if (stale || !body.trim()) return
+          if (privateMode && targets.length !== 1) return report('one')
+          if (!privateMode && /(?:^|\s)@\S/u.test(body)) return report('invalid')
+          report(null)
+          const route = privateMode ? {privateTo:targets[0]} : targets.length ? {mentions:targets} : {}
+          if (await command('send',{groupId,body,...route}) && field.value === body) field.value = ''
+        }},live && h('div',{style:{width:'100%'}},
+          line(...[false,true].map(mode => button(t(mode?'private':'draft'),() => {
+            if (mode !== privateMode) { changeMode(mode); choose([]) }
+          },{'aria-pressed':privateMode === mode}))),
+          note(privateMode?'one':'recipients'),
+          members.map(({sessionId,name,role}) => h('label',{key:sessionId,className:'dsg-line',title:sessionId},
+            h('input',{type:privateMode?'radio':'checkbox',name:'targetSession',value:sessionId,
+              disabled:stale,checked:targets.includes(sessionId),onChange:e => choose(privateMode?[sessionId]:
+                e.target.checked?[...targets,sessionId]:targets.filter(id => id !== sessionId))}),
+            h('span',null,(privateMode?'':'@ ')+name+' · '+t(role),h('small',null,sessionId)))),
+          targets.length > 0 && button(t('reset'),() => choose([]))),
+          (stale || error) && h('strong',{role:'alert'},t(stale?'stale':error)),
+          h('textarea',{name:'body',required:true,'aria-label':t('message'),placeholder:t('message')}),
+          h('button',{type:'submit',disabled:stale,className:'dsg-btn'},t(live?'submit':'send')))
+      }
       function GroupPanel() {
         const view = useView()
         const [selected, select] = useState(null)
@@ -388,27 +454,21 @@ window.__ModuleLoader__.load({
           if (!available(group.state)) return note(group.reason)
           if (!group.roomAvailable || !group.managementAvailable || !detail) return note('error')
           const messages = detail.messages.filter(row => row.groupId === groupId && row.visibility === 'public')
-          return h('article',{className:'dsg-card',key:groupId},
-            h('h2',null,groupId,' · ',t('room')),
+          return h('div',{className:'dsg-card',key:groupId},
+            h('article',null,h('h2',null,groupId,' · ',t('room')),
             group.defaultView.view === 'room' ? note('noMember') :
               canOpen(view,group,group.defaultView.sessionId) ? button(t('enter'),() => enter(group)) : note('unverified'),
             messages.length ? messages.map(row => h('p',{key:row.messageId},
-              h('strong',null,row.sender.kind === 'owner' ? t('owner') : row.sender.sessionId),' ',row.body)) : note('quiet'),
+              row.parentMessageId && h('small',null,t('replyTo'),' · ',
+                messages.find(m => m.messageId === row.parentMessageId)?.body.slice(0,60),' ↩ '),
+              row.mentions?.map(id => h('small',{key:id},'@'+(detail.members.find(m => m.sessionId === id)?.name ?? id)+' ')),
+              h('strong',null,row.sender.kind === 'owner' ? t('owner') :
+                detail.members.find(m => m.sessionId === row.sender.sessionId)?.name ?? row.sender.sessionId),' ',row.body)) : note('quiet')),
             detail.deliveries?.length > 0 && line(detail.deliveries.map(t).join(' · '),
               group.state === 'active' && detail.deliveries.some(d => ['queued','notified','handoff_unknown'].includes(d)) && action('wake')),
-            group.state === 'active' ? h('form',{ key:JSON.stringify(detail.members.map(m => m.sessionId)), onSubmit:async e => {
-              e.preventDefault()
-              const field = e.currentTarget.elements.body
-              const body = field.value
-              const target = e.currentTarget.elements.targetSession?.value
-              const route = target?.startsWith('@') ? {mentions:[target.slice(1)]} : target && {privateTo:target}
-              if (body.trim() && await command('send',{groupId,body,...route}) && field.value === body) field.value = ''
-            } },view.sessions && h('select',{name:'targetSession','aria-label':t('submit')},
-              h('option',{value:''},t('send')),detail.members.map(m =>
-                h('option',{key:'@'+m.sessionId,value:'@'+m.sessionId},'@ '+m.name+' · '+m.sessionId)),detail.members.map(m =>
-                h('option',{key:m.sessionId,value:m.sessionId},t('private')+' · '+m.name+' · '+m.sessionId))),
-            h('textarea',{ name:'body',required:true,'aria-label':t('message'),placeholder:t('message') }),
-            h('button',{type:'submit',className:'dsg-btn'},t(view.sessions?'submit':'send'))) : note('readOnly'),
+            group.state === 'active' ? h(Composer,{groupId,members:detail.members,command,
+              revision:view.revisions?.[groupId],live:!!view.sessions}) : note('readOnly'),
+            view.sessions && h(PrivateInbox,{groupId,members:detail.members,key:groupId+'-'+view.revisions[groupId]}),
             detail.attempts && workflows(),
             button(t('members'),() => toggle(!expanded),{className:'dsg-btn dsg-toggle','aria-expanded':expanded}))
         }

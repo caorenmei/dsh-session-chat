@@ -9,7 +9,7 @@ const paths = ['package.json','cordis.patch.yml','packages/contracts/index.js','
   'tests/review/G5-e2e-probes.mjs','tests/review/G4-rereview-probes.mjs',
   'tests/host/messaging/fixture.js','evidence/v04/M4.1/SHA256SUMS',
   'tests/host/dispatch/recovery.test.js','tests/host/dispatch/fixture.js',
-  ...[dir,'src/bootstrap','src/client','src/host','tests/e2e','tests/integration'].flatMap(root =>
+  ...[dir,'src/bootstrap','src/client','tests/client','src/host','tests/e2e','tests/integration'].flatMap(root =>
     readdirSync(root,{recursive:true,withFileTypes:true}).filter(e => e.isFile()).map(e =>
       (e.parentPath+'/'+e.name).replaceAll('\\','/')))]
 const lf = path => readFileSync(path,'utf8').replaceAll('\r\n','\n')

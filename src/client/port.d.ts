@@ -10,6 +10,7 @@ type FileView = {body:string|null;revision:string|null;contentHash:string|null;r
 type Attempt = {deliveryId:string;taskId?:string;batchId?:string;sessionId:SessionId;status:string;retryOf?:string
   reads:Array<{kind:'group'|'member';revision:string|null;contentHash?:string|null}>}
 export type OwnerCommand =
+  | {type:'readPrivate';groupId:GroupId}
   | (Slot & ({type:'readMemory'} | {type:'correctMemory';expectedRevision:string|null;body:string}))
   | {type:'cancelTask';groupId:GroupId;batchId:string;taskId:string;deliveryId:string}
   | {type:'prepareRetry';groupId:GroupId;deliveryId:string}
@@ -18,7 +19,8 @@ export type OwnerCommand =
   | { type: 'pause' | 'resume' | 'wake' | 'cleanup'; groupId: GroupId }
   | { type: 'rebind' | 'delete' | 'deleteAdmin'; groupId: GroupId; confirmed: true }
   | { type: 'add' | 'remove'; groupId: GroupId; sessionId: SessionId }
-  | { type: 'send'; groupId: GroupId; body: string; privateTo?: SessionId; mentions?: SessionId[] }
+  | ({type:'send';groupId:GroupId;body:string} &
+      ({privateTo:SessionId;mentions?:never} | {mentions?:SessionId[];privateTo?:never}))
 
 export type GroupView = { locale?: string } & (
   | { status: 'loading' | 'error' }
@@ -48,6 +50,8 @@ export interface GroupUiPort {
   subscribe(listener: () => void): () => void
   navigate(sessionId: SessionId, groupId: GroupId): void
   // The picker supplies a target. The Host rechecks eligibility on every command.
+  ownerCommand(command: Extract<OwnerCommand,{type:'readPrivate'}>): Promise<{groupId:GroupId
+    threads:Array<{messageId:string;sessionId:SessionId;body:string;replies:Array<{messageId:string;body:string}>}>}>
   ownerCommand(command: Extract<OwnerCommand,{type:'readMemory'|'correctMemory'}>): Promise<FileView>
   ownerCommand(command: Extract<OwnerCommand,{type:'prepareRetry'}>): Promise<{requestId:string}>
   ownerCommand(command: OwnerCommand): Promise<void>

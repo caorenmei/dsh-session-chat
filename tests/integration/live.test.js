@@ -80,3 +80,69 @@ test('queue transport sends closed hints only and requires positive receipt',asy
   assert.equal(await send('a',hint,'fresh'),false)
   assert.deepEqual(sent,[{sessionId:'a',mode:'queue',requestId:'fresh',content:[{type:'text',text:JSON.stringify(hint)}]}])
 })
+
+test('owner multi-target validation precedes every write and wake, including stale bindings', async t => {
+  const f = await fixture(t)
+  const s = {...f,owner}
+  const send = args => command(s,{type:'send',groupId:'g',revision:f.revision,requestId:'same',body:'review',...args})
+  for (const mentions of [null,'a',['a','a'],['a','other'],['a','*'],['a','@all']])
+    await assert.rejects(send({mentions}))
+  for (const args of [{privateTo:null},{privateTo:['a','b']},{privateTo:'a',mentions:[]},{body:'@all check'}])
+    await assert.rejects(send(args))
+  const revision = f.revision
+  await f.command('remove_member','b')
+  await assert.rejects(send({mentions:['a','b']}))
+  await f.command('add_member','b')
+  await assert.rejects(send({mentions:['a','b'],revision}))
+  for (const name of ['messages','inbox','outbox','chains','attempts']) assert.deepEqual(await f.rows(name),[])
+  assert.equal(f.wakes.length,0)
+  await send({mentions:['a','b']})
+  await send({mentions:['a','b']})
+  assert.deepEqual(f.wakes.map(w=>w[0]).sort(),['a','b'])
+  assert.equal((await f.rows('messages')).length,1)
+})
+
+test('registered replies inherit visibility and owner inbox preserves the original endpoint', async t => {
+  const f = await fixture(t)
+  const s = {...f,owner,run:fn=>fn()}
+  const tools = new Map()
+  register({tools:{register:tool=>tools.set(tool.name,tool)}},x=>x,s,{
+    caller:exec=>({kind:'session',sessionId:exec.agent.session.id})
+  })
+  assert.ok(!tools.has('group_send'))
+  const call = async (who,name,args) => JSON.parse(await tools.get('group_'+name).execute(args,agent(who)))
+  const read = args => command(s,{type:'readPrivate',groupId:'g',revision:f.revision,requestId:'read',...args})
+  await assert.rejects(read({sessionId:'a'}))
+  const {messageId} = ok(await f.send(priv('a'),'private','original'))
+  const deliveryId = await f.delivery(messageId)
+  await drain(s)
+  const {claimId} = ok(await call('a','claim',{deliveryId}))
+  const input = {groupId:'g',requestId:'reply',parentMessageId:messageId,body:'direct response'}
+  for (const args of [{...input,mentions:[]},{...input,mentions:['b']},{...input,privateTo:'b'},
+    {groupId:'g',requestId:'new',body:'new'}]) denied(await call('a','reply',args))
+  const reply = ok(await call('a','reply',input))
+  assert.deepEqual(ok(await call('a','reply',input)),reply)
+  denied(await call('a','reply',{...input,requestId:'next',parentMessageId:reply.messageId}))
+  ok(await call('a','result',{claimId,status:'succeeded'}))
+  assert.equal(f.wakes.length,1)
+  assert.equal(ok(await f.call('message','a',reply.messageId)).body,input.body)
+  for (const id of ['b',f.admin,'other']) {
+    denied(await call(id,'reply',input))
+    denied(await call(id,'claim',{deliveryId}))
+    denied(await f.call('message',id,reply.messageId))
+    const room = await call(id,'room',{groupId:'g'})
+    if (id==='other') denied(room)
+    else assert.deepEqual(ok(room),[])
+  }
+  const expected = {groupId:'g',threads:[{messageId,sessionId:'a',body:'original',replies:[{...reply,body:input.body}]}]}
+  assert.deepEqual(await read(),expected)
+  await f.command('remove_member','a')
+  await f.command('add_member','a')
+  denied(await f.call('message','a',reply.messageId))
+  assert.deepEqual(await read(),expected)
+  await f.command('pause')
+  assert.deepEqual(await read(),expected)
+  await command(s,{type:'delete',confirmed:true,requestId:'delete',groupId:'g',revision:f.revision})
+  f.revision = (await f.lifecycle.snapshot('g')).revision
+  await assert.rejects(read())
+})

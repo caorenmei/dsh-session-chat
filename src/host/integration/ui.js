@@ -136,10 +136,35 @@ export async function snapshot(ctx,s) {
   return {status:'ready',panel,rooms,panes,directory,sessions,revisions,workspaces:ports.roots()}
 }
 
+// Keep bodies out of polling and member panes. The index supplies order and
+// IDs only. Reauthorize every stored message through the combined facade.
+async function privateThreads({api,owner,store},groupId,revision) {
+  const ids = await store.transaction(tx => tx.scan('messaging.messages')
+    .filter(({value:{message:m}}) => m.groupId === groupId && m.scope.visibility === 'private')
+    .sort((a,b) => a.value.sequence - b.value.sequence).map(r => r.id))
+  const threads = new Map()
+  for (const id of ids) {
+    const result = await api.message(owner,revision,groupId,id)
+    check(result.ok)
+    const {sender,scope,messageId,parentMessageId,body} = result.value
+    check(scope.visibility === 'private' && messageId === id)
+    if (sender.kind === 'owner') {
+      check(scope.recipient.kind === 'session' && !parentMessageId)
+      threads.set(id,{messageId,sessionId:scope.recipient.sessionId,body,replies:[]})
+    } else {
+      const thread = threads.get(parentMessageId)
+      check(thread && thread.sessionId === sender.sessionId && scope.recipient.kind === 'owner')
+      thread.replies.push({messageId,body})
+    }
+  }
+  return {groupId,threads:[...threads.values()].reverse()}
+}
+
 export async function command(s,c) {
   const { lifecycle, api, owner, ports } = s
   check(is('Identifier',c.requestId))
   const fields = new Map([
+    ['readPrivate',[]],
     ['readMemory',['kind','sessionId']],['correctMemory',['kind','sessionId','expectedRevision','body']],
     ['cancelTask',['batchId','taskId','deliveryId']],['prepareRetry',['deliveryId']],
     ['retry',['deliveryId','sideEffectsAcknowledged']],
@@ -153,6 +178,10 @@ export async function command(s,c) {
   check(is('GroupId',groupId))
   const row = await lifecycle.snapshot(groupId)
   const expectedRevision = c.type === 'create' ? null : c.revision
+  if (c.type === 'readPrivate') {
+    check(row && row.revision === expectedRevision && row.record.state !== 'deleted')
+    return privateThreads(s,groupId,expectedRevision)
+  }
   if (c.type === 'wake') check(row?.revision === expectedRevision && row.record.state === 'active')
   if (['readMemory','correctMemory'].includes(c.type)) {
     check(row && row.revision === expectedRevision)
@@ -178,8 +207,9 @@ export async function command(s,c) {
     check(result.ok,result.code)
   } else if (c.type === 'send') {
     if ('privateTo' in c) check(is('SessionId',c.privateTo) && !('mentions' in c))
-    const scope = c.privateTo ? {visibility:'private',recipient:{kind:'session',sessionId:c.privateTo}}
-      : {visibility:'public',mentions:c.mentions ?? []}
+    const scope = 'privateTo' in c ? {visibility:'private',recipient:{kind:'session',sessionId:c.privateTo}}
+      : {visibility:'public',mentions:'mentions' in c ? c.mentions : []}
+    if (scope.visibility === 'public') check(!/(?:^|\s)@\S/iu.test(c.body))
     const result = await api.send(owner,expectedRevision,{groupId,requestId:c.requestId,scope,body:c.body})
     check(result.ok,result.code)
   } else if (c.type !== 'wake') {

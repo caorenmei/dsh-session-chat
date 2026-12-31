@@ -1,0 +1,45 @@
+node tests/e2e/verify-e3b.mjs --inspect
+PASS Web DOM, 3 rejected sends, 6 closed hints, first claims and terminal results, 3 explicit replies, 3 negative sessions
+PASS stopped SQLite, 3 chains, 6 messages and receipts, exact RPC mappings, private parent and owner endpoint, no private body in audit
+exit 0
+node tests/e2e/verify-e3.mjs
+PASS isolated Web, native tool calls, rejected plan, replay, partial batch, cancellation, warned linked retry, read sets, audit, suspension, rebind and rejoin
+exit 0
+node tests/e2e/verify.mjs --e3-baseline
+PASS Web + restart, different administrator, signed membership, 3 claims/results, 4 distinct queue request IDs
+[["1ca4ded8-8908-4627-a4e3-9c30402d14da","5e61b0dd-8f08-48ee-b034-46b14495f81b"],["7b77ce5f-a282-4316-b7cf-177bac8bd1de","ff5b37ea-f733-4ce3-bd22-1fd864ed702f"],["91af4c2f-93b8-4e90-b3df-c5905fc734de","aa75eee3-c9e2-45f5-a039-072435038059"],["b0c5fd96-56ec-4051-b12a-c8d9b11ec056","aa75eee3-c9e2-45f5-a039-072435038059"]]
+exit 0
+node evidence/v04/M3.3/check.mjs
+23 files verified
+exit 0
+node evidence/v04/M4.1/check.mjs
+34 files verified
+exit 0
+node evidence/v04/M4.2/check.mjs
+42 files verified
+exit 0
+Fresh staged Web regressions in D:\Users\caoren\source\repos\dsh-ai-chat\.tmp\e3b-suite-5becf9
+node tests/e2e/verify.mjs
+PASS Web + restart, different administrator, signed membership, 3 claims/results, 4 distinct queue request IDs
+[["98ff84ce-bac5-464d-bbcd-fc3cd038a407","342c767a-49db-4e04-a62b-186f6c3b3526"],["85e652af-2015-48ad-b609-1de82f3ca751","a32ca9b2-38a9-4a03-b8e8-3b9c4f5dba5a"],["afadac91-0039-45ed-adae-215b45c657e6","ce117597-801c-493c-8a84-0a5df4f987a1"],["4ced48ad-cf95-4c8a-9bf2-67409a18b769","ce117597-801c-493c-8a84-0a5df4f987a1"]]
+exit 0
+node tests/e2e/inspect.mjs
+{"home":"D:\\Users\\caoren\\source\\repos\\dsh-ai-chat\\.tmp\\e3b-suite-5becf9\\.tmp\\v04-m61-2G2pXW","groupId":"fb051168ce3ce8d5e35c20f29ac5865c","revision":10,"counts":{"messages":3,"outbox":3,"inbox":3,"claims":3,"results":3,"attempts":4},"state":"deleted","cleanup":"complete","remaining":["tombstone.json"]}
+exit 0
+node tests/e2e/verify-e3.mjs --inspect
+PASS isolated Web, native tool calls, rejected plan, replay, partial batch, cancellation, warned linked retry, read sets, audit, suspension, rebind and rejoin
+PASS stopped SQLite, 1 batch, 3 tasks, 7 deliveries, original read sets preserved, group file removed, member file retained
+exit 0
+node tests/client/inventory.mjs exit 1. Historical M5 differences follow.
+evidence/v04/M5.1/SHA256SUMS src/client/index.js
+evidence/v04/M5.1/SHA256SUMS src/client/port.d.ts
+evidence/v04/M5.1/SHA256SUMS tests/client/ui.test.mjs
+evidence/v04/M5.2/SHA256SUMS src/client/index.js
+evidence/v04/M5.2/SHA256SUMS src/client/port.d.ts
+evidence/v04/M5.2/SHA256SUMS tests/client/ui.test.mjs
+evidence/v04/M5.3/SHA256SUMS src/client/index.js
+evidence/v04/M5.3/SHA256SUMS src/client/port.d.ts
+evidence/v04/M5.3/SHA256SUMS tests/client/ui.test.mjs
+evidence/v04/M5.4/SHA256SUMS src/client/index.js
+evidence/v04/M5.4/SHA256SUMS src/client/port.d.ts
+evidence/v04/M5.4/SHA256SUMS tests/client/ui.test.mjs
