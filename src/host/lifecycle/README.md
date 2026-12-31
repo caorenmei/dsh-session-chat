@@ -15,6 +15,8 @@ try {
 }
 ```
 
+Calls to `start()` share one barrier until closure. Readiness requires successful reconciliation and return from the external fence. Calling `close()` immediately revokes readiness. An unfinished startup and all later starts reject with `CLOSED`, even after a previous successful start or failed disposal. Queued operations reject with `NOT_READY`. Await close to drain in-flight work and release owned handles, including a late resume. Retry close if disposal fails. A replacement coordinator must acquire its own handles before publishing entry points.
+
 Wire the M2.1 signal, await close before store closure and retry failed disposal. Replace a failed startup instance. start compensates journaled file writes, validates canonical identity, starts its own M3.1 AdminHandleRegistry for retained current admins and reconciles current archive or confirmed absence and ordinary member changes. Unknown admin status or failed verification blocks startup. Foreign restore is an AggregateError with FOREIGN_HANDLE in errors. Require restart with plugin-first acquisition. Inspect the returned acquisition snapshot separately from the reconciled group. No automatic destructive retries. Await a fresh owner cleanup request for pending terminal records.
 
 ### Required trusted ports

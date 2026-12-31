@@ -1,19 +1,20 @@
-✔ canonical admin and remote self writes, explicit audited owner corrections (549.5593ms)
-✔ rejects impersonation, extra fields, outsider, stale lifecycle and invalid identity (247.7435ms)
-✔ absent, empty, BOM and CRLF, fatal UTF-8, nonblank contract and byte bound (423.7794ms)
-✔ one CAS winner, durable revision, external edits and conditional replacement race (512.5626ms)
-✔ scope rejects unreadable, sandbox denial and hard-linked targets without fallback (343.0578ms)
-✔ paused is read-only, pending allows self only, new admin inherits group (690.9506ms)
-✔ revocation retains bytes, rejoin requires explicit correction for old file (607.9163ms)
-✔ terminal cleanup CAS failure, restart, retry, exact replay and no resurrection (413.3959ms)
-✔ verified absence completes deletion directly (237.5714ms)
-✔ scope is pinned to target session and profile even for owner corrections (285.6784ms)
-✔ loss of fence after publication leaves intent and no false success or overwrite (263.564ms)
-ℹ tests 11
+✔ canonical admin and remote self writes, explicit audited owner corrections (526.4834ms)
+✔ rejects impersonation, extra fields, outsider, stale lifecycle and invalid identity (243.6406ms)
+✔ absent, empty, BOM and CRLF, fatal UTF-8, nonblank contract and byte bound (415.4743ms)
+✔ one CAS winner, durable revision, external edits and conditional replacement race (484.7234ms)
+✔ scope rejects unreadable, sandbox denial and hard-linked targets without fallback (370.5649ms)
+✔ pending from active preserves read-only memory until rebind (751.0904ms)
+✔ pending from paused preserves read-only memory until rebind (892.8845ms)
+✔ revocation retains bytes, rejoin requires explicit correction for old file (540.3452ms)
+✔ terminal cleanup CAS failure, restart, retry, exact replay and no resurrection (392.6536ms)
+✔ verified absence completes deletion directly (237.6544ms)
+✔ scope is pinned to target session and profile even for owner corrections (289.7503ms)
+✔ loss of fence after publication leaves intent and no false success or overwrite (250.4894ms)
+ℹ tests 12
 ℹ suites 0
-ℹ pass 11
+ℹ pass 12
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 4725.0687
+ℹ duration_ms 5535.5969

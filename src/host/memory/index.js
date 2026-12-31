@@ -90,10 +90,8 @@ export function createMemory(ports) {
         check(fact.status === 'live' && sameLocation(member.location, fact.location), 'UNVERIFIED')
         await verifyFiles(ports, record, await ports.key(), member)
       }
-      const pendingSelf = !owner && memberSlot && record.state === 'pending_rebind' &&
-        self.role === 'member' && !row.ownerPaused
       const operation = owner ? 'correct_memory' : 'write_' + kind + '_memory'
-      if (writing && !pendingSelf) await permit(operation)
+      if (writing) await permit(operation)
       const path = memoryPath(groupId, sessionId)
       const key = JSON.stringify([groupId, sessionId ?? null])
       const bindingId = member?.bindingId ?? null
@@ -125,18 +123,10 @@ export function createMemory(ports) {
         tx.appendAudit({ ...event, phase, timestamp: timestamp() })
         if (phase === 'committed') tx.put(heads, key, head)
       }
-      async function recordPhase(phase) {
-        const apply = tx => audit(tx, phase)
-        if (!pendingSelf) return permit(operation, apply)
-        // M2.4's write rule is active-only. Pending self-maintenance requires
-        // the verified self read plus the exact retained binding under M3.2.
-        await permit(read)
-        await run(apply)
-      }
-      await recordPhase('intent')
+      await permit(operation, tx => audit(tx, 'intent'))
       check(await file.writeAtomic(path, next, contentHash) === true, 'VERSION_CONFLICT')
       check(hash(await readBytes(file, path)) === head.contentHash, 'VERSION_CONFLICT')
-      await recordPhase('committed')
+      await permit(operation, tx => audit(tx, 'committed'))
       return snapshot(kind, head, body)
     })
   }

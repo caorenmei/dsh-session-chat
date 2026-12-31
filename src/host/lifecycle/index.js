@@ -6,7 +6,7 @@ import { createIdentity } from '../identity/index.js'
 import { check } from '../identity/keys.js'
 import { resolveSession } from '../identity/runtime.js'
 import { validateRecord } from '../identity/documents.js'
-import { AdminHandleRegistry } from '../runtime/index.js'
+import { AdminHandleRegistry, AdminRuntimeError } from '../runtime/index.js'
 import { canonical, cleanFiles, intents, publish, rollback, terminate } from './publication.js'
 import { work, currentBinding } from './work.js'
 
@@ -73,15 +73,39 @@ export function createLifecycle(ports) {
   const get = id => store.transaction(tx => read(tx, id, profileId))
   let tail = Promise.resolve()
   let ready = false
+  let closed = false
   let starting
-  function serialize(task, startup = false) {
+
+  function fenced(task) {
+    ports.signal?.throwIfAborted()
+    return ports.fence(valid => task(() => !ports.signal?.aborted && valid() === true))
+  }
+
+  function serialize(task) {
     const result = tail.then(() => {
-      check(startup || ready, 'NOT_READY')
-      ports.signal?.throwIfAborted()
-      return ports.fence(valid => task(() => !ports.signal?.aborted && valid() === true))
+      check(ready, 'NOT_READY')
+      return fenced(task)
     })
     tail = result.catch(() => {})
     return result
+  }
+
+  function startOnce() {
+    const restoring = tail.then(() => {
+      if (closed) throw new AdminRuntimeError('CLOSED')
+      return fenced(valid => startup(() => !closed && valid()))
+    })
+    // Seal readiness in the final reaction of the public barrier, after fence exit.
+    const barrier = restoring.then(restored => {
+      if (closed) throw new AdminRuntimeError('CLOSED')
+      ready = true
+      return restored
+    }, error => {
+      if (closed) throw new AdminRuntimeError('CLOSED', error)
+      throw error
+    })
+    tail = barrier.catch(() => {})
+    return barrier
   }
 
   const accepted = {
@@ -399,7 +423,9 @@ export function createLifecycle(ports) {
     const rows = await store.transaction(tx => tx.scan(groups).map(({ id }) => read(tx, id, profileId)))
     const admins = rows.filter(row => bound(row.record))
     for (const { record } of admins) await canonical(ports, record)
+    if (closed) throw new AdminRuntimeError('CLOSED')
     const restored = await registry.start(admins.map(({ record }) => pair(record)))
+    if (closed) throw new AdminRuntimeError('CLOSED')
     for (const { sessionId, state } of restored)
       if (state === 'owned') owned.set(sessionId, runtime.live(sessionId))
     for (const row of admins) {
@@ -412,7 +438,6 @@ export function createLifecycle(ports) {
     for (const { record } of rows)
       if (record.state !== 'deleted') await reconcileMembers(record.groupId, valid)
     check(valid() === true, 'UNVERIFIED')
-    ready = true
     return restored
   }
 
@@ -443,16 +468,21 @@ export function createLifecycle(ports) {
 
   return Object.freeze({
     start() {
-      starting ??= serialize(startup, true)
+      if (closed) return Promise.reject(new AdminRuntimeError('CLOSED'))
+      starting ??= startOnce()
       return starting
     },
     close() {
-      const closed = tail.then(() => {
-        ready = false
-        return registry.close()
+      closed = true
+      ready = false
+      // Stop the restore loop now. Other in-flight operations drain in FIFO order.
+      const draining = registry.phase === 'starting' ? registry.close() : tail.then(() => registry.close())
+      const closing = Promise.allSettled([tail, draining]).then(([, disposal]) => {
+        if (disposal.status === 'rejected') throw disposal.reason
+        owned.clear()
       })
-      tail = closed.catch(() => {})
-      return closed
+      tail = closing.catch(() => {})
+      return closing
     },
     command,
     observe(input) {

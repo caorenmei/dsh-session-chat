@@ -111,30 +111,50 @@ test('scope rejects unreadable, sandbox denial and hard-linked targets without f
   assert.equal(readFileSync(f.memberFile, 'utf8'), 'own')
 })
 
-test('paused is read-only, pending allows self only, new admin inherits group', async t => {
-  const f = await fixture(t)
-  const old = f.admin
-  const g = await f.write(old, group, 'keep')
-  await f.cmd('pause')
-  assert.deepEqual(await f.read(f.m, group), g)
-  await assert.rejects(f.write(f.m, member, 'x'), /PAUSED/)
-  await assert.rejects(f.write(old, group, 'x', g.revision), /PAUSED/)
-  await assert.rejects(f.correct(group, 'x', g.revision), /PAUSED/)
-  await f.cmd('resume')
-  await f.cmd('delete_admin_session', { sessionId: old.agent.session.id })
-  assert.equal((await f.row()).record.state, 'pending_rebind')
-  assert.deepEqual(await f.read(f.m, group), g)
-  await assert.rejects(f.write(old, group, 'x', g.revision))
-  await assert.rejects(f.write(f.m, group, 'x', g.revision))
-  await assert.rejects(f.correct(group, 'x', g.revision), /PENDING_REBIND/)
-  const own = await f.write(f.m, member, 'mine')
-  assert.deepEqual(await f.read(owner, member, id), own)
-  await f.cmd('rebind')
-  await assert.rejects(f.read(old, group))
-  assert.deepEqual(await f.read(f.admin, group), g)
-  const next = await f.write(f.admin, group, 'continued', g.revision)
-  assert.notEqual(g.author.bindingId, next.author.bindingId)
-})
+for (const state of ['active', 'paused']) {
+  test('pending from ' + state + ' preserves read-only memory until rebind', async t => {
+    const f = await fixture(t)
+    const old = f.admin
+    const g = await f.write(old, group, 'keep')
+    const m = await f.write(f.m, member, 'mine')
+    const original = f.revision
+    const saved = () => f.store.transaction(tx => ({
+      heads: tx.scan('memory.heads'), audit: tx.audit(),
+    }))
+    async function readOnly(reason, adminReason) {
+      const before = await saved()
+      await assert.rejects(f.write(f.m, member, 'x', m.revision), reason)
+      await assert.rejects(f.correct(member, 'x', m.revision), reason)
+      await assert.rejects(f.correct(group, 'x', g.revision), reason)
+      await assert.rejects(f.write(old, group, 'x', g.revision), adminReason)
+      await assert.rejects(f.write(f.m, group, 'x', g.revision))
+      assert.deepEqual(await saved(), before)
+      assert.equal(readFileSync(f.memberFile, 'utf8'), m.body)
+      assert.equal(readFileSync(f.groupFile, 'utf8'), g.body)
+      assert.deepEqual(await f.read(f.m, group), g)
+      assert.deepEqual(await f.read(f.m, member), m)
+      assert.deepEqual(await f.read(owner, member, id), m)
+    }
+    if (state === 'paused') {
+      await f.cmd('pause')
+      await readOnly(/PAUSED/, /PAUSED/)
+    }
+    await f.cmd('delete_admin_session', { sessionId: old.agent.session.id })
+    assert.equal((await f.row()).record.state, 'pending_rebind')
+    await readOnly(/PENDING_REBIND/, /FORBIDDEN/)
+    await f.cmd('rebind')
+    await assert.rejects(f.read(old, group))
+    await assert.rejects(f.service.write(f.m, original,
+      { ...member, body: 'stale', expectedRevision: m.revision }), /VERSION_CONFLICT/)
+    assert.deepEqual(await f.read(f.admin, group), g)
+    const next = await f.write(f.admin, group, 'continued', g.revision)
+    assert.notEqual(g.author.bindingId, next.author.bindingId)
+    const fixed = await f.correct(member, 'corrected', m.revision)
+    await assert.rejects(f.write(f.m, member, 'stale', m.revision), /VERSION_CONFLICT/)
+    assert.deepEqual(await f.read(f.m, member), fixed)
+    await f.write(f.m, member, 'updated', fixed.revision)
+  })
+}
 
 test('revocation retains bytes, rejoin requires explicit correction for old file', async t => {
   const f = await fixture(t)

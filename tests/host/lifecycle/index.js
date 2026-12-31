@@ -105,9 +105,13 @@ async function fixture(t) {
     cleanGroupMemory: () => { calls.push('memory'); return !f.memoryFail },
     workFacts: (_, tx) => tx.get('fixture', 'facts'),
   }
+  f.replace = () => {
+    f.api = createLifecycle({ ...ports, store: f.store })
+  }
+  f.ports = ports
   f.open = async () => {
     f.store = openStore(dataDir)
-    f.api = createLifecycle({ ...ports, store: f.store })
+    f.replace()
     return f.api.start()
   }
   f.close = async () => { await f.api.close(); await f.store.close() }
@@ -139,6 +143,90 @@ async function fixture(t) {
   f.end = () => f.cmd('delete_group', { confirmed: true })
   return f
 }
+
+test('close before start permanently rejects startup', async t => {
+  const f = await fixture(t)
+  await f.api.close()
+  f.replace()
+  const closing = f.api.close()
+  await assert.rejects(f.api.start(), { code: 'CLOSED' })
+  await closing
+  await assert.rejects(f.api.start(), { code: 'CLOSED' })
+  await assert.rejects(f.row(), /NOT_READY/)
+  assert.equal(f.live.size, 0)
+})
+
+test('close during resume drains a late handle and rejects the shared barrier', async t => {
+  const f = await fixture(t)
+  await f.create()
+  await f.api.close()
+  const entered = Promise.withResolvers()
+  const late = Promise.withResolvers()
+  const resume = f.ports.runtime.resumeOwnedAdmin
+  f.ports.runtime.resumeOwnedAdmin = async input => {
+    entered.resolve()
+    await late.promise
+    return resume(input)
+  }
+  f.replace()
+  const starting = f.api.start()
+  assert.equal(f.api.start(), starting)
+  const rejected = assert.rejects(starting, { code: 'CLOSED' })
+  await entered.promise
+  const queued = assert.rejects(f.row(), /NOT_READY/)
+  const closing = f.api.close()
+  await assert.rejects(f.api.start(), { code: 'CLOSED' })
+  late.resolve()
+  await Promise.all([closing, rejected, queued])
+  assert.equal(f.live.size, 0)
+  assert.deepEqual(f.calls, ['create', 'release', 'release'])
+  await assert.rejects(f.api.start(), { code: 'CLOSED' })
+  f.replace()
+  const restored = await f.api.start()
+  assert.equal(restored[0].held, true)
+  assert.ok(f.live.has(f.id))
+  assert.equal((await f.row()).record.state, 'active')
+})
+
+test('close after resume but before fence exit prevents readiness', async t => {
+  const f = await fixture(t)
+  await f.create()
+  await f.api.close()
+  const resumed = Promise.withResolvers()
+  const exit = Promise.withResolvers()
+  f.ports.fence = async task => {
+    const result = await task(() => true)
+    resumed.resolve()
+    await exit.promise
+    return result
+  }
+  f.replace()
+  const rejected = assert.rejects(f.api.start(), { code: 'CLOSED' })
+  await resumed.promise
+  assert.ok(f.live.has(f.id))
+  const closing = f.api.close()
+  exit.resolve()
+  await Promise.all([closing, rejected])
+  assert.equal(f.live.size, 0)
+  await assert.rejects(f.row(), /NOT_READY/)
+})
+
+test('ready instance stays closed across disposal failure and retry', async t => {
+  const f = await fixture(t)
+  await f.create()
+  const dispose = f.ports.runtime.disposeOwned
+  f.ports.runtime.disposeOwned = () => { throw Error('busy') }
+  const closing = f.api.close()
+  await assert.rejects(f.api.start(), { code: 'CLOSED' })
+  await assert.rejects(closing, /Admin disposal failed/)
+  assert.ok(f.live.has(f.id))
+  await assert.rejects(f.api.start(), { code: 'CLOSED' })
+  f.ports.runtime.disposeOwned = dispose
+  await f.api.close()
+  assert.equal(f.live.size, 0)
+  await assert.rejects(f.api.start(), { code: 'CLOSED' })
+  await assert.rejects(f.row(), /NOT_READY/)
+})
 
 test('owner-only create, closed inputs, mode, correlation, CAS and restart', async t => {
   const f = await fixture(t)
