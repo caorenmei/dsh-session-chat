@@ -10,11 +10,11 @@
 | M0.2 接口契约 | 完成，独立 Gate 0 R6 通过，冻结为 M1 基线 | `packages/contracts/`、`evidence/v04/M0.2/`、[`G0-r6-review.md`](../../reviews/v04/G0-r6-review.md) |
 | M0.3 Git 仓库基线 | 已完成 | 提交 `ef75368`（v0.4 规格、执行计划、历史可行性资料与探针） |
 
-## M1 探针（Gate 0 已通过，待启动）
+## M1 探针（Gate 1 PASS，2026-12-31）
 
-- M1.1 文件身份、签名绑定、运行时 caller、`group_self_check` 最小披露：`spikes/v04/identity/`。
-- M1.2 管理员句柄、删除失败、启动屏障、Desktop/HMR/禁用、浏览器保留：`spikes/v04/lifecycle/`。
-- M1.3 最小 Host+Client 包、条件入口、sidebarRight、忙回合/冷恢复：`spikes/v04/integration/`。
+- M1.1 文件身份、签名绑定、真实 DSH 运行时 caller/规范位置、`group_self_check` 最小披露：`spikes/v04/identity/`、[`M1.1 报告`](../../evidence/v04/M1.1/README.md)。20/20 身份测试、13 轮真实 DSH 工具调用、16/16 LF 清单通过。
+- M1.2 管理员句柄、删除失败、启动屏障：`spikes/v04/lifecycle/`、[`M1.2 报告`](../../evidence/v04/M1.2/README.md)。控制器先占拒绝与 Desktop/HMR/禁用/浏览器保留为已记录边界。
+- M1.3 最小 Host+Client 包、条件入口、sidebarRight、忙回合/冷恢复：`spikes/v04/integration/`、[`M1.3 报告`](../../evidence/v04/M1.3/README.md)。冷队列重复回放不自行唤醒，需新 requestId 提示/恢复，属已记录恢复要求。
 
 ## 历史可行性证据（v0.3 结论，不作为 v0.4 通过证据）
 
@@ -25,4 +25,5 @@
 ## Gate 复核
 
 - Gate 0：**PASS**，[最终裁决 `G0-r6-review.md`](../../reviews/v04/G0-r6-review.md)。此前五轮 FAIL 与修复证据保留：[初审](../../reviews/v04/G0.md)、[复审](../../reviews/v04/G0-rereview.md)、[R3](../../reviews/v04/G0-final-review.md)、[R4](../../reviews/v04/G0-r4-review.md)、[R5](../../reviews/v04/G0-r5-review.md)。M1 运行时、签名、UI、安装仍未验证。
-- Gate 1–6：按 [`execution-plan.md`](execution-plan.md) 逐门产出。
+- Gate 1：**PASS**（工作树快照），[复审 `G1-rereview.md`](../../reviews/v04/G1-rereview.md)。首次 FAIL 见 [`G1-review.md`](../../reviews/v04/G1-review.md)；G1-1 真实运行时调用链和 G1-2 LF 清单均已关闭。M2.1 可启动；M2.2/M2.3 依赖 M2.1，M2.4 依赖 M2.3。
+- Gate 2–6：按 [`execution-plan.md`](execution-plan.md) 逐门产出。
