@@ -5,7 +5,7 @@ import {DatabaseSync} from 'node:sqlite'
 import {is} from '../../packages/contracts/index.js'
 
 const root = resolve(import.meta.dirname,'../..')
-const dir = join(root,'evidence/v04/M6.1/e3b')
+const dir = join(root,'evidence/v04/M6.1',process.argv.includes('--regression')?'e4':'','e3b')
 const raw = readFileSync(join(dir,'e3b.ndjson'),'utf8')
 assert.doesNotMatch(raw,/direct-sample/)
 const rows = raw.trim().split('\n').map(JSON.parse)

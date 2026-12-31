@@ -27,6 +27,40 @@ export function local(ctx, profileId, store, runtime, signal) {
     return root
   }
   const sessionCaller = dshCaller(ctx, baseUrl)
+  // Private read capabilities, never accepted by session tools or targetExec.
+  const readers = new WeakMap()
+  function reader(header) {
+    const token = Object.freeze({})
+    readers.set(token,header)
+    return token
+  }
+  async function inspectHeader(id, expected) {
+    const workspace = registry.resolveBySession(id)
+    check(ctx.baseUrl === baseUrl && workspace?.id && workspace.sessionIds.includes(id),'session_unknown')
+    const lease = await ctx.sessionQuery.observeSession(id,{signal:timeout()})
+    try {
+      const {header,projections} = lease
+      check(header.id === id && header.agentPreset === 'standard' && (!expected ||
+        header.createdAt === expected.createdAt && header.cwd === expected.cwd),'session_unknown')
+      const values = projections?.values
+      // DSH projects explicit null for local. Missing projection is not local.
+      check(values?.workingDirectoryHost === null && values.workingDirectory,'unreachable')
+      const path = values.workingDirectory
+      const matches = await registry.findByMainDirectory(path)
+      check(matches.length === 1 && matches[0].id === workspace.id,'location_mismatch')
+      await directory(path)
+      const location = nativeLocation(hostId,path)
+      const agent = ctx.agents.get(id)
+      const status = archived(id) ? 'archived' : 'live'
+      const stable = () => ctx.baseUrl === baseUrl && registry.resolveBySession(id)?.id === workspace.id &&
+        ctx.agents.get(id) === agent && (!agent || wd.host(agent.session) === undefined &&
+          wd.get(agent.session) === path && agent.session.header.createdAt === header.createdAt) &&
+        archived(id) === (status === 'archived') && cwd(location) === path
+      check(stable(),'session_unknown')
+      witnesses?.push({id,stable})
+      return {profileId,sessionId:id,owned:true,status,location}
+    } finally { lease[Symbol.dispose]() }
+  }
   const deleted = id => store.transaction(tx => tx.get('integration.deleted', id))
   const archived = id => registry.archivedSessionIds.includes(id)
   let witnesses
@@ -52,6 +86,12 @@ export function local(ctx, profileId, store, runtime, signal) {
   })
   async function resolve(id, exec) {
     const agent = ctx.agents.get(id)
+    if (readers.has(exec)) {
+      const header = readers.get(exec)
+      check(header.id === id,'session_unknown')
+      return inspectHeader(id,header)
+    }
+    if (!exec && !agent && !await deleted(id)) return inspectHeader(id)
     const fact = await resolver(id, exec)
     if (fact.status !== 'absent') {
       const path = cwd(fact.location)
@@ -127,7 +167,8 @@ export function local(ctx, profileId, store, runtime, signal) {
     }
   }
   return {
-    roots, files, cwd, resolve, sessionCaller,
+    roots, files, cwd, resolve, sessionCaller, reader,
+    identityCaller:exec => readers.get(exec)?.id ?? sessionCaller(exec),
     canonical(id) {
       const root = roots().find(w => w.id === id)
       check(root)

@@ -6,6 +6,7 @@ export async function assemble(ctx, initializers) {
   const bootstrap = Object.freeze({
     get phase() { return phase },
     signal: controller.signal,
+    stop() { controller.abort() },
     // The registry can be injected before the standard preset is registered.
     async resolveStandardPreset() {
       controller.signal.throwIfAborted()

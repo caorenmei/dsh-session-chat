@@ -1,5 +1,6 @@
 import { is, sameLocation } from '../../../packages/contracts/index.js'
 import { check, digest } from '../identity/keys.js'
+import { discovered } from '../identity/documents.js'
 import { drain } from './work.js'
 
 export function selectDefault(groupId,canonical,candidates) {
@@ -66,7 +67,7 @@ export async function snapshot(ctx,s) {
       const prior = role === 'admin' ? row.adminArchived :
         row.inactive.some(b => b.bindingId === bindingId && b.status === 'archived')
       const archived = registry.archivedSessionIds.includes(sessionId)
-      if (prior === archived || !ctx.agents.get(sessionId)) continue
+      if (prior === archived) continue
       try {
         await lifecycle.observe({actor:'runtime',profileId:ports.profileId,groupId:id,sessionId,bindingId,
           expectedRevision:row.revision,correlationId:crypto.randomUUID(),action:archived?'archived':'live'})
@@ -76,27 +77,57 @@ export async function snapshot(ctx,s) {
     rows.push(row)
   }
   const live = rows.filter(row => row.record.state !== 'deleted')
-  const verified = new Map()
-  for (const w of registry.list()) for (const header of w.getSessionHeaders()) {
+  const candidatesByGroup = new Map(live.map(r => [r.record.groupId,[]]))
+  const issues = new Set(), scans = new Map(), overlays = new Map()
+  const unknown = reason => ({role:'unknown',state:'unverified',evidence:'unknown',
+    reason:is('VerificationReason',reason) ? reason : 'unreachable'})
+  for (const {header} of await ctx.sessionQuery.listSessions(ports.signal)) {
     const sessionId = header.id
-    if (header.agentPreset !== 'standard') continue
-    const {events} = await ctx.sessionQuery.readSession(sessionId)
-    const name = events.findLast(e => e.type === 'session/title')?.data.title?.trim() || sessionId
-    if (!registry.archivedSessionIds.includes(sessionId)) sessions.push({sessionId,name})
-    if (!live.length) continue
-    const exec = {agent:ctx.agents.get(sessionId)}
+    if (header.agentPreset !== 'standard' || !is('SessionId',sessionId)) continue
+    const exec = ports.reader(header)
+    let location, failure, name = sessionId
     const associations = []
-    let location
-    try { location = (await ports.resolve(sessionId,exec)).location } catch {}
-    for (const {record} of live) {
-      const { groupId, entries } = record
-      if (!entries.some(b => b.sessionId === sessionId || location && sameLocation(location,b.location))) continue
-      const identity = location ? await lifecycle.identity.query(exec,groupId)
-        : {role:'unknown',evidence:'unknown',state:'unverified',reason:'session_unknown'}
-      associations.push({groupId,identity})
-      if (location) verified.set(JSON.stringify([groupId,sessionId]),{sessionId,identity,location,createdAtMs:header.createdAt})
+    const archived = registry.archivedSessionIds.includes(sessionId)
+    try {
+      const {session,events} = await ctx.sessionQuery.readSession(sessionId)
+      check(session.id === sessionId && session.createdAt === header.createdAt &&
+        Number.isSafeInteger(header.createdAt) && header.createdAt >= 0,'session_unknown')
+      name = events.findLast(e => e.type === 'session/title')?.data.title?.trim() || sessionId
+      location = (await ports.resolve(sessionId,exec)).location
+    } catch (e) {
+      failure = unknown(e.message)
+      issues.add(failure.reason)
     }
-    if (!associations.length) continue
+    if (location && !archived) sessions.push({sessionId,name})
+    const related = new Set(live.filter(({record}) => record.entries.some(b =>
+      b.sessionId === sessionId || location && sameLocation(location,b.location)) ||
+      record.revoked.some(b => b.sessionId === sessionId)).map(r => r.record.groupId))
+    if (location) {
+      const key = JSON.stringify(location)
+      if (!scans.has(key)) {
+        const files = new Set()
+        try {
+          for (const folder of await (await ports.files(location)).list()) {
+            if (!folder.startsWith('g-')) continue
+            try { files.add(discovered(folder)) } catch { issues.add('unreadable') }
+          }
+        } catch { issues.add('unreachable') }
+        scans.set(key,files)
+      }
+      for (const id of scans.get(key))
+        if (!rows.some(r => r.record.groupId === id && r.record.state === 'deleted')) related.add(id)
+    }
+    for (const groupId of related) {
+      const identity = failure ?? await lifecycle.identity.query(exec,groupId)
+      if (!candidatesByGroup.has(groupId) && identity.role === 'unknown') {
+        const {state,reason} = identity
+        overlays.set(groupId,{groupId,state,reason})
+      }
+      associations.push({groupId,identity})
+      if (location) candidatesByGroup.get(groupId)?.push({sessionId,identity,location,createdAtMs:header.createdAt})
+    }
+    check(archived === registry.archivedSessionIds.includes(sessionId),'session_unknown')
+    if (!associations.length || archived) continue
     const memberships = associations.filter(a => is('EffectiveMember',a.identity))
     const icon = memberships.length ? 'lit' : associations.some(a => a.identity.role === 'unknown') ? 'unknown' : 'unlit'
     const entry = { targetName:name, selectedGroupId:associations[0].groupId, viewOnly:true,
@@ -110,7 +141,7 @@ export async function snapshot(ctx,s) {
     }
   }
   for (const { record, revision, cleanup } of rows) {
-    const {groupId,state,canonical,entries} = record
+    const {groupId,state,canonical} = record
     revisions[groupId] = revision
     if (state === 'deleted') { groups.push({groupId,state,cleanup}); continue }
     const room = await api.room(owner,revision,groupId)
@@ -118,7 +149,7 @@ export async function snapshot(ctx,s) {
       groups.push({groupId,state:'unverified',reason:'unreachable'})
       continue
     }
-    const candidates = entries.map(b => verified.get(JSON.stringify([groupId,b.sessionId]))).filter(Boolean)
+    const candidates = candidatesByGroup.get(groupId)
     const defaultView = selectDefault(groupId,canonical,candidates)
     groups.push({groupId,state,roomAvailable:true,managementAvailable:true,defaultView})
     const members = candidates.filter(c => is('EffectiveMember',c.identity)).map(({sessionId,identity}) =>
@@ -131,9 +162,10 @@ export async function snapshot(ctx,s) {
       }))
     rooms.push({groupId,members,messages:room.value,deliveries,...await workView(s,groupId,revision)})
   }
+  groups.push(...overlays.values())
   const panel = groups.length ? {groups} : {empty:'no_groups'}
   check(is('GroupPanel',panel))
-  return {status:'ready',panel,rooms,panes,directory,sessions,revisions,workspaces:ports.roots()}
+  return {status:'ready',instance:s.instance,panel,rooms,panes,directory,issues:[...issues],sessions,revisions,workspaces:ports.roots()}
 }
 
 // Keep bodies out of polling and member panes. The index supplies order and

@@ -26,6 +26,7 @@ export type GroupView = { locale?: string } & (
   | { status: 'loading' | 'error' }
   | {
       status: 'ready'
+      instance: string
       panel: GroupPanel
       revisions: Record<string,number>
       workspaces: Array<{id:string; path:string}>
@@ -38,6 +39,7 @@ export type GroupView = { locale?: string } & (
         attempts?: Attempt[]
         batches?: BatchProgress[]
       }>
+      issues?: string[]
       directory: SwitchConfirmation[]
       panes: MemberPane[]
     }
@@ -48,7 +50,7 @@ export type GroupView = { locale?: string } & (
 export interface GroupUiPort {
   getSnapshot(): GroupView
   subscribe(listener: () => void): () => void
-  navigate(sessionId: SessionId, groupId: GroupId): void
+  navigate(sessionId: SessionId, groupId: GroupId): Promise<void>
   // The picker supplies a target. The Host rechecks eligibility on every command.
   ownerCommand(command: Extract<OwnerCommand,{type:'readPrivate'}>): Promise<{groupId:GroupId
     threads:Array<{messageId:string;sessionId:SessionId;body:string;replies:Array<{messageId:string;body:string}>}>}>

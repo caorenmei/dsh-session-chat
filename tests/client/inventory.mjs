@@ -1,23 +1,27 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname,'../..')
-const write = process.argv.includes('--write')
+const revision = 'ed0ad150c034725740c6d456abf5d32bb43d5b42'
+const git = (...args) => execFileSync('git',args,{cwd:root})
+const historical = git('ls-tree','-r','--name-only',revision,'src/client','tests/client')
+  .toString().trim().split('\n')
+console.log('Historical M5 source and tests at',revision)
 const read = path => readFileSync(resolve(root,path))
 for (const n of [1,2,3,4]) {
   const base = 'evidence/v04/M5.'+n
-  const dirs = [base, 'src/client', 'tests/client']
-  const paths = dirs.flatMap(dir => readdirSync(resolve(root,dir))
-    .filter(name => name !== 'SHA256SUMS').map(name => dir+'/'+name))
+  const paths = historical.concat(readdirSync(resolve(root,base))
+    .filter(name => name !== 'SHA256SUMS').map(name => base+'/'+name))
   const manifest = paths.sort().map(path => {
-    const bytes = path.endsWith('.png') ? read(path) : Buffer.from(read(path).toString().replaceAll('\r\n','\n'))
+    const raw = historical.includes(path) ? git('show',revision+':'+path) : read(path)
+    const bytes = path.endsWith('.png') ? raw : Buffer.from(raw.toString().replaceAll('\r\n','\n'))
     const digest = createHash('sha256').update(bytes).digest('hex')
     return digest+'  '+path+'\n'
   }).join('')
   const file = base+'/SHA256SUMS'
-  if (write) writeFileSync(resolve(root,file),manifest)
   assert.equal(read(file).toString().replaceAll('\r\n','\n'),manifest)
   console.log(base,paths.length,'files verified')
 }

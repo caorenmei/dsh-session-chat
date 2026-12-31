@@ -6,7 +6,7 @@ import {DatabaseSync} from 'node:sqlite'
 import {is} from '../../packages/contracts/index.js'
 
 const root = resolve(import.meta.dirname,'../..')
-const rows = readFileSync(join(root,'evidence/v04/M6.1/e3/e3.ndjson'),'utf8').trim().split('\n').map(JSON.parse)
+const rows = readFileSync(join(root,'evidence/v04/M6.1',process.argv.includes('--regression')?'e4':'','e3/e3.ndjson'),'utf8').trim().split('\n').map(JSON.parse)
 const dom = label=>rows.find(r=>r.label===label).dom
 const events = rows.filter(r=>r.line?.startsWith('M13 ')).map(r=>JSON.parse(r.line.slice(4)))
 assert.equal(rows[0].stage,'e3')

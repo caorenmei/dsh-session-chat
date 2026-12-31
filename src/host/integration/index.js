@@ -49,11 +49,12 @@ export async function initialize(ctx,bootstrap) {
   let lifecycle, closing, tail = Promise.resolve()
   const close = () => closing ??= (async () => {
     await tail
-    if (lifecycle) await lifecycle.close().catch(() => lifecycle.close())
-    await store.close()
+    try {
+      if (lifecycle) await lifecycle.close().catch(() => lifecycle.close())
+    } finally { await store.close() }
   })()
   signal.addEventListener('abort',() => close().catch(() => console.error('Groups cleanup failed')),{once:true})
-  ctx.effect(() => close)
+  ctx.effect(() => () => { bootstrap.stop(); return close() })
   try {
     const ports = local(ctx,profileId,store,createDshPort(ctx,installModelSelection),signal)
     const custody = () => ({dataDir,workspaces:[...new Set(workspacePaths())]})
@@ -62,6 +63,7 @@ export async function initialize(ctx,bootstrap) {
       await store.transaction(tx => tx.insert('integration.keys',profileId,pin))
     }
     const pin = await store.transaction(tx => tx.get('integration.keys',profileId))
+    signal.throwIfAborted()
     const key = () => loadKey(custody(),pin)
     key()
     const owner = Object.freeze({})
@@ -83,20 +85,10 @@ export async function initialize(ctx,bootstrap) {
         return exec
       }
     })
-    lifecycle = createLifecycle({...ports, cleanGroupMemory:createMemoryCleanup(ports)})
+    lifecycle = createLifecycle({...ports,sessionCaller:ports.identityCaller, cleanGroupMemory:createMemoryCleanup(ports)})
     const restored = await lifecycle.start()
     signal.throwIfAborted()
     console.info('Groups restored administrators',restored.filter(r => r.held).length)
-    // Ordinary loads must follow exclusive recovery of every retained admin.
-    const rows = await store.transaction(tx => tx.scan('lifecycle.groups'))
-    for (const {value:{record}} of rows) {
-      if (record.state === 'deleted') continue
-      for (const {role,sessionId} of record.entries) {
-        if (role !== 'member' || registry.archivedSessionIds.includes(sessionId)) continue
-        signal.throwIfAborted()
-        try { await ports.targetExec(sessionId) } catch { console.warn('Groups member unavailable') }
-      }
-    }
     const query = sessions.identity.query
     sessions.identity.query = async (exec,id) => {
       const identity = await query(exec,id)
@@ -110,11 +102,16 @@ export async function initialize(ctx,bootstrap) {
       trigger:turn, warningShown:warnings.warningShown,
       transport:transport(ctx,signal)})
     function run(task) {
-      const result = tail.then(() => { signal.throwIfAborted(); return task() })
+      const result = tail.then(async () => {
+        signal.throwIfAborted()
+        const value = await task()
+        signal.throwIfAborted()
+        return value
+      })
       tail = result.catch(() => {})
       return result
     }
-    const service = { turn, warnings, run, ports, owner, memory, lifecycle, store, api }
+    const service = { instance:randomUUID(), turn, warnings, run, ports, owner, memory, lifecycle, store, api }
     register(ctx,defineTool,service,sessions)
     await run(async () => {
       const {failures} = await drain(service,true)

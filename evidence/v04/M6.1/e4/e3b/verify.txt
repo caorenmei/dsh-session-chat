@@ -1,0 +1,2 @@
+PASS Web DOM, 3 rejected sends, 6 closed hints, first claims and terminal results, 3 explicit replies, 3 negative sessions
+PASS stopped SQLite, 3 chains, 6 messages and receipts, exact RPC mappings, private parent and owner endpoint, no private body in audit

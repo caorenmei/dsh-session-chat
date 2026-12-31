@@ -11,7 +11,7 @@ export async function browser({ url, home, evidence, env, log, stage }) {
   env = { ...env, LOCALAPPDATA: join(home, 'AppData/Local'), APPDATA: join(home, 'AppData/Roaming') }
   const exe = join(process.env.ProgramFiles, 'Google/Chrome/Application/chrome.exe')
   const args = ['--headless=new', '--no-first-run', '--no-default-browser-check',
-    '--disable-background-networking', '--disable-sync', '--disable-extensions',
+    '--disable-background-networking', '--disable-quic','--proxy-server=http://127.0.0.1:1','--disable-sync', '--disable-extensions',
     '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
     '--remote-debugging-port=0', '--user-data-dir=' + dir, '--window-size=1440,960', 'about:blank']
   const child = spawn(exe, args, { cwd: home, env, stdio: 'ignore', windowsHide: true })
@@ -48,6 +48,7 @@ export async function browser({ url, home, evidence, env, log, stage }) {
     const dom = await evaluate(`({text:document.body.innerText.slice(0,5000),memory:document.querySelector('[name=correction]')?.value,
       buttons:[...document.querySelectorAll('button')].filter(b=>b.offsetWidth).map(b=>b.innerText),
       path:location.pathname, ready:document.readyState})`)
+    if (stage.startsWith('e4')) dom.targets = await evaluate(`[...document.querySelectorAll('[data-session]')].map(b=>[b.className,b.dataset.session,b.dataset.icon])`)
     if (stage === 'e3b') dom.text = dom.text.replaceAll('direct-sample','[private]')
     log({ label, dom })
     const { data } = await send('Page.captureScreenshot', { format: 'png' })
@@ -91,7 +92,8 @@ export async function browser({ url, home, evidence, env, log, stage }) {
     })()`)
     log({ clicked })
     await wait(600)
-    await flow({capture,log,evaluate,wait,send,stage})
+    const run = stage.startsWith('e4') ? (await import('./discovery.mjs')).discovery : flow
+    await run({capture,log,evaluate,wait,send,stage,home})
   } finally {
     if (ws?.readyState === 1) {
       await send('Browser.close').catch(() => {})

@@ -1,0 +1,14 @@
+Groups restored administrators 0
+@dsh-groups/plugin host disposed
+Groups restored administrators 0
+@dsh-groups/plugin host bootstrap ready
+@dsh-groups/plugin host disposed
+✔ unload after Host registration but before ready drains SQLite, route and scoped registrations (110.9467ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 256.4716

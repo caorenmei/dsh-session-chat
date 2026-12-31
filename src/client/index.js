@@ -109,7 +109,8 @@ window.__ModuleLoader__.load({
 
     function connect(scope) {
       let state = {status:'loading'}, last, active = true, serial = 0, busy = false
-      let retry
+      let retry, navigating
+      const lifetime = new AbortController()
       const changes = new Set()
       function freeze(value) {
         if (value && typeof value === 'object') {
@@ -129,11 +130,13 @@ window.__ModuleLoader__.load({
         const ticket = ++serial
         try {
           const response = await fetch('/dsh-groups/v04',{method:'POST',credentials:'same-origin',
-            headers:{'Content-Type':'application/json'},body:JSON.stringify(command),signal:AbortSignal.timeout(12000)})
+            headers:{'Content-Type':'application/json'},body:JSON.stringify(command),signal:AbortSignal.any([lifetime.signal,AbortSignal.timeout(12000)])})
           if (!response.ok) throw Error('Unavailable')
           const view = await response.json()
+          if (!active || ticket !== serial) throw Error('Expired')
           if (view.reply) return view.reply
-          if (ticket === serial) replace(view)
+          replace(view)
+          if (!command) return ticket
         } catch (error) {
           if (ticket === serial && !command) replace({status:'error'})
           if (command) throw error
@@ -142,9 +145,16 @@ window.__ModuleLoader__.load({
       scope.provide('groupUi',{
         getSnapshot:() => state,
         subscribe(fn) { changes.add(fn); return () => changes.delete(fn) },
-        navigate(id,groupId) {
-          if (state.directory?.some(d => d.target.sessionId === id && d.target.groups.some(g => g.groupId === groupId)))
-            scope.uiWorkspace.openSession(id)
+        async navigate(id,groupId) {
+          if (!active || busy || !state.directory?.some(d => d.target.sessionId === id &&
+              d.target.groups.some(g => g.groupId === groupId))) return
+          const expected = state, started = performance.now()
+          const pending = navigating = refresh()
+          const ticket = await pending
+          if (pending === navigating) navigating = undefined
+          if (active && !busy && ticket === serial && state === expected && performance.now()-started < 3000)
+            try { await scope.uiWorkspace.openSession(id) }
+            catch { if (state === expected) replace({status:'error'}) }
         },
         async ownerCommand(c) {
           if (busy || !active || state.status !== 'ready') throw Error('Unavailable')
@@ -163,11 +173,14 @@ window.__ModuleLoader__.load({
       scope.effect(() => {
         let timer
         async function poll() {
-          if (!busy) await refresh()
+          if (!busy && !navigating) await refresh()
           if (active) timer = setTimeout(poll,1500)
         }
         poll()
-        return () => { active = false; clearTimeout(timer); changes.clear() }
+        return () => { active = false; ++serial; lifetime.abort(); clearTimeout(timer)
+          state = {status:'error'}
+          changes.forEach(fn => fn())
+          changes.clear() }
       })
     }
 
@@ -221,18 +234,18 @@ window.__ModuleLoader__.load({
         if (view.status !== 'ready' || !dto || !dto.viewOnly || dto.grantsMembership !== false ||
             !dto.requiresConfirmation || !dto.target.groups.some(row => row.groupId === dto.selectedGroupId)) return null
         const { targetName, target:{ icon, groups } } = dto
-        const label = [t('switch'),targetName,t(icon),groups.length].join(' · ')
+        const label = [t('switch'),targetName,sessionId,t(icon),groups.length].join(' · ')
         const cancel = () => setRequest(null)
         return h('span',null,button(lineIcon(), event => {
           event.stopPropagation()
-          if (read() === view) setRequest({ view, groupId:dto.selectedGroupId })
-        }, { className:expanded ? 'dsg-btn' : 'dsg-icon', 'data-icon':icon, title:label, 'aria-label':label }),
-        request?.view === view && h(Dialog,{ title:t('switch') + ' · ' + targetName, cancel, confirm() {
+          if (read() === view) setRequest({ view, groupId:dto.selectedGroupId, expires:Date.now()+60000 })
+        }, { 'data-session':sessionId,className:expanded ? 'dsg-btn' : 'dsg-icon', 'data-icon':icon, title:label, 'aria-label':label }),
+        request?.view === view && h(Dialog,{ title:t('switch') + ' · ' + targetName + ' · ' + sessionId, cancel, confirm() {
           cancel()
-          if (read() === view) port.navigate(sessionId, request.groupId)
+          if (read() === view && Date.now() < request.expires) port.navigate(sessionId, request.groupId)
         } }, h('div',null,
           h('select',{ 'aria-label':t('groups'), value:request.groupId,
-            onChange:e => setRequest({ view, groupId:e.target.value }) },
+            onChange:e => setRequest({ ...request, groupId:e.target.value }) },
           groups.map(({groupId}) => h('option',{key:groupId,value:groupId},groupId))),
           groups.map(({ groupId, identity:i }) => h('p',{key:groupId},
             [groupId,t(i.role),t(i.state),t(i.reason)].filter(Boolean).join(' · '))),
@@ -254,7 +267,7 @@ window.__ModuleLoader__.load({
         if (!paneFor(view,sessionId)) return lost === sessionId ? note('lost') : null
         return button(t('groups'),() => {
           if (paneFor(read(),sessionId)) ctx.sidebarRight.openTab(id,{ params:{sessionId} })
-        },{ 'data-dsg':'header' })
+        },{ 'data-dsg':'header','data-session':sessionId })
       }
       function MemberPane({ sessionId, useTabInfo }) {
         const { tab } = useTabInfo()
@@ -265,11 +278,12 @@ window.__ModuleLoader__.load({
             tab.actions.close()
           }
         },[pane,sessionId,tab.actions])
-        return pane ? h('section',{className:'dsg-pane'},h('h2',null,t('groups')),
+        return pane ? h('section',{className:'dsg-pane','data-session':sessionId},h('h2',null,t('groups')),
           pane.groups.map(({groupId,identity}) => h('p',{key:groupId},groupId,' · ',t(identity.role),' · ',t(identity.state)))) : note('lost')
       }
       function Directory({ view }) {
         return h('section',null,h('h2',null,t('sessions')),
+          view.issues?.map(reason => h('p',{key:reason,role:'status'},t('unknown'),' · ',t(reason))),
           view.directory.length ? line(view.directory.map(({target:{sessionId}}) =>
             h(SessionEntry,{ key:sessionId, sessionId, expanded:true }))) : note('noSessions'))
       }

@@ -1,6 +1,45 @@
 # M6.1 · Host and live Web integration
 
-## Gate 5 E3b · 2026-12-31
+## Gate 5 E4 · local Web retest · 2026-12-31
+
+**PARTIAL overall. Gate 5 awaits independent review.** The matrix below supersedes the historical checkpoints for these scenarios. Windows, Node 25.9.0, installed DSH 0.4.0-rc.2 Web Host and Chrome 159. The runner creates fresh isolated homes, uses the local-only preload, dead Chrome proxy and an offline adapter. All conversation text and keys are synthetic. No current profile, installation, external provider, account or publication.
+
+| Scenario | Result | Observations |
+| --- | --- | --- |
+| Cold discovery and overlays | PASS | [Seed](e4/e4seed.ndjson) creates two groups and three standard sessions. [Cold trace](e4/e4cold.ndjson) includes owner snapshots, DOM targets and tool inventories. At idle both owned admins are present and all three ordinary agents are absent. A signed discovery document from the isolated test signer with no record yields file_only / missing_record. [Orphan](e4/file-only.png) and [after withdrawing the fixture](e4/directory.png) show unknown turning unlit on the same outsider. Effective membership takes priority. |
+| Confirmation and targets | PASS | [Cancel dialog](e4/cancel.png), [unchanged panel](e4/unchanged.png), [confirmed outsider](e4/outsider.png), [two associations](e4/multiple.png), [confirmed member](e4/confirmed.png). Fixture turns include the exact session ID so the conversation identifies the target independently of the header. A real refresh response held 3.3 seconds [did not navigate](e4/expired.png). A second owner request removed the target during confirmation and [the panel remained](e4/revoked-dialog.png). |
+| Selection, row slots and pane | PASS | Host validates all located candidates with DefaultSelection. [Newest ordinary](e4/latest.png), [archived](e4/archived.png), [mounted again](e4/before-loss.png), [loss after polling](e4/after-loss.png), [no eligible member](e4/empty-default.png). DSH can take the leading slot during [busy turns](e4/busy.png). The directory alternative stays available. Archive removes the target from the active directory and picker. A separate removal while the pane was open left the conversation in place and closed the pane after refresh. |
+| Host lifetime and retained Web page | PASS | The real Cordis fiber restarts with replacement handles, tool definitions and a fresh Host instance. [Retained tab](e4/retained.png) and [same profile page reload](e4/reconnected.png). Explicit [disposal](e4/disposed.png) removes both owned handles and all eight group tools, preserves ordinary handles, rejects a captured old tool and withdraws the HTTP route. The runner still terminates the enclosing test process after these checks. Bootstrap cancellation during initialization and late client response rejection are separate [automated tests](e4/results.txt). |
+| Disposal during startup | PASS | [Shutdown test](e4/shutdown.txt) suspends assembly after real integration registration, observes SQLite exclusion, unloads, rejects the late startup and tool, reopens the same store and starts again. This uses SDK factory and registration doubles. Live Cordis disposal above runs after readiness. |
+| External ownership and reapplication | PARTIAL | [Verifier](e4/verify.txt) and [raw events](e4/e4cold.ndjson). An independent DSH handle acquired an administrator after unload. Startup refused FOREIGN_HANDLE, released the other admin and preserved the external one. After the external owner released it, direct ctx.plugin application reopened the profile, restored both admins, eight tools and owner HTTP 200. [The client entry remained absent](e4/reloaded.png) after this bare Host registration. This differs from the successful in-place fiber restart with the original bundle. Testing the installed bundle manager's full disable/enable cycle remains outstanding. |
+| Offline suites and provenance | PASS | [Commands and output](e4/results.txt) for npm build, test and check (7 bootstrap), 48 integration, channel, UI and scheduling tests, 163 Host tests including overlaps, 20 reviewer cases including four observational G5 probes. [E3a regression](e4/e3/verify.txt) and [E3b regression](e4/e3b/verify.txt) use separate captures and stopped stores. Original M5 and prior M6.1 traces remain historical. |
+| Desktop shell, installed disable/enable, HMR and real login | BLOCKED | This run has an isolated Web CLI and a synthetic provider. No approved Desktop test profile, HMR harness or authorized account. No release claim. |
+
+Discovery uses public sessionQuery.listSessions, readSession and disposable observeSession projections, workspace registration, unique main-directory resolution, stable native location and scoped DSH FS. Only explicit null workingDirectoryHost is accepted for local discovery. Missing, remote, conflicting and ambiguous facts are ineligible. The private reader token is separate from live tool caller and target execution authentication. Effective ordinary members remain viewable in paused and pending groups per the frozen DTO. No ordinary preload at startup. Sending or executing work may load a real target.
+
+The client reconfirms against a fresh owner snapshot including Host instance, group revisions and identity outcomes. A newer ticket, changed snapshot, expired dialog (60 s), response taking 3 s or longer, or disposed channel prevents switching. Polling resumes after a navigation check and normally runs 1.5 s after a response. There is no atomic transaction between a successful Host read and DSH opening a view. External storage writers, directory aliases, remote execution and lost deletion receipts remain outside demonstrated coverage. The runner uses DOM clicks. Untouched blank DSH sessions can be hidden by the shell and their displayed conversation could not be independently identified in the initial trial. Idle administrators are checked in the directory and owner snapshots.
+
+### E4 reproduction
+
+Run from the repository root on the installed Windows environment. Web commands replace only their own E4 captures. Keep generated homes private. To repeat the offline suite, stage source, package metadata, contracts, scripts and tests in a fresh ignored copy with an empty .tmp directory. Use npm offline and the exact commands in results.txt there because G4 creates sibling scratch. Run the historical inventory in the original Git checkout.
+
+~~~powershell
+node --test tests/integration/shutdown.test.js
+node tests/e2e/run.mjs --e4
+node tests/e2e/verify-e4.mjs
+node tests/e2e/run.mjs --e3 --regression
+node tests/e2e/verify-e3.mjs --regression --inspect
+node tests/e2e/run.mjs --e3b --regression
+node tests/e2e/verify-e3b.mjs --regression --inspect
+node tests/client/inventory.mjs
+node evidence/v04/M6.1/check.mjs
+~~~
+
+M5 verification reads **src/client and tests/client at ed0ad150c034725740c6d456abf5d32bb43d5b42** via git ls-tree and git show. The evidence files and original manifests come from the checkout. It verifies 8, 8, 8 and 23 files and the saved M5 browser sequence. This does not validate current client sources. The M6.1 inventory covers current source, tests and captures. The aggregate offline log predates the separate shutdown test. Refresh it deliberately with check.mjs --write after regeneration.
+
+For remaining Desktop acceptance on an approved isolated test machine, stage the same test bundle, offline provider, policy and work folder as run.mjs in a new Desktop-only DSH_HOME with separate OS user data. Start the installed Desktop wrapper with that profile and verify the displayed home before continuing. Create two groups and two ordinary members, open the latest member pane, retain a Web tab, then disable Groups from plugin management. Check for absent route, tools, handles, slots and polling, and reopen the store exclusively. Re-enable and check single registrations, restored administrators before readiness and reconnection of both views. Repeat with the supported development HMR launcher by rebuilding the plugin during startup and while a confirmation is open. Verify cancellation of the old request, no duplicate tabs or effects, and successful restart. For account-specific testing use a separately authorized isolated test account through the official sign-in UI and repeat the owner flow. Do not record credentials or URL tokens.
+
+## Historical Gate 5 E3b · 2026-12-31
 
 **PASS for the isolated local Web messaging scenarios. Gate 5 awaits independent re-review. E4 remains open.** DSH 0.4.0-rc.2 Web, Windows, Node 25.9.0 and headless Chrome 159.0.8154.108. No install, account, external service or current profile. The [controlled LlmAdapter](../../../tests/e2e/provider.js) selects real native tools from the session turn and generates deterministic replies using claimed content. Native queueing, session identities, tool execution, SQLite, HTTP and rendering run on the product path. No reply comes from a final-answer scan or browser insertion.
 
