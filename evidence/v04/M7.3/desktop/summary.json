@@ -1,0 +1,356 @@
+{
+  "result": "PASS",
+  "node": "v25.9.0",
+  "testFixture": {
+    "provision": true,
+    "policy": {
+      "hops": 6,
+      "deliveries": 20,
+      "rate": 30,
+      "quota": 100,
+      "windowDurationMs": 60000,
+      "quotaUnit": "test",
+      "costs": {
+        "wake": 1,
+        "claim": 2,
+        "reply": 3,
+        "retry": 2,
+        "dispatch": 5
+      }
+    }
+  },
+  "launches": [
+    {
+      "name": "init",
+      "pid": 36556,
+      "desktop": "0.4.0-rc.2",
+      "initialized": true,
+      "passed": true,
+      "taskkill": 0,
+      "stopped": true,
+      "stdout": "init.stdout.txt",
+      "stderr": "init.stderr.txt"
+    },
+    {
+      "name": "core",
+      "pid": 37748,
+      "desktop": "0.4.0-rc.2",
+      "initial": {
+        "entry": true,
+        "panel": true,
+        "empty": true,
+        "group": false
+      },
+      "http": 200,
+      "status": "ready",
+      "instance": "ff3d73e3-d119-48c5-833d-80db4ac961f0",
+      "empty": "no_groups",
+      "saved": {
+        "groupId": "44a01a0eab2b85ba999f79d3ad315323",
+        "admin": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
+        "role": "admin",
+        "state": "active",
+        "messageId": "f9eca160-d0d2-4a0c-9c80-1b37b5189480",
+        "body": "desktop acceptance",
+        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "revision": 1
+      },
+      "ui": {
+        "entry": true,
+        "panel": true,
+        "empty": false,
+        "group": true
+      },
+      "marker": {
+        "format": "groups-fresh-v1",
+        "version": "0.4.0"
+      },
+      "passed": true,
+      "taskkill": 0,
+      "stopped": true,
+      "stoppedInbox": {
+        "rows": 1,
+        "recipient": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
+        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "status": "queued"
+      },
+      "stdout": "core.stdout.txt",
+      "stderr": "core.stderr.txt"
+    },
+    {
+      "name": "restart",
+      "pid": 19468,
+      "desktop": "0.4.0-rc.2",
+      "ui": {
+        "entry": true,
+        "panel": true,
+        "empty": false,
+        "group": true
+      },
+      "http": 200,
+      "status": "ready",
+      "instance": "d76fec59-9970-4960-9808-fced3283cf8c",
+      "saved": {
+        "groupId": "44a01a0eab2b85ba999f79d3ad315323",
+        "admin": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
+        "role": "admin",
+        "state": "active",
+        "messageId": "f9eca160-d0d2-4a0c-9c80-1b37b5189480",
+        "body": "desktop acceptance",
+        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "revision": 1
+      },
+      "passed": true,
+      "taskkill": 0,
+      "stopped": true,
+      "stoppedInbox": {
+        "rows": 1,
+        "recipient": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
+        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "status": "queued"
+      },
+      "stdout": "restart.stdout.txt",
+      "stderr": "restart.stderr.txt"
+    },
+    {
+      "name": "disable",
+      "pid": 23568,
+      "desktop": "0.4.0-rc.2",
+      "ui": {
+        "entry": true,
+        "panel": true,
+        "empty": false,
+        "group": true
+      },
+      "http": 200,
+      "status": "ready",
+      "instance": "04640ac5-70db-40ec-b85f-cf6fe714fd76",
+      "saved": {
+        "groupId": "44a01a0eab2b85ba999f79d3ad315323",
+        "admin": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
+        "role": "admin",
+        "state": "active",
+        "messageId": "f9eca160-d0d2-4a0c-9c80-1b37b5189480",
+        "body": "desktop acceptance",
+        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "revision": 1
+      },
+      "afterDisable": {
+        "handle": false,
+        "tools": []
+      },
+      "disabled": {
+        "http": 405,
+        "entry": false,
+        "panel": false,
+        "empty": false,
+        "group": false
+      },
+      "passed": true,
+      "taskkill": 0,
+      "stopped": true,
+      "stoppedInbox": {
+        "rows": 1,
+        "recipient": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
+        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "status": "queued"
+      },
+      "stdout": "disable.stdout.txt",
+      "stderr": "disable.stderr.txt"
+    },
+    {
+      "name": "cold-disabled",
+      "pid": 30284,
+      "desktop": "0.4.0-rc.2",
+      "beforeEnable": {
+        "handle": false,
+        "tools": []
+      },
+      "disabled": {
+        "http": 503,
+        "entry": false,
+        "panel": false,
+        "empty": false,
+        "group": false
+      },
+      "afterEnable": {
+        "handle": true,
+        "tools": [
+          "group_self_check",
+          "group_room",
+          "group_memory_read",
+          "group_memory_write",
+          "group_dispatch",
+          "group_claim",
+          "group_result",
+          "group_reply"
+        ]
+      },
+      "ui": {
+        "entry": true,
+        "panel": true,
+        "empty": false,
+        "group": true
+      },
+      "http": 200,
+      "status": "ready",
+      "instance": "7d322920-a84d-4794-9a6f-86b23046f34c",
+      "saved": {
+        "groupId": "44a01a0eab2b85ba999f79d3ad315323",
+        "admin": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
+        "role": "admin",
+        "state": "active",
+        "messageId": "f9eca160-d0d2-4a0c-9c80-1b37b5189480",
+        "body": "desktop acceptance",
+        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "revision": 1
+      },
+      "passed": true,
+      "taskkill": 0,
+      "stopped": true,
+      "stoppedInbox": {
+        "rows": 1,
+        "recipient": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
+        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "status": "queued"
+      },
+      "stdout": "cold-disabled.stdout.txt",
+      "stderr": "cold-disabled.stderr.txt"
+    },
+    {
+      "name": "cold-enabled",
+      "pid": 39576,
+      "desktop": "0.4.0-rc.2",
+      "ui": {
+        "entry": true,
+        "panel": true,
+        "empty": false,
+        "group": true
+      },
+      "http": 200,
+      "status": "ready",
+      "instance": "4a95e4e3-f8cd-4836-a68c-fb9265122812",
+      "saved": {
+        "groupId": "44a01a0eab2b85ba999f79d3ad315323",
+        "admin": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
+        "role": "admin",
+        "state": "active",
+        "messageId": "f9eca160-d0d2-4a0c-9c80-1b37b5189480",
+        "body": "desktop acceptance",
+        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "revision": 1
+      },
+      "enabled": {
+        "handle": true,
+        "tools": [
+          "group_self_check",
+          "group_room",
+          "group_memory_read",
+          "group_memory_write",
+          "group_dispatch",
+          "group_claim",
+          "group_result",
+          "group_reply"
+        ]
+      },
+      "passed": true,
+      "taskkill": 0,
+      "stopped": true,
+      "stoppedInbox": {
+        "rows": 1,
+        "recipient": "df404b3f-bd36-4a64-a23f-7dfb6761c41e",
+        "deliveryId": "48239f25-70e2-449a-89d1-efced26b138d",
+        "status": "queued"
+      },
+      "stdout": "cold-enabled.stdout.txt",
+      "stderr": "cold-enabled.stderr.txt"
+    },
+    {
+      "name": "refusal-init",
+      "pid": 8656,
+      "desktop": "0.4.0-rc.2",
+      "initialized": true,
+      "passed": true,
+      "taskkill": 0,
+      "stopped": true,
+      "stdout": "refusal-init.stdout.txt",
+      "stderr": "refusal-init.stderr.txt"
+    },
+    {
+      "name": "refusal",
+      "pid": 34088,
+      "desktop": "0.4.0-rc.2",
+      "hostDisposed": true,
+      "http": 405,
+      "passed": true,
+      "taskkill": 0,
+      "stopped": true,
+      "stdout": "refusal.stdout.txt",
+      "stderr": "refusal.stderr.txt"
+    }
+  ],
+  "cleanup": [
+    {
+      "home": "v04-desktop-yx5Nrp",
+      "pids": [
+        36556,
+        37748,
+        19468,
+        23568,
+        30284,
+        39576
+      ],
+      "remaining": [],
+      "removed": true
+    },
+    {
+      "home": "v04-desktop-j2Vpwo",
+      "pids": [
+        8656,
+        34088
+      ],
+      "remaining": [],
+      "removed": true
+    }
+  ],
+  "candidate": {
+    "artifact": "dsh-groups-plugin-0.4.0.tgz",
+    "sha256": "dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da",
+    "files": 42
+  },
+  "install": {
+    "name": "@dsh-groups/plugin",
+    "version": "0.4.0",
+    "files": 42,
+    "sha256": "dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da",
+    "registrations": 1
+  },
+  "restart": {
+    "provision": false,
+    "keyUnchanged": true,
+    "configUnchanged": true
+  },
+  "finalInstall": {
+    "name": "@dsh-groups/plugin",
+    "version": "0.4.0",
+    "files": 42,
+    "sha256": "dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da",
+    "registrations": 1
+  },
+  "refusalInstall": {
+    "name": "@dsh-groups/plugin",
+    "version": "0.4.0",
+    "files": 42,
+    "sha256": "dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da",
+    "registrations": 1
+  },
+  "refusal": {
+    "before": {
+      "store/host.sqlite": "28606cb997e7afb8039c21f1e03b56ac5db5b5ff70b77c5b27875d6ffadc2db9"
+    },
+    "after": {
+      "store/host.sqlite": "28606cb997e7afb8039c21f1e03b56ac5db5b5ff70b77c5b27875d6ffadc2db9"
+    },
+    "marker": false
+  }
+}

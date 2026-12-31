@@ -1,22 +1,31 @@
 >>> node tests/release/regress.mjs
-Fresh archive .tmp\v04-m73-gwFi4m\dsh-groups-plugin-0.4.0.tgz 21b4416d4fa353441eb93b184e52486f41923ffa9dad68e8d652cce681d5e7a4
+Fresh archive .tmp\v04-m73-pOiK36\dsh-groups-plugin-0.4.0.tgz dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
+Groups request failed UNAVAILABLE
 Groups request failed UNAVAILABLE
 Groups request failed UNAVAILABLE
 Groups request failed UNAVAILABLE
 Groups request failed UNAVAILABLE
 Groups pending wake UNKNOWN_HANDOFF
-✔ default uses current exact ordinary candidates and rejects mixed states (1.7999ms)
-✔ HTTP ownership is authenticated before parsing input (1.1392ms)
-✔ private command, protected lookup, forged input, removal, suspended queues and ambiguous handoff (705.2653ms)
-✔ queue transport sends closed hints only and requires positive receipt (0.7895ms)
-✔ owner multi-target validation precedes every write and wake, including stale bindings (611.6379ms)
-✔ registered replies inherit visibility and owner inbox preserves the original endpoint (855.114ms)
+✔ default uses current exact ordinary candidates and rejects mixed states (1.7097ms)
+✔ owner route accepts Web same-origin and Desktop proxy metadata only on loopback (2.0257ms)
+✔ private command, protected lookup, forged input, removal, suspended queues and ambiguous handoff (700.2242ms)
+✔ queue transport sends closed hints only and requires positive receipt (0.7442ms)
+✔ owner multi-target validation precedes every write and wake, including stale bindings (620.1711ms)
+✔ registered replies inherit visibility and owner inbox preserves the original endpoint (832.3359ms)
 missing 4 reopens, 3 distinct deliveries, 3 grants, 1 revoked, 2 results
 wrong signed binding 4 reopens, 3 distinct deliveries, 3 grants, 1 revoked, 2 results
 malformed 4 reopens, 3 distinct deliveries, 3 grants, 1 revoked, 2 results
-✔ R2 delayed callback and generation rollover / missing (1262.4589ms)
-✔ R2 delayed callback and generation rollover / wrong signed binding (1096.2574ms)
-✔ R2 delayed callback and generation rollover / malformed (918.6908ms)
+✔ R2 delayed callback and generation rollover / missing (1238.7306ms)
+✔ R2 delayed callback and generation rollover / wrong signed binding (1112.5211ms)
+✔ R2 delayed callback and generation rollover / malformed (912.9985ms)
 ℹ tests 9
 ℹ suites 0
 ℹ pass 9
@@ -24,5 +33,5 @@ malformed 4 reopens, 3 distinct deliveries, 3 grants, 1 revoked, 2 results
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 3478.9727
+ℹ duration_ms 3471.5524
 exit 0

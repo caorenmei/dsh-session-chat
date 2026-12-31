@@ -1,6 +1,7 @@
 {
   "name": "@dsh-groups/plugin",
   "version": "0.4.0",
+  "license": "MIT",
   "engines": {
     "node": ">=22.13.0"
   },
@@ -21,11 +22,15 @@
   "dshTarget": "0.4.0-rc.2",
   "node": "v25.9.0",
   "artifact": "dsh-groups-plugin-0.4.0.tgz",
-  "sha256": "21b4416d4fa353441eb93b184e52486f41923ffa9dad68e8d652cce681d5e7a4",
+  "sha256": "dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da",
   "files": [
     {
+      "path": "LICENSE",
+      "sha256": "a3348ef426de9deed0d34470b74943272e06a89f28f69ded0a98231c7bc0375a"
+    },
+    {
       "path": "README.md",
-      "sha256": "1b08dd80be2a13209ca9365239c6820e6b8361d99d0d8d066e696f8c664b21e9"
+      "sha256": "36c822d52da8df1c58d60c8c35300e19d4f0d15df495f0403bf228d4a646092f"
     },
     {
       "path": "cordis.patch.yml",
@@ -33,7 +38,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "06ea31ca1a93d9cf4414a1af3a11b571cfdd446b53119dd2e933e3f2fca9a595"
+      "sha256": "597929654f5d6a0106f46cb9cca1573fa3e045d140a0c06130d9ea74051cdee9"
     },
     {
       "path": "packages/contracts/index.d.ts",
@@ -97,7 +102,7 @@
     },
     {
       "path": "src/host/identity/keys.js",
-      "sha256": "b3eb012fc0284305ae0bd3617f5ab0fb20c9431362f0cab43d3d9d13484b384a"
+      "sha256": "4bd797fbf342c4a4109f310a9c403364ad1be963ecbbbade1fad35f2748f9b1d"
     },
     {
       "path": "src/host/identity/runtime.js",
@@ -105,7 +110,7 @@
     },
     {
       "path": "src/host/integration/index.js",
-      "sha256": "52c7fe789c93f3a47b7eb876039da34b35ebbf42bb627ee0fbab07d569974701"
+      "sha256": "064600180ed5ac67eb675c562a545cadb70df1174dcb084be0bd5e11e7f9b413"
     },
     {
       "path": "src/host/integration/local.js",
@@ -113,7 +118,7 @@
     },
     {
       "path": "src/host/integration/ui.js",
-      "sha256": "ceebe364ce8b06af3d3b8ba224f05ecde15b19d3284f5b1312ceb63986f80d8b"
+      "sha256": "2740c70f9690570ba5d9a36bb7c843b9e6482fc74f4bd0e59946900027077ee8"
     },
     {
       "path": "src/host/integration/work.js",

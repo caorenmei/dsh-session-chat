@@ -1,28 +1,65 @@
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
-import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { inventory } from '../../../tools/release/pack.mjs'
 
-const evidence = 'evidence/v04/M7.1'
-const sums = evidence+'/SHA256SUMS'
-const lf = path => readFileSync(path,'utf8').replaceAll('\r\n','\n')
-const artifact = JSON.parse(lf(evidence+'/manifest.json'))
-const digest = path => createHash('sha256').update(lf(path)).digest('hex')
-assert.equal(artifact.files.length,41)
-inventory(artifact.files.map(f=>f.path))
-assert.equal(lf(evidence+'/artifact.sha256'),
-  artifact.sha256+'  '+artifact.artifact+'\n'+digest(evidence+'/manifest.json')+'  manifest.json\n')
-const results = lf(evidence+'/results.txt')
-assert.deepEqual([...results.matchAll(/^ℹ pass (\d+)$/gm)].map(m=>m[1]),['7','7','4'])
-assert.equal(results.match(/^ℹ skipped 0$/gm)?.length,3)
-assert.equal(results.match(/^exit 0$/gm)?.length,8)
-assert.equal(results.split(artifact.sha256).length-1,3)
-assert.match(lf(evidence+'/yaml.txt'),/Workflow YAML parsed.*\nexit 0\n$/)
-for (const {path,sha256} of artifact.files) assert.equal(digest(path),sha256,path)
-const files = ['.github/workflows/release.yml','scripts/build.mjs','tests/bootstrap/bootstrap.test.mjs',
-  'spikes/v04/integration/local.cjs',...artifact.files.map(entry => entry.path),
-  ...[evidence,'tools/release','tests/release'].flatMap(dir => readdirSync(dir).map(name => dir+'/'+name))]
-const text = files.sort().filter(path => path !== sums).map(path => digest(path)+'  '+path+'\n').join('')
-if (process.argv.includes('--write')) writeFileSync(sums,text)
-else assert.equal(lf(sums),text)
-console.log(files.filter(path => path !== sums).length,'LF-normalized files,',artifact.files.length,'artifact sources verified')
+const dir = 'evidence/v04/M7.1'
+export const read = path => readFileSync(path,'utf8').replaceAll('\r\n','\n')
+const digest = path => createHash('sha256').update(read(path)).digest('hex')
+const log = name => read(dir+'/'+name)
+const sha = 'dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da'
+const manifestHash = 'f84e65ed77ee47a1d8437f42e9339a9a037e913da3d6b794a35e561825136416'
+export const manifest = JSON.parse(log('manifest.json'))
+assert.equal(digest(dir+'/manifest.json'),manifestHash)
+assert.equal(manifest.sha256,sha)
+assert.equal(manifest.files.length,42)
+const paths = manifest.files.map(f=>f.path)
+inventory(paths)
+for (const {path,sha256} of manifest.files) assert.equal(digest(path),sha256,path)
+assert.equal(log('artifact.sha256'),sha+'  '+manifest.artifact+'\n'+manifestHash+'  manifest.json\n')
+
+export function passed(output,n) {
+  assert.equal(output.match(/^✔ /gm)?.length,n)
+  assert.ok(output.includes('ℹ tests '+n+'\nℹ suites 0\nℹ pass '+n+
+    '\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\n'))
+  assert.deepEqual(output.match(/^exit .*$/gm),['exit 0'])
+  assert.ok(output.endsWith('exit 0\n'))
+}
+
+const runs = log('results.txt').split(/^>>> node /m)
+assert.equal(runs.shift(),'')
+assert.deepEqual(runs.map(r=>r.split('\n')[0]),['--run build','--run check','--run test',
+  '--test tests/release/pack.test.mjs tests/release/load.test.mjs'])
+assert.equal(runs[0],'--run build\nHost and Web entries validated (source build)\nexit 0\n')
+passed(runs[1],7)
+passed(runs[2],7)
+passed(runs[3],4)
+for (const phrase of [manifest.artifact+' '+sha+' DSH_HOME ',manifest.artifact+' '+sha+' 42 files',
+  'Manager registered @dsh-groups/plugin verified 42 files','Chrome opened Groups panel, owner POST 200 ready no_groups',
+  'missing file diagnostics false','Loopback listener closed']) assert.ok(runs[3].includes(phrase),phrase)
+assert.equal(log('yaml.txt'),'>>> ELECTRON_RUN_AS_NODE=1 "DeepSeek Harness.exe" tests/release/workflow.cjs\n'+
+  'Workflow YAML parsed. Triggers, read permission and four commands verified locally.\nexit 0\n')
+export const ci = JSON.parse(log('github-actions.txt'))
+assert.deepEqual(ci,{workflowName:'Release artifact',databaseId:52980198987,status:'completed',
+  conclusion:'success',headSha:'2a48ba0a9ca800f7d7efe5b5eae68850a60c5014',
+  url:'https://github.com/caorenmei/dsh-ai-group/actions/runs/52980198987'})
+for (const value of [sha,ci.url,'2a48ba0']) assert.ok(log('README.md').includes(value))
+
+function walk(folder) {
+  return readdirSync(folder,{withFileTypes:true}).flatMap(entry=>{
+    const path = folder+'/'+entry.name
+    return entry.isDirectory() ? walk(path) : [path]
+  })
+}
+export function verifyIndex(folder,extra,write) {
+  const sums = folder+'/SHA256SUMS'
+  const files = [...paths,'scripts/build.mjs','.github/workflows/release.yml','.gitattributes',
+    'tests/bootstrap/bootstrap.test.mjs','spikes/v04/integration/local.cjs',
+    ...[dir,'tools/release','tests/release'].flatMap(walk),...extra].filter(path=>path!==sums).sort()
+  const index = files.map(path=>digest(path)+'  '+path+'\n').join('')
+  if (write) writeFileSync(sums,index)
+  assert.equal(read(sums),index)
+  console.log(folder,files.length,'LF-normalized files and 42 artifact inputs verified')
+}
+verifyIndex(dir,[],import.meta.main && process.argv.includes('--write'))
+export { walk }

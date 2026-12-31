@@ -1,4 +1,4 @@
-Logged Chrome and DSH PIDs checked: 16. Matching test processes remaining: 0.
-.tmp\v04-m73-0Bo3tI absent
-.tmp\v04-m73-5AU1sb absent
-.tmp\v04-m73-LdK3mg absent
+Read-only Win32_Process check at 2026-12-31T14:27:59.8875205Z
+Matching test processes (v04-desktop- plus six alphanumerics or recorded PID): 0.
+v04-desktop-yx5Nrp removed=True remaining=[] exists=False
+v04-desktop-j2Vpwo removed=True remaining=[] exists=False

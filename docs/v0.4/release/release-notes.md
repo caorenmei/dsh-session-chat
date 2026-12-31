@@ -1,6 +1,12 @@
 # DSH 群组插件 v0.4.0 发布候选说明
 
-状态：**发布候选（Release Candidate），未对外发布**。版本号 `0.4.0` 是仓库内候选构件版本，不代表已在 GitHub 发布或可投入生产。仓库名为 `dsh-ai-group`。采用 MIT 许可证，Copyright (c) 2026 caorenmei。
+**Desktop 验收通过，待独立 Gate6 复审与发布**。候选包 `dsh-groups-plugin-0.4.0.tgz` 含 42 个文件，采用 MIT 许可证，Copyright (c) 2026 caorenmei。尚未发布 GitHub Release 或 npm 包。
+
+SHA-256 为 `dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da`。
+
+[M7.3 真实 Desktop 隔离验收](../../../evidence/v04/M7.3/README.md)的 8 次启动全部通过，覆盖全新安装、群组面板、建群和公开消息、重启持久化、停用与重新启用，以及拒绝无标记存储。解包后的授权与隐私回归通过 9/9。
+
+[公开仓库 dsh-ai-group](https://github.com/caorenmei/dsh-ai-group) 首次推送 `2a48ba0` 的 [Release artifact 工作流](https://github.com/caorenmei/dsh-ai-group/actions/runs/52980198987)已通过。最终证据提交推送后将重新运行，结果以仓库记录为准。
 
 ## 本候选提供
 
@@ -12,21 +18,17 @@
 
 ## 安装与支持范围
 
-- 本轮仅验收 Desktop，最终证据与 Gate 6 复核待完成。Web 测试仅用于回归。宿主目标为 DSH Desktop 0.4.0-rc.2，Node.js 最低版本为 22.13.0，需支持 `node:sqlite`。
+- 本轮仅验收 DSH Desktop 0.4.0-rc.2。Web 测试仅用于回归。Node.js 最低版本为 22.13.0，需支持 `node:sqlite`。
 - 仅支持全新安装和全新存储。首次打开 Desktop 初始化 profile 后完全退出，再用宿主 CLI 添加候选包。首次启动前 `<profile>/groups-v04` 必须不存在，需配置预算并允许首次创建密钥。
 - 同版本重启会在打开 SQLite 前核对 `clean-install.json`，缺失或无效时报 `unsupported_store`。不支持升级、回滚、数据迁移、复用开发版存储或恢复历史授权。
 - 仅支持同一 Host/profile 内已注册的本地工作区。文件写入沿用目标会话的 DSH 权限与沙箱策略，只读会话不能写入。插件不另设文件权限，也不支持远端主机或远端文件系统。
 
-## 历史回归记录与参考资料
+- 拆解派发需要宿主提供受信任的 `groupPlanner`。真实账号登录、真实模型规划和热重载（HMR）不在本轮验收范围内。
 
-以下历史记录不代表当前候选包已经通过 Desktop 验收。
+## 参考资料
 
 - 规格与用例：[`../spec/v0.4-spec.md`](../spec/v0.4-spec.md)
 - 质量门记录：[`reviews/v04/`](../../../reviews/v04)；Gate 0–4 与本地范围 Gate 5 通过记录、各轮失败/修复证据均保留。
 - M6.1 端到端证据：[`evidence/v04/M6.1/README.md`](../../../evidence/v04/M6.1/README.md)
 - M7.1 构件、离线安装与客户端加载：[`evidence/v04/M7.1/README.md`](../../../evidence/v04/M7.1/README.md)
 - 用户手册：[`../user/guide.md`](../user/guide.md)
-
-## 待验证事项
-
-托管 CI、真实账号登录、真实模型规划和热重载尚无最终验证结论。拆解派发需要宿主配置受信任的 `groupPlanner`。当前候选未发布到 GitHub 或 npm，正式发布仍需单独授权。

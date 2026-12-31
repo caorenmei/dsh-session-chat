@@ -1,6 +1,6 @@
 # DSH 群组插件
 
-面向 DeepSeek Harness Desktop `0.4.0-rc.2` 的群组协作插件。**v0.4.0 发布候选，尚未发布**。本轮仅验收 Desktop，最终证据与发布复核待完成。Web 测试只用于回归。
+面向 DeepSeek Harness Desktop `0.4.0-rc.2` 的群组协作插件，版本 **v0.4.0**。仅验收 Desktop；Web 测试只用于回归。源码与验证证据位于 [github.com/caorenmei/dsh-ai-group](https://github.com/caorenmei/dsh-ai-group)，发布包与校验和见仓库 Releases。
 
 仓库名为 `dsh-ai-group`。采用 MIT 许可证，Copyright (c) 2026 caorenmei。完整条款见随包提供的 `LICENSE`。
 

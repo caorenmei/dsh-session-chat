@@ -1,6 +1,8 @@
 # DSH 群组插件用户手册（v0.4 发布候选）
 
-**发布候选，尚未对外发布**。本轮仅验收 DeepSeek Harness Desktop `0.4.0-rc.2`，最终证据与发布复核待完成。Web 测试用于回归。仓库名为 `dsh-ai-group`，采用 MIT 许可证，Copyright (c) 2026 caorenmei。详见[发布说明](../release/release-notes.md)。
+**Desktop 验收通过，待独立 Gate6 复审与发布**。候选包已在真实的 DeepSeek Harness Desktop `0.4.0-rc.2` 中使用隔离 profile 完成[全新安装、重启、停用与启用验收](../../../evidence/v04/M7.3/README.md)。Web 仅用于回归。请按[发布说明](../release/release-notes.md)核对候选包的 SHA-256。
+
+[公开仓库 dsh-ai-group](https://github.com/caorenmei/dsh-ai-group) 采用 MIT 许可证，Copyright (c) 2026 caorenmei。首次推送 `2a48ba0` 的 [GitHub Actions 构件检查](https://github.com/caorenmei/dsh-ai-group/actions/runs/52980198987)已通过，最终证据提交推送后将重新运行。
 
 ## 1. 安装与部署前提
 
@@ -34,7 +36,7 @@
 ### 运行条件
 
 - 缺少有效 `policy` 会拒绝启动。可选的 `planner` 四值必须分别为正的安全整数（任务≤100、指令≤65536字节、响应≤1048576字节、超时≤30000ms）。
-- 拆解派发要求宿主组合额外提供名为 `groupPlanner`、带 `plan(instruction, signal)` 的受信任服务；其配置 `config.planner` 给出上述四界。没有该服务或未正确配置时，管理员派发 fail-closed、不会回退到无界规划。当前证据使用无凭据受控 planner；真实账号模型规划质量与真实凭据登录未验收。M7 隔离安装适配器本身不提供 planner。
+- 拆解派发要求宿主额外提供名为 `groupPlanner`、带 `plan(instruction, signal)` 的受信任服务。上述 `planner` 配置只设置四项上限，不能代替服务。服务缺失或配置无效时，系统拒绝管理员派发。Desktop 隔离验收未配置该服务。
 - 插件数据、密钥和 SQLite 账本位于 profile 下的受管 `groups-v04` 数据目录，不在工作区；身份声明与记忆 Markdown 按群文件协议写入绑定工作目录。不要把密钥或群身份文件复制到仓库。
 - 仅支持同一 Host/profile 内已注册的本地工作区，可跨工作区组群。不支持远端主机或远端文件系统。文件操作沿用目标会话的 DSH 权限和沙箱策略，不另设插件权限。只读会话不能写入，允许写入时仍受该会话的策略限制。
 
@@ -95,6 +97,5 @@
 
 ## 9. 当前已知限制
 
-- 尚未发布到 GitHub 或 npm，托管 CI 运行结果待确认。
-- Desktop 最终验收、真实账号登录和真实模型规划证据待补。当前不承诺热重载。
+- 尚未发布 GitHub Release 或 npm 包。真实账号登录、真实模型规划和热重载（HMR）均不在本轮验收范围内。
 - 不跨 Host/进程，不提供多人账户、群中群、附件或自治定时工作流。

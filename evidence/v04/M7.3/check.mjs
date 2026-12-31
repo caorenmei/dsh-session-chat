@@ -1,75 +1,111 @@
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
-import { hash, inventory, verifyTree } from '../../../tools/release/pack.mjs'
+import { existsSync, readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { ci, manifest, passed, read, verifyIndex, walk } from '../M7.1/check.mjs'
 
 const dir = 'evidence/v04/M7.3'
-const read = file => readFileSync(file,'utf8').replaceAll('\r\n','\n')
-const digest = file => createHash('sha256').update(read(file)).digest('hex')
-const log = read(dir+'/live.txt')
-const [current,sim] = ['manifest','simulated'].map(name=>JSON.parse(read(dir+'/'+name+'.json')))
-assert.equal(read(dir+'/manifest.json'),read('evidence/v04/M7.1/manifest.json'))
-assert.equal(read(dir+'/results.txt'),read('evidence/v04/M7.1/results.txt'))
-const docs = ['docs/v0.4/user/guide.md','docs/v0.4/release/release-notes.md']
-for (const file of docs) {
-  const links = [...read(file).matchAll(/\]\(([^)]+)\)/g)]
-  assert.ok(links.some(([,path])=>path.endsWith('/M7.3/README.md')))
-  for (const [,path] of links) assert.ok(existsSync(resolve(dirname(file),path)),path)
+const log = name => read(dir+'/'+name)
+for (const file of ['manifest.json','artifact.sha256']) {
+  assert.deepEqual(readFileSync(dir+'/'+file),readFileSync('evidence/v04/M7.1/'+file))
 }
-assert.doesNotMatch(read('README.md'),/\]\((?!https?:)/)
-if (process.argv.includes('--local')) {
-  const tree = resolve('.tmp',log.match(/current .tmp\\(v04-m73-\w+)\\/)[1],'package')
-  const load = file => import(pathToFileURL(join(tree,file)))
-  const {is} = await load('packages/contracts/index.js')
-  const {planning} = await load('src/host/integration/workflows.js')
-  const {memoryPath} = await load('src/host/memory/files.js')
-  const config = JSON.parse(read(docs[0]).split('```json')[1].split('```')[0])
-  assert.equal(config.provision,true)
-  assert.ok(is('BudgetPolicy',config.policy))
-  const plan = service => planning(config.planner,()=>service,new AbortController().signal).planner('example')
-  await plan({plan:async()=> '[]'})
-  await assert.rejects(plan(undefined))
-  assert.equal(memoryPath('A','Z'),'g-41/members/5a.md')
-  assert.equal(memoryPath('A'),'g-41/group.md')
-  console.log('Extracted policy, planner bounds, missing service and memory paths verified')
+const {artifact,sha256,name,version} = manifest
+const regression = log('regress.txt')
+assert.ok(regression.startsWith('>>> node tests/release/regress.mjs\nFresh archive '))
+assert.ok(regression.split('\n')[1].endsWith(artifact+' '+sha256))
+passed(regression,9)
+
+const summary = JSON.parse(log('desktop/summary.json'))
+assert.equal(summary.result,'PASS')
+assert.deepEqual(summary.candidate,{artifact,sha256,files:42})
+for (const install of [summary.install,summary.finalInstall,summary.refusalInstall]) {
+  assert.deepEqual(install,{name,version,files:42,sha256,registrations:1})
 }
-assert.equal(current.files.length,41)
-assert.equal(sim.simulated,true)
-assert.equal(sim.version,'0.4.0-rc.1')
-assert.equal(current.version,'0.4.0')
-assert.deepEqual(current.files.filter(f=>f.path!=='package.json'),sim.files.filter(f=>f.path!=='package.json'))
-for (const {path,sha256} of current.files) assert.equal(digest(path),sha256,path)
-for (const m of [current,sim]) {
-  inventory(m.files.map(f=>f.path))
-  assert.ok(log.includes(m.artifact+' '+m.sha256))
-  if (process.argv.includes('--local')) {
-    const folder = log.match(/current .tmp\\(v04-m73-\w+)\\/)[1]
-    const path = resolve('.tmp',folder)
-    assert.equal(hash(join(path,m.artifact)),m.sha256)
-    assert.deepEqual(verifyTree(join(path,m.simulated?'SIMULATED':'package'),m.simulated),m.files)
+const launches = summary.launches
+assert.deepEqual(launches.map(l=>l.name),['init','core','restart','disable','cold-disabled',
+  'cold-enabled','refusal-init','refusal'])
+const desktopFiles = ['desktop/summary.json']
+for (const launch of launches) {
+  assert.equal(launch.desktop,manifest.dshTarget)
+  assert.equal(launch.passed,true)
+  assert.equal(launch.stopped,true)
+  assert.equal(launch.taskkill,0)
+  for (const stream of ['stdout','stderr']) {
+    assert.equal(launch[stream],launch.name+'.'+stream+'.txt')
+    const path = 'desktop/'+launch[stream]
+    desktopFiles.push(path)
+    const output = log(path)
+    assert.ok(output.trim(),path)
+    assert.doesNotMatch(output,/token=(?!\[redacted\](?:$|[\s&"']))/i,path)
   }
 }
-for (const [phrase,n] of [['Loopback listener closed',7],['isolated home removed',2],
-  ['exit 0 missing file diagnostics false',7],['stopped SQLite',7],['same group, revision and admin',4],
-  ['pluginManager.setBundleEnabled',2],['admin handle false group tools 0',1],
-  ['41 installed hashes match',14],['admin handle true group tools 8',6],
-  ['retained page { status: 405, absent: true',1],['retained page { status: 200, absent: false',1]]) {
-  assert.equal(log.split(phrase).length-1,n,phrase)
+assert.deepEqual(walk(dir+'/desktop').sort(),desktopFiles.map(p=>dir+'/'+p).sort())
+assert.doesNotMatch(log('desktop/summary.json'),/token=/i)
+const [init,core,restart,disable,cold,enabled,refusalInit,refusal] = launches
+assert.ok(init.initialized && refusalInit.initialized)
+assert.deepEqual(core.initial,{entry:true,panel:true,empty:true,group:false})
+assert.equal(core.empty,'no_groups')
+assert.deepEqual(core.marker,{format:'groups-fresh-v1',version})
+assert.equal(core.saved.body,'desktop acceptance')
+assert.equal(core.saved.role,'admin')
+for (const field of ['groupId','admin','messageId','deliveryId']) assert.ok(core.saved[field])
+assert.deepEqual(core.stoppedInbox,{rows:1,recipient:core.saved.admin,deliveryId:core.saved.deliveryId,status:'queued'})
+assert.deepEqual(summary.restart,{provision:false,keyUnchanged:true,configUnchanged:true})
+assert.notEqual(core.instance,restart.instance)
+for (const launch of [core,restart,disable,cold,enabled]) {
+  assert.ok(launch.instance)
+  assert.equal(launch.http,200)
+  assert.equal(launch.status,'ready')
+  assert.deepEqual(launch.ui,{entry:true,panel:true,empty:false,group:true})
+  assert.deepEqual(launch.saved,core.saved)
+  assert.deepEqual(launch.stoppedInbox,core.stoppedInbox)
 }
-assert.ok(read(dir+'/regress.txt').includes(current.sha256))
-assert.match(read(dir+'/regress.txt'),/ℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0/)
-assert.match(read(dir+'/cleanup.txt'),/checked: 16\. Matching test processes remaining: 0\./)
-assert.ok(log.endsWith('exit 0\n'))
-assert.ok(read(dir+'/results.txt').includes(current.sha256))
-const sums = dir+'/SHA256SUMS'
-const files = [...docs,...current.files.map(f=>f.path),'scripts/build.mjs','.github/workflows/release.yml',
-  'tests/bootstrap/bootstrap.test.mjs','tests/host/dispatch/fixture.js','tests/integration/live.test.js',
-  'tests/review/G5-r2-grant.mjs','spikes/v04/integration/local.cjs',
-  ...[dir,'tools/release','tests/release','evidence/v04/M7.1'].flatMap(d=>readdirSync(d).map(f=>d+'/'+f))]
-  .filter(f=>f!==sums).sort()
-const index = files.map(f=>digest(f)+'  '+f+'\n').join('')
-if (process.argv.includes('--write')) writeFileSync(sums,index)
-else assert.equal(read(sums),index)
-console.log(files.length,'LF-normalized files, 41 artifact inputs, seven stopped Web launches verified')
+for (const state of [disable.afterDisable,cold.beforeEnable]) assert.deepEqual(state,{handle:false,tools:[]})
+for (const [launch,http] of [[disable,405],[cold,503]]) {
+  assert.deepEqual(launch.disabled,{http,entry:false,panel:false,empty:false,group:false})
+}
+assert.deepEqual(enabled.enabled,cold.afterEnable)
+assert.equal(enabled.enabled.handle,true)
+assert.equal(enabled.enabled.tools.length,8)
+assert.equal(new Set(enabled.enabled.tools).size,8)
+assert.equal(refusal.hostDisposed,true)
+assert.equal(refusal.http,405)
+assert.equal(summary.refusal.marker,false)
+assert.match(summary.refusal.before['store/host.sqlite'],/^[a-f0-9]{64}$/)
+assert.deepEqual(summary.refusal.before,summary.refusal.after)
+
+const cleanup = log('cleanup.txt')
+assert.match(cleanup,/^Matching test processes \(v04-desktop- plus six alphanumerics or recorded PID\): 0\.$/m)
+assert.equal(summary.cleanup.length,2)
+assert.equal(new Set(summary.cleanup.map(c=>c.home)).size,2)
+assert.deepEqual(summary.cleanup.flatMap(c=>c.pids),launches.map(l=>l.pid))
+for (const home of summary.cleanup) {
+  assert.match(home.home,/^v04-desktop-[A-Za-z0-9]{6}$/)
+  assert.equal(home.removed,true)
+  assert.deepEqual(home.remaining,[])
+  assert.ok(cleanup.includes(home.home+' removed=True remaining=[] exists=False'))
+  assert.ok(!existsSync(resolve('.tmp',home.home)))
+}
+
+const docs = ['docs/v0.4/user/guide.md','docs/v0.4/release/release-notes.md']
+const report = dir+'/README.md'
+for (const file of [...docs,report,'evidence/v04/M7.1/README.md']) {
+  const body = read(file)
+  assert.ok(body.includes(ci.url) && body.includes('2a48ba0'))
+  if (docs.includes(file)) {
+    assert.ok(body.includes('Desktop 验收通过，待独立 Gate6 复审与发布'))
+    assert.ok(body.includes('](../../../'+report+')'))
+  }
+  for (const [,path] of body.matchAll(/\]\(([^)]+)\)/g)) {
+    if (path.startsWith('https://')) {
+      assert.ok([ci.url,'https://github.com/caorenmei/dsh-ai-group'].includes(path),path)
+    } else assert.ok(existsSync(resolve(dirname(file),path)),path)
+  }
+  assert.doesNotMatch(body,/simulat|upgrade (?:acceptance|pass|verified)|升级验收通过/i)
+}
+assert.ok(read(docs[1]).includes(sha256))
+assert.ok(read(report).includes(sha256) && read(report).includes('](desktop/summary.json)'))
+assert.doesNotMatch(read('README.md'),/\]\((?!https?:)/)
+for (const file of ['simulated.json','live.txt','results.txt','cleanup.ps1']) assert.ok(!existsSync(dir+'/'+file))
+verifyIndex(dir,[...walk(dir),...docs,'tests/host/dispatch/fixture.js','tests/integration/live.test.js',
+  'tests/review/G5-r2-grant.mjs'],process.argv.includes('--write'))
+console.log('Desktop PASS: 8 launches, 2 cleanups, unchanged refused store, 9/9 extracted regressions')
