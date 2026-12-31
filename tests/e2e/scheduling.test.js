@@ -55,15 +55,97 @@ for (const claimed of [false,true]) test('rejoin after cold hint, first grant = 
   assert.equal(f.wakes.length,5)
 })
 
-for (const mode of ['pause','delete','grant','ambiguous']) test('shared busy session / '+mode,async t => {
-  const f = await fixture(t)
+async function addSharedGroup(f) {
   const {canonical} = (await f.lifecycle.snapshot('g')).record
   const change = async fields => f.lifecycle.command(owner,{actor:'owner',groupId:'h',
     expectedRevision:(await f.lifecycle.snapshot('h'))?.revision ?? null,
     correlationId:crypto.randomUUID(),...fields})
   await change({action:'create',mode:'group',canonical})
   await change({action:'add_member',sessionId:'a'})
-  const {revision} = await f.lifecycle.snapshot('h')
+  return (await f.lifecycle.snapshot('h')).revision
+}
+
+test('delayed h hint cannot claim across unresolved g grant after restart',async t => {
+  const f = await fixture(t)
+  const revision = await addSharedGroup(f)
+  const change = async action => f.lifecycle.command(owner,{actor:'owner',groupId:'h',action,
+    correlationId:crypto.randomUUID(),expectedRevision:(await f.lifecycle.snapshot('h')).revision})
+  const h = await f.delivery(ok(await f.api.send(owner,revision,{groupId:'h',
+    requestId:'early',scope:priv('a'),body:'early'})).messageId)
+  assert.equal((await drain({...f,owner},false,'h')).accepted,1)
+  await change('pause')
+  let host = connect(f)
+  await host.post('send',{privateTo:'a',body:'busy'})
+  const g = f.wakes[1][1].deliveryId
+  const grant = ok(await host.tool('claim',{deliveryId:g}))
+  await change('resume')
+  const path = 'g-67/b-61.json'
+  const bytes = f.files.get(path)
+  f.files.delete(path)
+  await f.lifecycle.close()
+  await f.store.close()
+  await f.open()
+  host = connect(f)
+  // Deliver the old callback before any recovery drain.
+  denied(await host.tool('claim',{deliveryId:h}),'UNAVAILABLE')
+  f.files.set(path,bytes)
+  ok(await host.tool('result',{claimId:grant.claimId,status:'unknown'}))
+  assert.equal(ok(await host.tool('claim',{deliveryId:h})).access,'first')
+  assert.equal(f.wakes.length,2)
+})
+
+for (const mode of ['missing','corrupt','remove','delete']) test('outstanding shared grant / '+mode,async t => {
+  const f = await fixture(t)
+  const revision = await addSharedGroup(f)
+  let host = connect(f)
+  const claim = deliveryId => host.tool('claim',{deliveryId})
+  const wake = () => drain({...f,owner},false,'h')
+  const g = await f.delivery(ok(await f.send(priv('a'))).messageId)
+  ok(await f.wake(g))
+  const grant = ok(await claim(g))
+  const h = await f.delivery(ok(await f.api.send(owner,revision,{groupId:'h',
+    requestId:'next',scope:priv('a'),body:'next'})).messageId)
+  assert.equal((await wake()).accepted,0)
+  const path = 'g-67/b-61.json'
+  const bytes = f.files.get(path)
+  assert.ok(bytes)
+  if (mode === 'remove') await host.post('remove',{sessionId:'a'})
+  if (mode === 'delete') await host.post('delete',{confirmed:true})
+  if (mode === 'corrupt') f.files.set(path,Buffer.from('{'))
+  else f.files.delete(path)
+  const unresolved = mode === 'missing' || mode === 'corrupt'
+  async function blocked() {
+    assert.deepEqual(await claim(h),{ok:false,code:'UNAVAILABLE'})
+    denied(await claim(g))
+    assert.equal((await wake()).accepted,0)
+    assert.equal((await host.pump()).accepted,0)
+    assert.equal(f.wakes.length,1)
+    assert.equal((await f.rows('claims')).length,1)
+    assert.equal((await f.rows('inbox')).find(i => i.deliveryId === h).status,'queued')
+  }
+  if (unresolved) await blocked()
+  await f.lifecycle.close()
+  await f.store.close()
+  await f.open()
+  host = connect(f)
+  if (unresolved) {
+    await blocked()
+    f.files.set(path,bytes)
+    assert.deepEqual(ok(await claim(g)),{...grant,access:'recovered'})
+    denied(await claim(h),'UNAVAILABLE')
+    assert.equal((await wake()).accepted,0)
+    ok(await host.tool('result',{claimId:grant.claimId,status:'succeeded'}))
+  } else {
+    denied(await claim(g))
+    assert.equal((await wake()).accepted,1)
+  }
+  assert.deepEqual(f.wakes.map(w => w[1].deliveryId),[g,h])
+  assert.equal(ok(await claim(h)).access,'first')
+})
+
+for (const mode of ['pause','delete','grant','ambiguous']) test('shared busy session / '+mode,async t => {
+  const f = await fixture(t)
+  const revision = await addSharedGroup(f)
   const requests = []
   f.configure({transport:transport({sessionController:{prompt:async request => {
     requests.push(request)

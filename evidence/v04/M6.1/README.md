@@ -1,5 +1,15 @@
 # M6.1 · Host and live Web integration
 
+## Gate 5 E1 follow-up · 2026-12-31
+
+**Pending independent re-review. M7 remains on hold.** The [unchanged final probe](../../../tests/review/G5-final-grant.mjs) reproduced [two recoverable grants before the fix](grant-before.txt). In the [offline rerun](grant-results.txt), withholding the signed binding still produced INVALID_TARGET on inspection, but h received zero handoffs. Restoring the same bytes recovered only g, including after reopening SQLite.
+
+The [Host scheduler](../../../src/host/integration/work.js) checks claimed inbox rows across all groups for both drain and registered first claims. A missing lifecycle snapshot, failed file verification, pause or reversible archive cannot establish release. A terminal inbox transition, durable revocation or replacement, confirmed member or administrator deletion, or group tombstone permits advancement. A competing first claim returns UNAVAILABLE. Recovery and content still require the caller's normal access checks. An unresolved claim can hold the session indefinitely until completion or durable release. This change does not reconcile duplicate grants created before the fix.
+
+The [scheduling tests](../../../tests/e2e/scheduling.test.js) cover missing and malformed files through restart, exact grant recovery, completion, removal, deletion and an already delivered h hint replayed before the first recovery drain. The run used Node 25.9.0, offline npm and isolated fixture keys. Copy package metadata, scripts, packages, src, test suites and the listed probes into fresh ignored scratch with an empty .tmp before running the logged commands. G4 creates sibling scratch. Build, check and test passed with 7 bootstrap cases. Integration, client and scheduling passed 54/54, messaging and dispatch 48/48, prior probes 20/20, final probe 3/3 and the broader Host suite 163/163. Counts overlap. The original G5 E1/E2 probes log observations.
+
+The log also includes the checkout's saved capture checks and unchanged M4.1 and M4.2 inventory checks. Single-path verifier calls were rerun with intact arguments after PowerShell truncated them. No live browser, Desktop, HMR, login or installed lifecycle rerun. Earlier platform limits remain open.
+
 ## Gate 5 E4 · local Web retest · 2026-12-31
 
 **PARTIAL overall. Gate 5 awaits independent review.** The matrix below supersedes the historical checkpoints for these scenarios. Windows, Node 25.9.0, installed DSH 0.4.0-rc.2 Web Host and Chrome 159. The runner creates fresh isolated homes, uses the local-only preload, dead Chrome proxy and an offline adapter. All conversation text and keys are synthetic. No current profile, installation, external provider, account or publication.

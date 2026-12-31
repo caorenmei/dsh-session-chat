@@ -15,6 +15,25 @@ export function transport(ctx, signal) {
   }
 }
 
+async function schedulingRow(lifecycle, groupId) {
+  try { return await lifecycle.snapshot(groupId) }
+  catch { return null }
+}
+
+// A claimed inbox row survives restart. Only durable lifecycle changes can
+// release it before a terminal result. File verification governs access, not
+// occupancy. In particular, an archived member can return on the same binding.
+function released(row, {sessionId,bindingId}) {
+  if (!row) return false
+  const {record,inactive} = row
+  const matches = b => b.sessionId === sessionId && b.bindingId === bindingId
+  return record.state === 'deleted' ||
+    record.state === 'pending_rebind' && record.adminSessionId === sessionId ||
+    record.revoked.some(matches) ||
+    inactive.some(b => matches(b) && b.status === 'absent') ||
+    record.entries.some(b => b.sessionId === sessionId && b.bindingId !== bindingId)
+}
+
 // Advisory scan only. The service FIFO covers this pass, including the
 // bounded queue handoff. Every reservation rechecks authority and ordering.
 export async function drain({ store, lifecycle, api, owner }, recover = false, onlyGroup) {
@@ -26,18 +45,25 @@ export async function drain({ store, lifecycle, api, owner }, recover = false, o
   for (const {groupId,deliveryId,recipient,status} of work) {
     const {sessionId,bindingId} = recipient
     const selected = !onlyGroup || onlyGroup === groupId
-    if (!rows.has(groupId)) rows.set(groupId,await lifecycle.snapshot(groupId))
+    if (!rows.has(groupId)) rows.set(groupId,await schedulingRow(lifecycle,groupId))
     const row = rows.get(groupId)
+    if (status === 'claimed') {
+      if (!released(row,recipient)) occupied.add(sessionId)
+      if (selected) report.skipped++
+      continue
+    }
+    if (!row) {
+      if (selected) report.failures.push('UNAVAILABLE')
+      continue
+    }
     if (currentBinding(row,sessionId)?.bindingId !== bindingId ||
-        status === 'queued' && row.record.state !== 'active') {
+        row.record.state !== 'active') {
       if (selected) report.skipped++
       continue
     }
     const args = [owner,row.revision,groupId,deliveryId]
     const facts = await api.inspectDelivery(...args)
     if (!facts.ok) {
-      // A transient verification failure is not evidence that a grant ended.
-      if (status === 'claimed' && facts.code === 'UNAVAILABLE') occupied.add(sessionId)
       if (selected) report.failures.push(facts.code)
       continue
     }
@@ -95,18 +121,16 @@ export async function drain({ store, lifecycle, api, owner }, recover = false, o
 
 // A queued callback can outlive a pause. Another group may have acquired
 // this session meanwhile. The service FIFO holds through the actual claim.
-async function canClaim({store,lifecycle,api,owner}, sessionId, deliveryId) {
+async function canClaim({store,lifecycle}, sessionId, deliveryId) {
   const others = await store.transaction(tx => {
     const item = tx.get('messaging.inbox',deliveryId)
     if (item?.status !== 'queued') return [] // grant recovery has its own guard
     return tx.scan('messaging.inbox').map(r => r.value).filter(w =>
-      w.status === 'claimed' && w.groupId !== item.groupId && w.recipient.sessionId === sessionId)
+      w.status === 'claimed' && w.recipient.sessionId === sessionId)
   })
   for (const other of others) {
-    const row = await lifecycle.snapshot(other.groupId)
-    if (currentBinding(row,sessionId)?.bindingId !== other.recipient.bindingId) continue
-    const facts = await api.inspectDelivery(owner,row.revision,other.groupId,other.deliveryId)
-    if (facts.code === 'UNAVAILABLE' || facts.value?.claimed) return false
+    const row = await schedulingRow(lifecycle,other.groupId)
+    if (!released(row,other.recipient)) return false
   }
   return true
 }
@@ -186,7 +210,8 @@ export function register(ctx, defineTool, service, sessions) {
               if (item?.recipient.sessionId === actor.sessionId) return item.groupId
             })
             if (!id) return deny
-            if (method === 'claim' && !await canClaim(service,actor.sessionId,args.deliveryId)) return deny
+            if (method === 'claim' && !await canClaim(service,actor.sessionId,args.deliveryId))
+              return JSON.stringify({ok:false,code:'UNAVAILABLE'})
             const row = await lifecycle.snapshot(id)
             if (!row) return deny
             const result = scoped ? await api[method](exec,row.revision,args)
