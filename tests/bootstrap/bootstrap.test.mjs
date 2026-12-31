@@ -18,9 +18,11 @@ test('private package, entry points, files and one Host patch stay aligned', () 
     './client': './src/client/index.js',
     './package.json': './package.json',
   })
-  assert.deepEqual(pkg.files, [
+  for (const required of [
     'cordis.patch.yml', 'src/bootstrap/index.js', 'src/bootstrap/assemble.js', 'src/client/index.js',
-  ])
+    'src/host/integration/index.js', 'src/host/integration/work.js', 'packages/contracts/index.js',
+  ]) assert.ok(pkg.files.includes(required), `missing packaged file: ${required}`)
+  assert.ok(!pkg.files.some(file => /^(?:tests|evidence|spikes|\.tmp)\//.test(file)))
   for (const file of pkg.files) assert.ok(read(file).trim())
   assert.deepEqual(pkg.dsh, {
     bundle: { patch: './cordis.patch.yml' },
