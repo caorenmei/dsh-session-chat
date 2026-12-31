@@ -1,0 +1,25 @@
+✔ matrix covers all operations for owner, admin, member, file-only and unknown (13.6212ms)
+✔ owner cannot remove admin, delete another session or repeat completed cleanup (0.2713ms)
+✔ cross-session memory, leave, forged actors and mismatched caller location fail (0.8808ms)
+✔ private endpoints only, no reply to session private, no visibility conversion (0.62ms)
+✔ paused and pending only permit retained reads and outstanding grant recovery/results (1.2024ms)
+✔ delivery and grant must match current generation and stored references (0.4036ms)
+✔ fresh authorization inside write fence, sync check before mutation and no reusable decision (0.712ms)
+✔ reauthorize target sessions and deny switched transaction actors (0.343ms)
+✔ M2.2 synchronous callback sees concurrent state and rolls back failed writes (62.3269ms)
+✔ public dispatch requires a stored trigger for this admin, private reply pins original binding (1.1053ms)
+✔ missing targets, extra fields and unverified membership cannot grant (0.3509ms)
+✔ registered definition projects only own associations and never writes (2.7298ms)
+✔ forged input rejected before lookup, missing, owner or mismatched runtime unavailable (0.6039ms)
+✔ unrelated and missing IDs are identical, discovery failures and malformed answers fail closed (1.1599ms)
+✔ switching callers during evaluation discards the response (0.273ms)
+✔ real M2.3 signed fixture, overlays, revocation, tombstone and unrelated folder (61.1444ms)
+✔ location resolution failure after caller identification remains unverified (0.2601ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 230.7732
