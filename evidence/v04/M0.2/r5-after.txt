@@ -1,0 +1,32 @@
+1 UniqueRows stored DM snapshot expected true actual true OK
+2 HostChain paused result saved expected true actual true OK
+3 HostChain paused recovery saved expected true actual true OK
+4 HostChain paused result replacement expected false actual false OK
+5 HostChain paused recovery replacement expected false actual false OK
+6 HostChain pending_rebind result saved expected true actual true OK
+7 HostChain pending_rebind recovery saved expected true actual true OK
+8 HostChain pending_rebind result replacement expected false actual false OK
+9 HostChain pending_rebind recovery replacement expected false actual false OK
+10 HostChain deleted recovery expected false actual false OK
+11 HostChain DM exact original and current expected true actual true OK
+12 HostChain DM changed current only expected false actual false OK
+13 HostChain DM d stored b1 but reply witness and current b2 expected false actual false OK
+14 HostChain DM d stored cancelled but reply witness claimed expected false actual false OK
+15 HostChain batch wake expected true actual true OK
+16 HostChain second unmentioned original expected false actual false OK
+17 HostChain explicit fanout expected true actual true OK
+18 HostChain wrong human root expected false actual false OK
+19 HostChain private trigger to B for A expected false actual false OK
+20 HostChain sibling {"recipient":{"sessionId":"a","bindingId":"a1"}} expected false actual false OK
+21 HostChain sibling {"recipient":{"sessionId":"c","bindingId":"c2"}} expected false actual false OK
+22 HostChain sibling {"source":{"messageId":"other"}} expected false actual false OK
+23 HostChain sibling {"source":{"batchId":"plan","taskId":"bogus"}} expected false actual false OK
+24 HostChain sibling {"chainId":"wrong"} expected false actual false OK
+25 HostChain sibling {"groupId":"wrong"} expected false actual false OK
+26 TaskBatch dispatcher binding reused expected false actual false OK
+27 SelfCheckInput self check caller injection expected false actual false OK
+28 SelfCheckOutput unknown visible in self check expected true actual true OK
+29 MemberPane unknown has no pane expected false actual false OK
+30 Wake wake body expected false actual false OK
+R5 checks 30 mismatches 0
+exit 0

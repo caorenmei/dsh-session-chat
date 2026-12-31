@@ -1,0 +1,448 @@
+PowerShell from repository root
+Get-Date -Format o
+git rev-parse HEAD
+git status --short -uall
+git diff HEAD --stat
+$manifest=Get-Content evidence/v04/M0.2/files.txt
+$inventory=Get-ChildItem packages/contracts -Recurse -File | ForEach-Object { "$((Get-FileHash -LiteralPath $_.FullName).Hash)  packages/contracts/$($_.Name)" }
+$inventory
+"Manifest differences: $(@(Compare-Object ($manifest -match '^[A-F0-9]{64}  ') $inventory).Count)"
+Get-ChildItem packages/contracts,evidence/v04/M0.2,tests/review,reviews/v04 -Recurse -File | ForEach-Object { "$($_.LastWriteTime.ToString('o')) $($_.Length) $((Get-FileHash -LiteralPath $_.FullName).Hash) $($_.Name)" }
+$ts=(Get-ChildItem "$env:LOCALAPPDATA\Programs\Microsoft VS Code\*\resources\app\extensions\node_modules\typescript\lib\typescript.js" | Select-Object -First 1).FullName
+$ts
+Set-Location packages/contracts
+node --version
+node generate.js --check
+"drift exit $LASTEXITCODE"
+node --test --test-reporter=spec
+"tests exit $LASTEXITCODE"
+node -e "const ts=require(process.argv[1]);console.log('TypeScript',ts.version);const p=ts.createProgram(['index.d.ts'],{strict:true,noEmit:true,target:ts.ScriptTarget.ES2022});const d=ts.getPreEmitDiagnostics(p);console.log('diagnostics',d.length);for(const e of d)console.log(e.messageText);process.exitCode=Number(d.length>0)" "$ts"
+"strict exit $LASTEXITCODE"
+node --input-type=module -e "import {names} from './index.js';console.log('Named validators',names.length)"
+node ../../tests/review/G0-probes.mjs
+"original probes exit $LASTEXITCODE"
+Output
+2026-12-31T16:21:43.0558976+08:00
+e5c571512923adebcca5588e2823363789e41478
+?? evidence/v04/M0.2/README.md
+?? evidence/v04/M0.2/files.txt
+?? evidence/v04/M0.2/results.txt
+?? packages/contracts/README.md
+?? packages/contracts/contracts.test.js
+?? packages/contracts/generate.js
+?? packages/contracts/index.d.ts
+?? packages/contracts/index.js
+?? packages/contracts/package.json
+?? packages/contracts/schema.js
+?? reviews/v04/G0.md
+?? tests/review/G0-probes.mjs
+?? tests/review/G0-results.txt
+A7EA63926D2F680B6F2805031ED3C7021ECEE7DA92A18D25401AFF2120CFB432  packages/contracts/contracts.test.js
+6393F01D7E284B715D1FA1E396D8B72785811764113713033DDB20D9E402C840  packages/contracts/generate.js
+26796325FE4AD0FCB15B2D6077D20E0A4C3430AF345F4618648E7E5C6B1208DD  packages/contracts/index.d.ts
+6591549BEC87E1C033B67CE30FC51E9FE0ECC4C187E2C37DF161A7E76DD32522  packages/contracts/index.js
+B4DCB944D1B37AC04810AA778DFDD697805AD72FE4302616A4B4E15DDBB7459F  packages/contracts/package.json
+3D057E5EB1DECD4D93C45FCAB06BF015F9243B374B9522D4C9F7D453F9BB3297  packages/contracts/README.md
+52FAE625452A208DAC2107EB1668E0AA19F858A34CA6ABE4EE64FC1730AF2763  packages/contracts/schema.js
+Manifest differences: 0
+2026-12-31T16:18:58.9243089+08:00 28741 A7EA63926D2F680B6F2805031ED3C7021ECEE7DA92A18D25401AFF2120CFB432 contracts.test.js
+2026-12-31T16:17:14.5370687+08:00 1503 6393F01D7E284B715D1FA1E396D8B72785811764113713033DDB20D9E402C840 generate.js
+2026-12-31T16:19:53.7814986+08:00 19097 26796325FE4AD0FCB15B2D6077D20E0A4C3430AF345F4618648E7E5C6B1208DD index.d.ts
+2026-12-31T16:18:48.1182303+08:00 27606 6591549BEC87E1C033B67CE30FC51E9FE0ECC4C187E2C37DF161A7E76DD32522 index.js
+2026-12-31T16:05:56.8211282+08:00 248 B4DCB944D1B37AC04810AA778DFDD697805AD72FE4302616A4B4E15DDBB7459F package.json
+2026-12-31T16:19:42.4299184+08:00 19109 3D057E5EB1DECD4D93C45FCAB06BF015F9243B374B9522D4C9F7D453F9BB3297 README.md
+2026-12-31T16:06:42.7101434+08:00 1620 52FAE625452A208DAC2107EB1668E0AA19F858A34CA6ABE4EE64FC1730AF2763 schema.js
+2026-12-31T16:20:21.5067160+08:00 774 2A35B74DC9BD0227BAB0C2CD3D61310979624252E4C4E19BC3220004DAC401EA files.txt
+2026-12-31T16:20:21.4675217+08:00 5673 02A165A83C335C17CD7F5BDCC2AE9801C4781209C5699F2425A52371C9F6C06E README.md
+2026-12-31T16:19:55.6722830+08:00 3670 D7EA958CCD21557816572F0FFC7F61B98F68AEC56C583DF75D2F96B3348F2945 results.txt
+2026-12-31T16:13:27.3571820+08:00 3161 9D2D4883A1785F20DAE4A778DA8147616F34C26FC8870B743B7BDB0D8C0AD6EF G0-probes.mjs
+2026-12-31T16:13:30.2611743+08:00 4567 9852D7E882C242574E0F49412A073BEA0904A1056A35399671BF8961D3F0B030 G0-results.txt
+2026-12-31T16:14:32.6146663+08:00 9784 3B40A7E4DE58BDC0DACF99B0563E816DA00783F4A66D5D5887F87364B13D4448 G0.md
+C:\Users\caoren\AppData\Local\Programs\Microsoft VS Code\5333c1dd67\resources\app\extensions\node_modules\typescript\lib\typescript.js
+v25.9.0
+drift exit 0
+✔ generated declarations match registry (1.5174ms)
+✔ closed identity documents and exact Host locators (0.9341ms)
+✔ canonical UTF-8 bytes cover protected header and payload independently of key order (1.1968ms)
+✔ unknown is never none, verified or a pending admin (0.2102ms)
+✔ only verified permanent absence can enter pending, archive pauses (0.2867ms)
+✔ owner group-mode creation and rebind require new admin and original directory (0.2561ms)
+✔ terminal group deletion retains sessions and binds both tombstones (0.3525ms)
+✔ runtime caller stays outside every model argument (0.5354ms)
+✔ sender key, delivery authorization and first terminal result are unique (0.7754ms)
+✔ message recipients, wake privacy and budget limits (0.5576ms)
+✔ batch commits require all task, delivery and notification links (0.4535ms)
+✔ self-check, icon, pane and switch disclose only closed fields (0.609ms)
+✔ default is newest verified ordinary member in canonical directory or room empty state (0.4896ms)
+✔ same key reuses only matching content, including dispatch replay (0.7387ms)
+✔ charges cannot replace human root, reset counters or raise ceilings (0.2247ms)
+✔ room entries exclude private data and internal calls (0.143ms)
+✔ paused and pending retain existing results without admitting new work (0.1766ms)
+✔ manual retries need a linked earlier attempt and separate delivery (0.2678ms)
+✔ P1/P2 private replies return only to owner and cannot create a delivery (2.1146ms)
+✔ OwnerSend private target is one exact session, never the owner or a second destination (0.3584ms)
+✔ public routing validates every live target and reserves empty mentions for admin (0.2228ms)
+✔ R0-R4 retry snapshot preserves exact binding, chain, session and new receipt ownership (0.535ms)
+✔ retry is owner-confirmed, charged and atomic, never a revoked grant, success or cycle (1.0485ms)
+✔ U1 same-group lifecycle must agree, paused and pending retain verified ordinary members (0.3096ms)
+✔ P3/P4 message and room attribution require a distinct parent for sessions (0.166ms)
+✔ I1 all C0, DEL and C1 controls are invalid inside identifiers (0.1437ms)
+✔ automatic work requires explicit matching Host policy, time and exact costs (0.4909ms)
+✔ claim wins only while active and bound, recovery reuses original grant without new work (0.8553ms)
+✔ memory distinguishes unused, checked absent and versioned empty files (0.1104ms)
+✔ pause causes, failed rebind and late cleanup cannot reactivate a group (0.1928ms)
+✔ private claim recovery discloses only the addressed message to its exact endpoint (0.2659ms)
+✔ dispatch requires exact live admin, every bound target and matching policy charge (0.4223ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 156.3824
+tests exit 0
+TypeScript 6.0.3
+diagnostics 0
+strict exit 0
+Named validators 102
+P1 session private reply to another session Commit false
+P2 session private reply to owner (control) Commit true
+P3 session reply with no parent (control) Message false
+P4 session root in room PublicRoomEntry false
+R0 control UniqueRows true
+R1 switched binding UniqueRows false
+R2 switched chain UniqueRows false
+R3 switched session (control) UniqueRows false
+R4 retry receipt points at original UniqueRows false
+U1 mixed active and pending for one group DefaultSelection false
+A1 lookup only, session requesting owner operation AuthorizationRequest true
+A2 session delete command (control) LifecycleCommand false
+I1 embedded C1 control Identifier false
+original probes exit 0
+
+PowerShell from repository root
+node tests/review/G0-rereview-probes.mjs
+"review probes exit $LASTEXITCODE"
+git status --short -uall
+Get-FileHash tests/review/G0-probes.mjs,tests/review/G0-results.txt,reviews/v04/G0.md | Format-List
+Output
+1 OwnerCommit single expected true actual true OK
+2 OwnerCommit agent caller expected false actual false OK
+3 OwnerCommit stale binding expected false actual false OK
+4 OwnerCommit wrong/extra 1 expected false actual false OK
+5 OwnerCommit wrong/extra 2 expected false actual false OK
+6 AutomaticCommit private expected true actual true OK
+7 AutomaticCommit missing expected false actual false OK
+8 AutomaticCommit binding expected false actual false OK
+9 AutomaticCommit endpoint expected false actual false OK
+10 AutomaticCommit thread expected false actual false OK
+11 AutomaticCommit visibility expected false actual false OK
+12 AutomaticCommit mentions expected false actual false OK
+13 AutomaticCommit source expected false actual false OK
+14 AutomaticCommit private root mismatch expected false actual false OK
+15 AutomaticCommit public control expected true actual true OK
+16 AutomaticCommit public owner m but root other expected false actual true MISMATCH
+17 AutomaticCommit public new agent answer itself as root expected false actual true MISMATCH
+18 AutomaticCommit agent parent m root m expected false actual true MISMATCH
+19 AutomaticCommit agent parent m root earlier expected true actual true OK
+20 RetryCommit failed expected true actual true OK
+21 RetryCommit unknown expected true actual true OK
+22 RetryCommit succeeded expected false actual false OK
+23 RetryCommit owner message m but root other expected false actual true MISMATCH
+24 RetryCommit warning expected false actual false OK
+25 RetryCommit actor expected false actual false OK
+26 RetryCommit rejoin expected false actual false OK
+27 RetryCommit chain expected false actual false OK
+28 RetryCommit source expected false actual false OK
+29 RetryCommit pending expected false actual false OK
+30 RetryCommit duplicate expected false actual false OK
+31 UniqueRows retry expected true actual true OK
+32 UniqueRows missing/duplicate/dangling 1 expected false actual false OK
+33 UniqueRows missing/duplicate/dangling 3 expected false actual false OK
+34 UniqueRows missing/duplicate/dangling 2 expected false actual false OK
+35 UniqueRows cycle expected false actual false OK
+36 WorkPrecondition reply expected true actual true OK
+37 WorkPrecondition reply missing expected false actual false OK
+38 WorkPrecondition reply expired expected false actual false OK
+39 WorkPrecondition reply undercharge expected false actual false OK
+40 WorkPrecondition reply paused expected false actual false OK
+41 WorkPrecondition reply pending_rebind expected false actual false OK
+42 WorkPrecondition retry expected true actual true OK
+43 WorkPrecondition retry missing expected false actual false OK
+44 WorkPrecondition retry expired expected false actual false OK
+45 WorkPrecondition retry undercharge expected false actual false OK
+46 WorkPrecondition retry paused expected false actual false OK
+47 WorkPrecondition retry pending_rebind expected false actual false OK
+48 WorkPrecondition dispatch expected true actual true OK
+49 WorkPrecondition dispatch missing expected false actual false OK
+50 WorkPrecondition dispatch expired expected false actual false OK
+51 WorkPrecondition dispatch undercharge expected false actual false OK
+52 WorkPrecondition dispatch paused expected false actual false OK
+53 WorkPrecondition dispatch pending_rebind expected false actual false OK
+54 WorkPrecondition wake expected true actual true OK
+55 WorkPrecondition wake missing expected false actual false OK
+56 WorkPrecondition wake expired expected false actual false OK
+57 WorkPrecondition wake undercharge expected false actual false OK
+58 WorkPrecondition wake paused expected false actual false OK
+59 WorkPrecondition wake pending_rebind expected false actual false OK
+60 WorkPrecondition claim expected true actual true OK
+61 WorkPrecondition claim missing expected false actual false OK
+62 WorkPrecondition claim expired expected false actual false OK
+63 WorkPrecondition claim undercharge expected false actual false OK
+64 WorkPrecondition claim paused expected false actual false OK
+65 WorkPrecondition claim pending_rebind expected false actual false OK
+66 ClaimRead first expected true actual true OK
+67 ClaimRead wrong endpoint expected false actual false OK
+68 ClaimAccess removed first expected false actual false OK
+69 ClaimAccess first paused expected false actual false OK
+70 ClaimRead recover paused expected true actual true OK
+71 ClaimAccess recover_claim paused expected true actual true OK
+72 ClaimAccess recover_claim paused wrong existingClaimId expected false actual false OK
+73 ClaimAccess recover_claim paused wrong current expected false actual false OK
+74 ClaimAccess recover_claim paused wrong followOn expected false actual false OK
+75 ClaimAccess recover_claim paused wrong state expected false actual false OK
+76 ClaimAccess recover_claim paused wrong item expected false actual false OK
+77 ClaimAccess submit_result paused expected true actual true OK
+78 ClaimAccess submit_result paused wrong existingClaimId expected false actual false OK
+79 ClaimAccess submit_result paused wrong current expected false actual false OK
+80 ClaimAccess submit_result paused wrong followOn expected false actual false OK
+81 ClaimAccess submit_result paused wrong state expected false actual false OK
+82 ClaimAccess submit_result paused wrong item expected false actual false OK
+83 ClaimAccess first pending_rebind expected false actual false OK
+84 ClaimRead recover pending_rebind expected true actual true OK
+85 ClaimAccess recover_claim pending_rebind expected true actual true OK
+86 ClaimAccess recover_claim pending_rebind wrong existingClaimId expected false actual false OK
+87 ClaimAccess recover_claim pending_rebind wrong current expected false actual false OK
+88 ClaimAccess recover_claim pending_rebind wrong followOn expected false actual false OK
+89 ClaimAccess recover_claim pending_rebind wrong state expected false actual false OK
+90 ClaimAccess recover_claim pending_rebind wrong item expected false actual false OK
+91 ClaimAccess submit_result pending_rebind expected true actual true OK
+92 ClaimAccess submit_result pending_rebind wrong existingClaimId expected false actual false OK
+93 ClaimAccess submit_result pending_rebind wrong current expected false actual false OK
+94 ClaimAccess submit_result pending_rebind wrong followOn expected false actual false OK
+95 ClaimAccess submit_result pending_rebind wrong state expected false actual false OK
+96 ClaimAccess submit_result pending_rebind wrong item expected false actual false OK
+97 RequestReplay reordered expected true actual true OK
+98 RequestReplay equal digest different send expected false actual false OK
+99 RequestReplay conflict send expected true actual true OK
+100 RequestReplay equal digest different retry expected false actual false OK
+101 RequestReplay conflict retry expected true actual true OK
+102 MemoryVersions undefined expected true actual true OK
+103 MemoryVersions null expected true actual true OK
+104 MemoryVersions empty-revision expected true actual true OK
+105 MemoryVersions  expected false actual false OK
+106 CleanupUpdate pending to pending expected true actual true OK
+107 CleanupUpdate pending to complete expected true actual true OK
+108 CleanupUpdate complete to pending expected false actual false OK
+109 CleanupUpdate complete to complete expected true actual true OK
+110 DefaultSelection paused expected true actual true OK
+111 DefaultSelection pending_rebind expected true actual true OK
+112 DefaultSelection skip {"identity":{"role":"none","reason":"removed","state":"active","evidence":"file_only"}} expected true actual true OK
+113 DefaultSelection wrong newer expected false actual false OK
+114 DefaultSelection skip {"identity":{"role":"none","reason":"archived","state":"active","evidence":"file_only"}} expected true actual true OK
+115 DefaultSelection wrong newer expected false actual false OK
+116 DefaultSelection skip {"identity":{"role":"unknown","state":"unknown","reason":"missing_key","evidence":"unknown"}} expected true actual true OK
+117 DefaultSelection wrong newer expected false actual false OK
+118 DefaultSelection skip {"location":{"directoryId":"D","executionHostId":"else"}} expected true actual true OK
+119 DefaultSelection wrong newer expected false actual false OK
+120 DefaultSelection mixed ineligible expected false actual false OK
+121 PublicRoomEntry human expected true actual true OK
+122 PublicRoomEntry session undefined expected false actual false OK
+123 PublicRoomEntry session m expected false actual false OK
+124 PublicRoomEntry session prior expected true actual true OK
+Identifier of 65 controls accepted []
+SessionId of 65 controls accepted []
+BindingId of 65 controls accepted []
+ChainId of 65 controls accepted []
+IdempotencyKey of 65 controls accepted []
+Mismatches 4
+review probes exit 1
+?? evidence/v04/M0.2/README.md
+?? evidence/v04/M0.2/files.txt
+?? evidence/v04/M0.2/results.txt
+?? packages/contracts/README.md
+?? packages/contracts/contracts.test.js
+?? packages/contracts/generate.js
+?? packages/contracts/index.d.ts
+?? packages/contracts/index.js
+?? packages/contracts/package.json
+?? packages/contracts/schema.js
+?? reviews/v04/G0.md
+?? tests/review/G0-probes.mjs
+?? tests/review/G0-rereview-probes.mjs
+?? tests/review/G0-rereview-results.txt
+?? tests/review/G0-results.txt
+
+Algorithm : SHA256
+Hash      : 9D2D4883A1785F20DAE4A778DA8147616F34C26FC8870B743B7BDB0D8C0AD6EF
+Path      : D:\Users\caoren\source\repos\dsh-ai-chat\tests\review\G0-probes.mjs
+
+Algorithm : SHA256
+Hash      : 9852D7E882C242574E0F49412A073BEA0904A1056A35399671BF8961D3F0B030
+Path      : D:\Users\caoren\source\repos\dsh-ai-chat\tests\review\G0-results.txt
+
+Algorithm : SHA256
+Hash      : 3B40A7E4DE58BDC0DACF99B0563E816DA00783F4A66D5D5887F87364B13D4448
+Path      : D:\Users\caoren\source\repos\dsh-ai-chat\reviews\v04\G0.md
+
+
+PowerShell from repository root
+Get-FileHash tests/review/G0-rereview-probes.mjs | Format-List
+node tests/review/G0-rereview-probes.mjs
+"extended review probes exit $LASTEXITCODE"
+$manifest=Get-Content evidence/v04/M0.2/files.txt
+Get-ChildItem packages/contracts -File | ForEach-Object { "$($_.Name) unchanged: "+($manifest -contains "$((Get-FileHash -LiteralPath $_.FullName).Hash)  packages/contracts/$($_.Name)") }
+Output
+
+Algorithm : SHA256
+Hash      : CEBC1BC9B16427FCDFA1495C0B1B713AA6A72A2731DAA1EA7A729F295B07C2F1
+Path      : D:\Users\caoren\source\repos\dsh-ai-chat\tests\review\G0-rereview-probes.mjs
+
+1 OwnerCommit single expected true actual true OK
+2 OwnerCommit agent caller expected false actual false OK
+3 OwnerCommit stale binding expected false actual false OK
+4 OwnerCommit wrong/extra 1 expected false actual false OK
+5 OwnerCommit wrong/extra 2 expected false actual false OK
+6 AutomaticCommit private expected true actual true OK
+7 AutomaticCommit missing expected false actual false OK
+8 AutomaticCommit binding expected false actual false OK
+9 AutomaticCommit endpoint expected false actual false OK
+10 AutomaticCommit thread expected false actual false OK
+11 AutomaticCommit visibility expected false actual false OK
+12 AutomaticCommit mentions expected false actual false OK
+13 AutomaticCommit source expected false actual false OK
+14 AutomaticCommit private root mismatch expected false actual false OK
+15 AutomaticCommit public control expected true actual true OK
+16 AutomaticCommit public owner m but root other expected false actual true MISMATCH
+17 AutomaticCommit public new agent answer itself as root expected false actual true MISMATCH
+18 AutomaticCommit agent parent m root m expected false actual true MISMATCH
+19 AutomaticCommit agent parent m root earlier expected true actual true OK
+20 RetryCommit failed expected true actual true OK
+21 RetryCommit unknown expected true actual true OK
+22 RetryCommit succeeded expected false actual false OK
+23 RetryCommit owner message m but root other expected false actual true MISMATCH
+24 RetryCommit warning expected false actual false OK
+25 RetryCommit actor expected false actual false OK
+26 RetryCommit rejoin expected false actual false OK
+27 RetryCommit chain expected false actual false OK
+28 RetryCommit source expected false actual false OK
+29 RetryCommit pending expected false actual false OK
+30 RetryCommit duplicate expected false actual false OK
+31 UniqueRows retry expected true actual true OK
+32 UniqueRows missing/duplicate/dangling 1 expected false actual false OK
+33 UniqueRows missing/duplicate/dangling 3 expected false actual false OK
+34 UniqueRows missing/duplicate/dangling 2 expected false actual false OK
+35 UniqueRows cycle expected false actual false OK
+36 WorkPrecondition reply expected true actual true OK
+37 WorkPrecondition reply missing expected false actual false OK
+38 WorkPrecondition reply expired expected false actual false OK
+39 WorkPrecondition reply undercharge expected false actual false OK
+40 WorkPrecondition reply paused expected false actual false OK
+41 WorkPrecondition reply pending_rebind expected false actual false OK
+42 WorkPrecondition retry expected true actual true OK
+43 WorkPrecondition retry missing expected false actual false OK
+44 WorkPrecondition retry expired expected false actual false OK
+45 WorkPrecondition retry undercharge expected false actual false OK
+46 WorkPrecondition retry paused expected false actual false OK
+47 WorkPrecondition retry pending_rebind expected false actual false OK
+48 WorkPrecondition dispatch expected true actual true OK
+49 WorkPrecondition dispatch missing expected false actual false OK
+50 WorkPrecondition dispatch expired expected false actual false OK
+51 WorkPrecondition dispatch undercharge expected false actual false OK
+52 WorkPrecondition dispatch paused expected false actual false OK
+53 WorkPrecondition dispatch pending_rebind expected false actual false OK
+54 WorkPrecondition wake expected true actual true OK
+55 WorkPrecondition wake missing expected false actual false OK
+56 WorkPrecondition wake expired expected false actual false OK
+57 WorkPrecondition wake undercharge expected false actual false OK
+58 WorkPrecondition wake paused expected false actual false OK
+59 WorkPrecondition wake pending_rebind expected false actual false OK
+60 WorkPrecondition claim expected true actual true OK
+61 WorkPrecondition claim missing expected false actual false OK
+62 WorkPrecondition claim expired expected false actual false OK
+63 WorkPrecondition claim undercharge expected false actual false OK
+64 WorkPrecondition claim paused expected false actual false OK
+65 WorkPrecondition claim pending_rebind expected false actual false OK
+66 ClaimRead first expected true actual true OK
+67 ClaimRead wrong endpoint expected false actual false OK
+68 ClaimAccess removed first expected false actual false OK
+69 ClaimAccess first paused expected false actual false OK
+70 ClaimRead recover paused expected true actual true OK
+71 ClaimAccess recover_claim paused expected true actual true OK
+72 ClaimAccess recover_claim paused wrong existingClaimId expected false actual false OK
+73 ClaimAccess recover_claim paused wrong current expected false actual false OK
+74 ClaimAccess recover_claim paused wrong followOn expected false actual false OK
+75 ClaimAccess recover_claim paused wrong state expected false actual false OK
+76 ClaimAccess recover_claim paused wrong item expected false actual false OK
+77 ClaimAccess submit_result paused expected true actual true OK
+78 ClaimAccess submit_result paused wrong existingClaimId expected false actual false OK
+79 ClaimAccess submit_result paused wrong current expected false actual false OK
+80 ClaimAccess submit_result paused wrong followOn expected false actual false OK
+81 ClaimAccess submit_result paused wrong state expected false actual false OK
+82 ClaimAccess submit_result paused wrong item expected false actual false OK
+83 ClaimAccess first pending_rebind expected false actual false OK
+84 ClaimRead recover pending_rebind expected true actual true OK
+85 ClaimAccess recover_claim pending_rebind expected true actual true OK
+86 ClaimAccess recover_claim pending_rebind wrong existingClaimId expected false actual false OK
+87 ClaimAccess recover_claim pending_rebind wrong current expected false actual false OK
+88 ClaimAccess recover_claim pending_rebind wrong followOn expected false actual false OK
+89 ClaimAccess recover_claim pending_rebind wrong state expected false actual false OK
+90 ClaimAccess recover_claim pending_rebind wrong item expected false actual false OK
+91 ClaimAccess submit_result pending_rebind expected true actual true OK
+92 ClaimAccess submit_result pending_rebind wrong existingClaimId expected false actual false OK
+93 ClaimAccess submit_result pending_rebind wrong current expected false actual false OK
+94 ClaimAccess submit_result pending_rebind wrong followOn expected false actual false OK
+95 ClaimAccess submit_result pending_rebind wrong state expected false actual false OK
+96 ClaimAccess submit_result pending_rebind wrong item expected false actual false OK
+97 RequestReplay reordered expected true actual true OK
+98 RequestReplay equal digest different send expected false actual false OK
+99 RequestReplay conflict send expected true actual true OK
+100 RequestReplay equal digest different retry expected false actual false OK
+101 RequestReplay conflict retry expected true actual true OK
+102 MemoryVersions undefined expected true actual true OK
+103 MemoryVersions null expected true actual true OK
+104 MemoryVersions empty-revision expected true actual true OK
+105 MemoryVersions  expected false actual false OK
+106 CleanupUpdate pending to pending expected true actual true OK
+107 CleanupUpdate pending to complete expected true actual true OK
+108 CleanupUpdate complete to pending expected false actual false OK
+109 CleanupUpdate complete to complete expected true actual true OK
+110 DefaultSelection paused expected true actual true OK
+111 DefaultSelection pending_rebind expected true actual true OK
+112 DefaultSelection skip {"identity":{"role":"none","reason":"removed","state":"active","evidence":"file_only"}} expected true actual true OK
+113 DefaultSelection wrong newer expected false actual false OK
+114 DefaultSelection skip {"identity":{"role":"none","reason":"archived","state":"active","evidence":"file_only"}} expected true actual true OK
+115 DefaultSelection wrong newer expected false actual false OK
+116 DefaultSelection skip {"identity":{"role":"unknown","state":"unknown","reason":"missing_key","evidence":"unknown"}} expected true actual true OK
+117 DefaultSelection wrong newer expected false actual false OK
+118 DefaultSelection skip {"location":{"directoryId":"D","executionHostId":"else"}} expected true actual true OK
+119 DefaultSelection wrong newer expected false actual false OK
+120 DefaultSelection mixed ineligible expected false actual false OK
+121 PublicRoomEntry human expected true actual true OK
+122 PublicRoomEntry session undefined expected false actual false OK
+123 PublicRoomEntry session m expected false actual false OK
+124 PublicRoomEntry session prior expected true actual true OK
+Identifier of 65 controls accepted []
+SessionId of 65 controls accepted []
+BindingId of 65 controls accepted []
+ChainId of 65 controls accepted []
+IdempotencyKey of 65 controls accepted []
+125 WorkPrecondition claim shape only expected true actual true OK
+126 ClaimAccess claim route only expected true actual true OK
+127 ClaimRead first private owner m but root other expected false actual true MISMATCH
+128 ClaimRead first public agent m as human root expected false actual true MISMATCH
+129 WorkPrecondition reply policy only expected true actual true OK
+130 Commit reply rows only expected true actual true OK
+131 WorkPrecondition retry policy only expected true actual true OK
+132 UniqueRows retry before only expected true actual true OK
+Mismatches 6
+extended review probes exit 1
+contracts.test.js unchanged: True
+generate.js unchanged: True
+index.d.ts unchanged: True
+index.js unchanged: True
+package.json unchanged: True
+README.md unchanged: True
+schema.js unchanged: True
+

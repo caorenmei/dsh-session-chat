@@ -1,0 +1,109 @@
+1 HostChain direct expected true actual true OK
+2 HostChain direct missing path expected false actual false OK
+3 HostChain direct missing pin expected false actual false OK
+4 HostChain direct agent as root expected false actual false OK
+5 HostChain direct wrong charged root expected false actual false OK
+6 HostChain direct no policy expected false actual false OK
+7 HostChain multi expected true actual true OK
+8 HostChain multi missing path expected false actual false OK
+9 HostChain multi missing pin expected false actual false OK
+10 HostChain multi agent as root expected false actual false OK
+11 HostChain multi wrong charged root expected false actual false OK
+12 HostChain multi no policy expected false actual false OK
+13 HostChain dispatch expected true actual true OK
+14 HostChain dispatch missing path expected false actual false OK
+15 HostChain dispatch missing pin expected false actual false OK
+16 HostChain dispatch agent as root expected false actual false OK
+17 HostChain dispatch wrong charged root expected false actual false OK
+18 HostChain dispatch no policy expected false actual false OK
+19 HostChain retryLeaf expected true actual true OK
+20 HostChain retryLeaf missing path expected false actual false OK
+21 HostChain retryLeaf missing pin expected false actual false OK
+22 HostChain retryLeaf agent as root expected false actual false OK
+23 HostChain retryLeaf wrong charged root expected false actual false OK
+24 HostChain retryLeaf no policy expected false actual false OK
+25 HostChain retryJob expected true actual true OK
+26 HostChain retryJob missing path expected false actual false OK
+27 HostChain retryJob missing pin expected false actual false OK
+28 HostChain retryJob agent as root expected false actual false OK
+29 HostChain retryJob wrong charged root expected false actual false OK
+30 HostChain retryJob no policy expected false actual false OK
+31 HostChain retryJob no batch expected false actual false OK
+32 HostChain task-claim expected true actual true OK
+33 HostChain task-claim missing path expected false actual false OK
+34 HostChain task-claim missing pin expected false actual false OK
+35 HostChain task-claim agent as root expected false actual false OK
+36 HostChain task-claim wrong charged root expected false actual false OK
+37 HostChain task-claim no policy expected false actual false OK
+38 HostChain task-claim no batch expected false actual false OK
+39 HostChain private-claim expected true actual true OK
+40 HostChain private-claim missing path expected false actual false OK
+41 HostChain private-claim missing pin expected false actual false OK
+42 HostChain private-claim agent as root expected false actual false OK
+43 HostChain private-claim wrong charged root expected false actual false OK
+44 HostChain private-claim no policy expected false actual false OK
+45 HostChain session-claim expected true actual true OK
+46 HostChain session-claim missing path expected false actual false OK
+47 HostChain session-claim missing pin expected false actual false OK
+48 HostChain session-claim agent as root expected false actual false OK
+49 HostChain session-claim wrong charged root expected false actual false OK
+50 HostChain session-claim no policy expected false actual false OK
+51 HostChain task-recover expected true actual true OK
+52 HostChain task-recover missing path expected false actual false OK
+53 HostChain task-recover missing pin expected false actual false OK
+54 HostChain task-recover agent as root expected false actual false OK
+55 HostChain task-recover recovery wrong pin expected false actual false OK
+56 HostChain task-recover no batch expected false actual false OK
+57 HostChain private-recover expected true actual true OK
+58 HostChain private-recover missing path expected false actual false OK
+59 HostChain private-recover missing pin expected false actual false OK
+60 HostChain private-recover agent as root expected false actual false OK
+61 HostChain private-recover recovery wrong pin expected false actual false OK
+62 HostChain session-recover expected true actual true OK
+63 HostChain session-recover missing path expected false actual false OK
+64 HostChain session-recover missing pin expected false actual false OK
+65 HostChain session-recover agent as root expected false actual false OK
+66 HostChain session-recover recovery wrong pin expected false actual false OK
+67 HostChain task-wake expected true actual true OK
+68 HostChain task-wake missing path expected false actual false OK
+69 HostChain task-wake missing pin expected false actual false OK
+70 HostChain task-wake agent as root expected false actual false OK
+71 HostChain task-wake wrong charged root expected false actual false OK
+72 HostChain task-wake no policy expected false actual false OK
+73 HostChain task-wake no batch expected false actual false OK
+74 HostChain private-wake expected true actual true OK
+75 HostChain private-wake missing path expected false actual false OK
+76 HostChain private-wake missing pin expected false actual false OK
+77 HostChain private-wake agent as root expected false actual false OK
+78 HostChain private-wake wrong charged root expected false actual false OK
+79 HostChain private-wake no policy expected false actual false OK
+80 HostChain session-wake expected true actual true OK
+81 HostChain session-wake missing path expected false actual false OK
+82 HostChain session-wake missing pin expected false actual false OK
+83 HostChain session-wake agent as root expected false actual false OK
+84 HostChain session-wake wrong charged root expected false actual false OK
+85 HostChain session-wake no policy expected false actual false OK
+86 HostChain broken link expected false actual false OK
+87 HostChain unselected private recipient expected false actual false OK
+88 DispatchInput model asserts root expected false actual false OK
+89 HostChain source key disagreement expected false actual false OK
+90 HostChain source key disagreement expected false actual false OK
+91 HostChain retry path vs delivery chain root expected false actual false OK
+92 HostChain retry path vs delivery chain mid expected false actual true MISMATCH
+93 HostChain retry path vs delivery chain leaf expected false actual false OK
+94 HostChain private trigger B dispatch A expected false actual true MISMATCH
+95 HostChain private trigger B batch A wake expected false actual true MISMATCH
+96 HostChain private trigger B batch A claim expected false actual true MISMATCH
+97 HostChain private trigger B batch A recover expected false actual true MISMATCH
+98 HostChain private trigger B batch A retry expected false actual true MISMATCH
+99 UniqueRows mixed before expected true actual true OK
+100 UniqueRows mixed after expected true actual true OK
+101 RetryCommit mixed retry local expected true actual true OK
+102 AutomaticCommit private trigger local expected true actual true OK
+103 WorkPrecondition retry precondition expected true actual true OK
+104 WorkPrecondition dispatch precondition expected true actual true OK
+105 HostChain unrelated chain in snapshot expected true actual true OK
+106 HostChain dispatch empty mentions admin expected true actual true OK
+107 OwnerCommit valid private root B expected true actual true OK
+R3 checks 107 mismatches 6
+exit 1

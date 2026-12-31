@@ -1,0 +1,150 @@
+1 HostChain multi-hop dispatch expected true actual true OK
+2 HostChain multi-hop wake expected true actual true OK
+3 HostChain multi-hop claim expected true actual true OK
+4 HostChain multi-hop recover expected true actual true OK
+5 HostChain multi-hop retry expected true actual true OK
+6 HostChain no mentions dispatch expected true actual true OK
+7 HostChain no mentions wake expected true actual true OK
+8 HostChain no mentions claim expected true actual true OK
+9 HostChain no mentions recover expected true actual true OK
+10 HostChain no mentions retry expected true actual true OK
+11 HostChain private A dispatch expected true actual true OK
+12 HostChain private A wake expected true actual true OK
+13 HostChain private A claim expected true actual true OK
+14 HostChain private A recover expected true actual true OK
+15 HostChain private A retry expected true actual true OK
+16 HostChain private B dispatch expected false actual false OK
+17 HostChain private B wake expected false actual false OK
+18 HostChain private B claim expected false actual false OK
+19 HostChain private B recover expected false actual false OK
+20 HostChain private B retry expected false actual false OK
+21 HostChain public B dispatch expected false actual false OK
+22 HostChain public B wake expected false actual false OK
+23 HostChain public B claim expected false actual false OK
+24 HostChain public B recover expected false actual false OK
+25 HostChain public B retry expected false actual false OK
+26 HostChain public A dispatch expected true actual true OK
+27 HostChain public A wake expected true actual true OK
+28 HostChain public A claim expected true actual true OK
+29 HostChain public A recover expected true actual true OK
+30 HostChain public A retry expected true actual true OK
+31 HostChain paused dispatch expected false actual false OK
+32 HostChain paused retry expected false actual false OK
+33 HostChain paused wake expected false actual false OK
+34 HostChain paused claim expected false actual false OK
+35 HostChain paused recover expected true actual true OK
+36 HostChain pending_rebind dispatch expected false actual false OK
+37 HostChain pending_rebind retry expected false actual false OK
+38 HostChain pending_rebind wake expected false actual false OK
+39 HostChain pending_rebind claim expected false actual false OK
+40 HostChain pending_rebind recover expected true actual true OK
+41 HostChain deleted dispatch expected false actual false OK
+42 HostChain deleted retry expected false actual false OK
+43 HostChain deleted wake expected false actual false OK
+44 HostChain deleted claim expected false actual false OK
+45 HostChain deleted recover expected false actual false OK
+46 HostChain row start wrong chainId expected false actual false OK
+47 HostChain row via wrong chainId expected false actual false OK
+48 HostChain row end wrong chainId expected false actual false OK
+49 HostChain row start wrong groupId expected false actual false OK
+50 HostChain row via wrong groupId expected false actual false OK
+51 HostChain row end wrong groupId expected false actual false OK
+52 HostChain wrong root expected false actual false OK
+53 HostChain session root expected false actual false OK
+54 HostChain branch break expected false actual false OK
+55 HostChain stale worker expected false actual false OK
+56 HostChain old admin expected false actual false OK
+57 HostChain nonowner retry expected false actual false OK
+58 HostChain wrong intermediate recipient expected false actual false OK
+59 HostChain unrelated chain expected true actual true OK
+60 HostChain partial notification expected false actual false OK
+61 HostChain partial inbox expected false actual false OK
+62 HostChain stale second target expected false actual false OK
+63 HostChain ordinary caller expected false actual false OK
+64 HostChain missing policy expected false actual false OK
+65 HostChain undercharge expected false actual false OK
+66 HostChain early wake expected false actual false OK
+67 HostChain claim rejoin expected false actual false OK
+68 HostChain claim private trigger disclosed expected false actual false OK
+69 HostChain recover rejoin expected false actual false OK
+70 HostChain recover private trigger disclosed expected false actual false OK
+71 LifecycleEvent tombstone [] expected true actual true OK
+72 LifecycleEvent tombstone ["revision"] expected false actual false OK
+73 LifecycleEvent tombstone ["groupId"] expected false actual false OK
+74 LifecycleEvent tombstone ["transition"] expected false actual false OK
+75 LifecycleEvent tombstone ["transition"] expected false actual false OK
+76 LifecycleEvent tombstone ["transition"] expected false actual false OK
+77 SelfCheckOutput extra members expected false actual false OK
+78 SelfCheckOutput extra messages expected false actual false OK
+79 SelfCheckOutput extra memory expected false actual false OK
+80 SelfCheckOutput extra location expected false actual false OK
+81 SelfCheckOutput extra private expected false actual false OK
+82 OwnerCommit mentions=["A","B"] rows=2 expected true actual true OK
+83 HostChain mentions=["A","B"] rows=2 retry A expected true actual true OK
+84 HostChain mentions=["A","B"] rows=2 retry B expected true actual true OK
+85 OwnerCommit mentions=[] rows=1 expected true actual true OK
+86 HostChain mentions=[] rows=1 retry A expected true actual true OK
+87 OwnerCommit mentions=[] rows=2 expected false actual false OK
+88 UniqueRows mentions=[] rows=2 index=0 before expected true actual true OK
+89 UniqueRows mentions=[] rows=2 index=0 after expected true actual true OK
+90 WorkPrecondition mentions=[] rows=2 index=0 precondition expected true actual true OK
+91 RetryCommit mentions=[] rows=2 index=0 local expected true actual true OK
+92 HostChain mentions=[] rows=2 retry A expected false actual false OK
+93 UniqueRows mentions=[] rows=2 index=1 before expected true actual true OK
+94 UniqueRows mentions=[] rows=2 index=1 after expected true actual true OK
+95 WorkPrecondition mentions=[] rows=2 index=1 precondition expected true actual true OK
+96 RetryCommit mentions=[] rows=2 index=1 local expected true actual true OK
+97 HostChain mentions=[] rows=2 retry B expected false actual false OK
+98 HostChain B1 + B1 dispatch expected true actual true OK
+99 HostChain B1 + B1 task 0 wake expected true actual true OK
+100 HostChain B1 + B1 task 0 claim expected true actual true OK
+101 HostChain B1 + B1 task 0 recover expected true actual true OK
+102 HostChain B1 + B1 task 0 retry expected true actual true OK
+103 HostChain B1 + B1 task 1 wake expected true actual true OK
+104 HostChain B1 + B1 task 1 claim expected true actual true OK
+105 HostChain B1 + B1 task 1 recover expected true actual true OK
+106 HostChain B1 + B1 task 1 retry expected true actual true OK
+107 HostChain B1 + B2 dispatch expected false actual false OK
+108 HostChain B1 + B2 task 0 wake expected false actual false OK
+109 HostChain B1 + B2 task 0 claim expected false actual false OK
+110 HostChain B1 + B2 task 0 recover expected false actual false OK
+111 UniqueRows B1 + B2 index=0 before expected true actual true OK
+112 UniqueRows B1 + B2 index=0 after expected true actual true OK
+113 WorkPrecondition B1 + B2 index=0 precondition expected true actual true OK
+114 RetryCommit B1 + B2 index=0 local expected true actual true OK
+115 HostChain B1 + B2 task 0 retry expected false actual false OK
+116 HostChain B1 + B2 task 1 wake expected false actual false OK
+117 HostChain B1 + B2 task 1 claim expected false actual false OK
+118 HostChain B1 + B2 task 1 recover expected false actual false OK
+119 UniqueRows B1 + B2 index=1 before expected true actual true OK
+120 UniqueRows B1 + B2 index=1 after expected true actual true OK
+121 WorkPrecondition B1 + B2 index=1 precondition expected true actual true OK
+122 RetryCommit B1 + B2 index=1 local expected true actual true OK
+123 HostChain B1 + B2 task 1 retry expected false actual false OK
+124 UniqueRows job1 binding before expected true actual true OK
+125 UniqueRows job1 binding after expected true actual true OK
+126 WorkPrecondition job1 binding precondition expected true actual true OK
+127 RetryCommit job1 binding local expected true actual true OK
+128 HostChain job1 binding expected false actual false OK
+129 UniqueRows job1 recipient before expected true actual true OK
+130 UniqueRows job1 recipient after expected true actual true OK
+131 WorkPrecondition job1 recipient precondition expected true actual true OK
+132 RetryCommit job1 recipient local expected true actual true OK
+133 HostChain job1 recipient expected false actual false OK
+134 UniqueRows job1 task before expected true actual true OK
+135 UniqueRows job1 task after expected true actual true OK
+136 WorkPrecondition job1 task precondition expected true actual true OK
+137 RetryCommit job1 task local expected true actual true OK
+138 HostChain job1 task expected false actual false OK
+139 UniqueRows job1 chain before expected true actual true OK
+140 UniqueRows job1 chain after expected true actual true OK
+141 WorkPrecondition job1 chain precondition expected true actual true OK
+142 RetryCommit job1 chain local expected false actual false OK
+143 HostChain job1 chain expected false actual false OK
+144 UniqueRows extra job0 recipient before expected true actual true OK
+145 UniqueRows extra job0 recipient after expected true actual true OK
+146 WorkPrecondition extra job0 recipient precondition expected true actual true OK
+147 RetryCommit extra job0 recipient local expected true actual true OK
+148 HostChain extra job0 recipient expected false actual false OK
+R4 checks 148 mismatches 0
+exit 0

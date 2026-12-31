@@ -1,0 +1,653 @@
+HEAD
+e5c571512923adebcca5588e2823363789e41478
+git diff HEAD --name-status
+git diff --cached --name-status
+git status --short -uall
+?? evidence/v04/M0.2/README.md
+?? evidence/v04/M0.2/files.txt
+?? evidence/v04/M0.2/r3-after.txt
+?? evidence/v04/M0.2/r3-before.txt
+?? evidence/v04/M0.2/results.txt
+?? evidence/v04/M0.2/rr-after.txt
+?? evidence/v04/M0.2/rr-before.txt
+?? packages/contracts/README.md
+?? packages/contracts/contracts.test.js
+?? packages/contracts/generate.js
+?? packages/contracts/index.d.ts
+?? packages/contracts/index.js
+?? packages/contracts/package.json
+?? packages/contracts/schema.js
+?? reviews/v04/G0-final-review.md
+?? reviews/v04/G0-rereview.md
+?? reviews/v04/G0.md
+?? tests/review/G0-final-probes.mjs
+?? tests/review/G0-final-results.txt
+?? tests/review/G0-probes.mjs
+?? tests/review/G0-r4-results.txt
+?? tests/review/G0-rereview-probes.mjs
+?? tests/review/G0-rereview-results.txt
+?? tests/review/G0-results.txt
+0DA910897C9D3F4D9F0B8685992D17683F3F40764F182B38CEB24A2C15D939FA  packages/contracts/contracts.test.js
+6393F01D7E284B715D1FA1E396D8B72785811764113713033DDB20D9E402C840  packages/contracts/generate.js
+33CC6D860430CE410499C68C96B686C6DC7B4CDF1C4A71DF21D8163958ACD849  packages/contracts/index.d.ts
+B3F25E0B0672B556A9ED10C3B9817C7EF21443606FA4A8AE49C8A8CFF54CE916  packages/contracts/index.js
+B4DCB944D1B37AC04810AA778DFDD697805AD72FE4302616A4B4E15DDBB7459F  packages/contracts/package.json
+B24E573B858518041C0BBD1C48F0CA759C83663D1EF7FE11C96661FF9950DC81  packages/contracts/README.md
+52FAE625452A208DAC2107EB1668E0AA19F858A34CA6ABE4EE64FC1730AF2763  packages/contracts/schema.js
+evidence/v04/M0.2/files.txt
+evidence/v04/M0.2/r3-after.txt
+evidence/v04/M0.2/r3-before.txt
+evidence/v04/M0.2/README.md
+evidence/v04/M0.2/results.txt
+evidence/v04/M0.2/rr-after.txt
+evidence/v04/M0.2/rr-before.txt
+manifest exact including evidence paths: True
+SHA256 inputs
+9515E0AB04C2C41B6333190CC83EB1D2832BF53687F62A6D83CE5444BFF71E54 \docs\v0.4\process\execution-plan.md
+CF2931FC8069A71F5FC4CAF1F57D290AAC55FD9A9F7CF5817C2C6346B6927F14 \docs\v0.4\spec\v0.4-spec.md
+8829757228F9D8C0FD6E3950CAFC5DD18A4C2B1995AA820A601C71C8BFAE71C6 \evidence\v04\M0.2\files.txt
+A9C39381CC2220E21248911611B28087E7DC10C3B24A14C49C5030E7517ADC8E \evidence\v04\M0.2\r3-after.txt
+293D6FF27EA6E09E8FFC5558F79A754E8A4A22597C27F5305F0F327EF85C3C60 \evidence\v04\M0.2\r3-before.txt
+1FDF4E959CF47F8E1022F3124D6C6CA70B4765E34A3D26B1199840476318634F \evidence\v04\M0.2\README.md
+9694C1822682190AD20E8824540E87302142F11F2CDC0EDA5F279C6F3D5D4F7A \evidence\v04\M0.2\results.txt
+DC2A01B7DB255E857BB2772A9F0DA6943F651D1E89A10B7B9D8A604BFB41DD3C \evidence\v04\M0.2\rr-after.txt
+47F1316CE9459D412B7383AEC63B781C08309798090433E3EF3317CC91301529 \evidence\v04\M0.2\rr-before.txt
+66C307C10B123E86FFDAB88EFF1DDD23FC94346056B61A08692F97FAA6099126 \reviews\v04\G0-final-review.md
+B153DD9FCEDFAD56A7C1FC605D7B29B04B7448A18C2CA11DC6E41B86A0C6314C \reviews\v04\G0-rereview.md
+3B40A7E4DE58BDC0DACF99B0563E816DA00783F4A66D5D5887F87364B13D4448 \reviews\v04\G0.md
+412047E1068D5EA721DEB6D19B3C2A010C043C299D47E932D1F14764A7C93AD5 \tests\review\G0-final-probes.mjs
+6F67680168E97676D39B3271AEE62833278EF1AEDE263B76EAB595EDD5524B18 \tests\review\G0-final-results.txt
+9D2D4883A1785F20DAE4A778DA8147616F34C26FC8870B743B7BDB0D8C0AD6EF \tests\review\G0-probes.mjs
+CEBC1BC9B16427FCDFA1495C0B1B713AA6A72A2731DAA1EA7A729F295B07C2F1 \tests\review\G0-rereview-probes.mjs
+14E75D2103B449E287220977C6513F0041C8484AF68A08D600CCF32E38815FA5 \tests\review\G0-rereview-results.txt
+9852D7E882C242574E0F49412A073BEA0904A1056A35399671BF8961D3F0B030 \tests\review\G0-results.txt
+node --version
+v25.9.0
+exit 0
+node generate.js --check
+exit 0
+node --test --test-reporter=spec
+✔ generated declarations match registry (1.4303ms)
+✔ closed identity documents and exact Host locators (0.8531ms)
+✔ canonical UTF-8 bytes cover protected header and payload independently of key order (1.0833ms)
+✔ unknown is never none, verified or a pending admin (0.1863ms)
+✔ only verified permanent absence can enter pending, archive pauses (0.2779ms)
+✔ owner group-mode creation and rebind require new admin and original directory (0.2605ms)
+✔ terminal group deletion retains sessions and binds both tombstones (0.3107ms)
+✔ runtime caller stays outside every model argument (0.5063ms)
+✔ sender key, delivery authorization and first terminal result are unique (0.7482ms)
+✔ message recipients, wake privacy and budget limits (0.5681ms)
+✔ batch commits require all task, delivery and notification links (0.7168ms)
+✔ self-check, icon, pane and switch disclose only closed fields (0.5622ms)
+✔ default is newest verified ordinary member in canonical directory or room empty state (0.3886ms)
+✔ same key reuses only matching content, including dispatch replay (0.4929ms)
+✔ charges cannot replace human root, reset counters or raise ceilings (0.2144ms)
+✔ room entries exclude private data and internal calls (0.1126ms)
+✔ paused and pending retain existing results without admitting new work (0.161ms)
+✔ manual retries need a linked earlier attempt and separate delivery (0.2363ms)
+✔ P1/P2 private replies return only to owner and cannot create a delivery (1.961ms)
+✔ OwnerSend private target is one exact session, never the owner or a second destination (0.3698ms)
+✔ public routing validates every live target and reserves empty mentions for admin (0.2391ms)
+✔ R0-R4 retry snapshot preserves exact binding, chain, session and new receipt ownership (0.5641ms)
+✔ retry is owner-confirmed, charged and atomic, never a revoked grant, success or cycle (1.2672ms)
+✔ U1 same-group lifecycle must agree, paused and pending retain verified ordinary members (0.2847ms)
+✔ P3/P4 message and room attribution require a distinct parent for sessions (0.166ms)
+✔ I1 all C0, DEL and C1 controls are invalid inside identifiers (0.1103ms)
+✔ automatic work requires explicit matching Host policy, time and exact costs (0.8516ms)
+✔ claim wins only while active and bound, recovery reuses original grant without new work (0.4633ms)
+✔ memory distinguishes unused, checked absent and versioned empty files (0.0956ms)
+✔ pause causes, failed rebind and late cleanup cannot reactivate a group (0.1829ms)
+✔ private claim recovery discloses only the addressed message to its exact endpoint (0.2768ms)
+✔ dispatch requires exact live admin, every bound target and matching policy charge (0.4141ms)
+✔ RR-1 human messages have no parent and automatic answers never mint a root (1.2401ms)
+✔ RR-1 HostChain joins every public hop to the stored root and exact parent (0.7305ms)
+✔ RR-2 retries verify unique source author, chain, request and exact endpoint (1.2891ms)
+✔ RR-2 first reads bind author to budget, recovery binds stored path without policy (1.0532ms)
+✔ RR-1/RR-2 dispatch, batch retries, task reads and wakes share the pinned chain (1.549ms)
+✔ R3-1 dispatch, wake, first claim, recovery and retry use the final trigger endpoint (2.3464ms)
+✔ R3-1 retry matches the recorded trigger binding and permits other mentioned recipients (0.6267ms)
+✔ R3-2 message and batch retries join all root, middle and leaf deliveries by ID (4.0759ms)
+✔ R3-2 dispatch, wake and both claim modes reject group or chain changes at every hop (1.8752ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.4383
+exit 0
+node -e const ts=require(process.argv[1]);console.log('TypeScript',ts.version);const p=ts.createProgram(['index.d.ts'],{strict:true,noEmit:true,target:ts.ScriptTarget.ES2022});const d=ts.getPreEmitDiagnostics(p);console.log('diagnostics',d.length);for(const e of d)console.log(e.messageText);process.exitCode=Number(d.length>0) C:\Users\caoren\AppData\Local\Programs\Microsoft VS Code\5333c1dd67\resources\app\extensions\node_modules\typescript\lib\typescript.js
+TypeScript 6.0.3
+diagnostics 0
+exit 0
+node --input-type=module -e import {names} from './index.js'; console.log(names.length,'guards')
+103 guards
+exit 0
+node tests/review/G0-probes.mjs
+P1 session private reply to another session Commit false
+P2 session private reply to owner (control) Commit true
+P3 session reply with no parent (control) Message false
+P4 session root in room PublicRoomEntry false
+R0 control UniqueRows true
+R1 switched binding UniqueRows false
+R2 switched chain UniqueRows false
+R3 switched session (control) UniqueRows false
+R4 retry receipt points at original UniqueRows false
+U1 mixed active and pending for one group DefaultSelection false
+A1 lookup only, session requesting owner operation AuthorizationRequest true
+A2 session delete command (control) LifecycleCommand false
+I1 embedded C1 control Identifier false
+exit 0
+matches implementation results section: True
+node tests/review/G0-rereview-probes.mjs
+1 OwnerCommit single expected true actual true OK
+2 OwnerCommit agent caller expected false actual false OK
+3 OwnerCommit stale binding expected false actual false OK
+4 OwnerCommit wrong/extra 1 expected false actual false OK
+5 OwnerCommit wrong/extra 2 expected false actual false OK
+6 AutomaticCommit private expected true actual true OK
+7 AutomaticCommit missing expected false actual false OK
+8 AutomaticCommit binding expected false actual false OK
+9 AutomaticCommit endpoint expected false actual false OK
+10 AutomaticCommit thread expected false actual false OK
+11 AutomaticCommit visibility expected false actual false OK
+12 AutomaticCommit mentions expected false actual false OK
+13 AutomaticCommit source expected false actual false OK
+14 AutomaticCommit private root mismatch expected false actual false OK
+15 AutomaticCommit public control expected true actual true OK
+16 AutomaticCommit public owner m but root other expected false actual false OK
+17 AutomaticCommit public new agent answer itself as root expected false actual false OK
+18 AutomaticCommit agent parent m root m expected false actual false OK
+19 AutomaticCommit agent parent m root earlier expected true actual true OK
+20 RetryCommit failed expected true actual true OK
+21 RetryCommit unknown expected true actual true OK
+22 RetryCommit succeeded expected false actual false OK
+23 RetryCommit owner message m but root other expected false actual false OK
+24 RetryCommit warning expected false actual false OK
+25 RetryCommit actor expected false actual false OK
+26 RetryCommit rejoin expected false actual false OK
+27 RetryCommit chain expected false actual false OK
+28 RetryCommit source expected false actual false OK
+29 RetryCommit pending expected false actual false OK
+30 RetryCommit duplicate expected false actual false OK
+31 UniqueRows retry expected true actual true OK
+32 UniqueRows missing/duplicate/dangling 1 expected false actual false OK
+33 UniqueRows missing/duplicate/dangling 3 expected false actual false OK
+34 UniqueRows missing/duplicate/dangling 2 expected false actual false OK
+35 UniqueRows cycle expected false actual false OK
+36 WorkPrecondition reply expected true actual true OK
+37 WorkPrecondition reply missing expected false actual false OK
+38 WorkPrecondition reply expired expected false actual false OK
+39 WorkPrecondition reply undercharge expected false actual false OK
+40 WorkPrecondition reply paused expected false actual false OK
+41 WorkPrecondition reply pending_rebind expected false actual false OK
+42 WorkPrecondition retry expected true actual true OK
+43 WorkPrecondition retry missing expected false actual false OK
+44 WorkPrecondition retry expired expected false actual false OK
+45 WorkPrecondition retry undercharge expected false actual false OK
+46 WorkPrecondition retry paused expected false actual false OK
+47 WorkPrecondition retry pending_rebind expected false actual false OK
+48 WorkPrecondition dispatch expected true actual true OK
+49 WorkPrecondition dispatch missing expected false actual false OK
+50 WorkPrecondition dispatch expired expected false actual false OK
+51 WorkPrecondition dispatch undercharge expected false actual false OK
+52 WorkPrecondition dispatch paused expected false actual false OK
+53 WorkPrecondition dispatch pending_rebind expected false actual false OK
+54 WorkPrecondition wake expected true actual true OK
+55 WorkPrecondition wake missing expected false actual false OK
+56 WorkPrecondition wake expired expected false actual false OK
+57 WorkPrecondition wake undercharge expected false actual false OK
+58 WorkPrecondition wake paused expected false actual false OK
+59 WorkPrecondition wake pending_rebind expected false actual false OK
+60 WorkPrecondition claim expected true actual true OK
+61 WorkPrecondition claim missing expected false actual false OK
+62 WorkPrecondition claim expired expected false actual false OK
+63 WorkPrecondition claim undercharge expected false actual false OK
+64 WorkPrecondition claim paused expected false actual false OK
+65 WorkPrecondition claim pending_rebind expected false actual false OK
+66 ClaimRead first expected true actual true OK
+67 ClaimRead wrong endpoint expected false actual false OK
+68 ClaimAccess removed first expected false actual false OK
+69 ClaimAccess first paused expected false actual false OK
+70 ClaimRead recover paused expected true actual true OK
+71 ClaimAccess recover_claim paused expected true actual true OK
+72 ClaimAccess recover_claim paused wrong existingClaimId expected false actual false OK
+73 ClaimAccess recover_claim paused wrong current expected false actual false OK
+74 ClaimAccess recover_claim paused wrong followOn expected false actual false OK
+75 ClaimAccess recover_claim paused wrong state expected false actual false OK
+76 ClaimAccess recover_claim paused wrong item expected false actual false OK
+77 ClaimAccess submit_result paused expected true actual true OK
+78 ClaimAccess submit_result paused wrong existingClaimId expected false actual false OK
+79 ClaimAccess submit_result paused wrong current expected false actual false OK
+80 ClaimAccess submit_result paused wrong followOn expected false actual false OK
+81 ClaimAccess submit_result paused wrong state expected false actual false OK
+82 ClaimAccess submit_result paused wrong item expected false actual false OK
+83 ClaimAccess first pending_rebind expected false actual false OK
+84 ClaimRead recover pending_rebind expected true actual true OK
+85 ClaimAccess recover_claim pending_rebind expected true actual true OK
+86 ClaimAccess recover_claim pending_rebind wrong existingClaimId expected false actual false OK
+87 ClaimAccess recover_claim pending_rebind wrong current expected false actual false OK
+88 ClaimAccess recover_claim pending_rebind wrong followOn expected false actual false OK
+89 ClaimAccess recover_claim pending_rebind wrong state expected false actual false OK
+90 ClaimAccess recover_claim pending_rebind wrong item expected false actual false OK
+91 ClaimAccess submit_result pending_rebind expected true actual true OK
+92 ClaimAccess submit_result pending_rebind wrong existingClaimId expected false actual false OK
+93 ClaimAccess submit_result pending_rebind wrong current expected false actual false OK
+94 ClaimAccess submit_result pending_rebind wrong followOn expected false actual false OK
+95 ClaimAccess submit_result pending_rebind wrong state expected false actual false OK
+96 ClaimAccess submit_result pending_rebind wrong item expected false actual false OK
+97 RequestReplay reordered expected true actual true OK
+98 RequestReplay equal digest different send expected false actual false OK
+99 RequestReplay conflict send expected true actual true OK
+100 RequestReplay equal digest different retry expected false actual false OK
+101 RequestReplay conflict retry expected true actual true OK
+102 MemoryVersions undefined expected true actual true OK
+103 MemoryVersions null expected true actual true OK
+104 MemoryVersions empty-revision expected true actual true OK
+105 MemoryVersions  expected false actual false OK
+106 CleanupUpdate pending to pending expected true actual true OK
+107 CleanupUpdate pending to complete expected true actual true OK
+108 CleanupUpdate complete to pending expected false actual false OK
+109 CleanupUpdate complete to complete expected true actual true OK
+110 DefaultSelection paused expected true actual true OK
+111 DefaultSelection pending_rebind expected true actual true OK
+112 DefaultSelection skip {"identity":{"role":"none","reason":"removed","state":"active","evidence":"file_only"}} expected true actual true OK
+113 DefaultSelection wrong newer expected false actual false OK
+114 DefaultSelection skip {"identity":{"role":"none","reason":"archived","state":"active","evidence":"file_only"}} expected true actual true OK
+115 DefaultSelection wrong newer expected false actual false OK
+116 DefaultSelection skip {"identity":{"role":"unknown","state":"unknown","reason":"missing_key","evidence":"unknown"}} expected true actual true OK
+117 DefaultSelection wrong newer expected false actual false OK
+118 DefaultSelection skip {"location":{"directoryId":"D","executionHostId":"else"}} expected true actual true OK
+119 DefaultSelection wrong newer expected false actual false OK
+120 DefaultSelection mixed ineligible expected false actual false OK
+121 PublicRoomEntry human expected true actual true OK
+122 PublicRoomEntry session undefined expected false actual false OK
+123 PublicRoomEntry session m expected false actual false OK
+124 PublicRoomEntry session prior expected true actual true OK
+Identifier of 65 controls accepted []
+SessionId of 65 controls accepted []
+BindingId of 65 controls accepted []
+ChainId of 65 controls accepted []
+IdempotencyKey of 65 controls accepted []
+125 WorkPrecondition claim shape only expected true actual true OK
+126 ClaimAccess claim route only expected true actual true OK
+127 ClaimRead first private owner m but root other expected false actual false OK
+128 ClaimRead first public agent m as human root expected false actual false OK
+129 WorkPrecondition reply policy only expected true actual true OK
+130 Commit reply rows only expected true actual true OK
+131 WorkPrecondition retry policy only expected true actual true OK
+132 UniqueRows retry before only expected true actual true OK
+Mismatches 0
+exit 0
+matches implementation results section: True
+rr matches after: True
+rr before matches prior review section: True
+before/after lengths 139/139, all deltas
+- 16 AutomaticCommit public owner m but root other expected false actual true MISMATCH
++ 16 AutomaticCommit public owner m but root other expected false actual false OK
+- 17 AutomaticCommit public new agent answer itself as root expected false actual true MISMATCH
++ 17 AutomaticCommit public new agent answer itself as root expected false actual false OK
+- 18 AutomaticCommit agent parent m root m expected false actual true MISMATCH
++ 18 AutomaticCommit agent parent m root m expected false actual false OK
+- 23 RetryCommit owner message m but root other expected false actual true MISMATCH
++ 23 RetryCommit owner message m but root other expected false actual false OK
+- 127 ClaimRead first private owner m but root other expected false actual true MISMATCH
++ 127 ClaimRead first private owner m but root other expected false actual false OK
+- 128 ClaimRead first public agent m as human root expected false actual true MISMATCH
++ 128 ClaimRead first public agent m as human root expected false actual false OK
+- Mismatches 6
++ Mismatches 0
+- exit 1
++ exit 0
+node tests/review/G0-final-probes.mjs
+1 HostChain direct expected true actual true OK
+2 HostChain direct missing path expected false actual false OK
+3 HostChain direct missing pin expected false actual false OK
+4 HostChain direct agent as root expected false actual false OK
+5 HostChain direct wrong charged root expected false actual false OK
+6 HostChain direct no policy expected false actual false OK
+7 HostChain multi expected true actual true OK
+8 HostChain multi missing path expected false actual false OK
+9 HostChain multi missing pin expected false actual false OK
+10 HostChain multi agent as root expected false actual false OK
+11 HostChain multi wrong charged root expected false actual false OK
+12 HostChain multi no policy expected false actual false OK
+13 HostChain dispatch expected true actual true OK
+14 HostChain dispatch missing path expected false actual false OK
+15 HostChain dispatch missing pin expected false actual false OK
+16 HostChain dispatch agent as root expected false actual false OK
+17 HostChain dispatch wrong charged root expected false actual false OK
+18 HostChain dispatch no policy expected false actual false OK
+19 HostChain retryLeaf expected true actual true OK
+20 HostChain retryLeaf missing path expected false actual false OK
+21 HostChain retryLeaf missing pin expected false actual false OK
+22 HostChain retryLeaf agent as root expected false actual false OK
+23 HostChain retryLeaf wrong charged root expected false actual false OK
+24 HostChain retryLeaf no policy expected false actual false OK
+25 HostChain retryJob expected true actual true OK
+26 HostChain retryJob missing path expected false actual false OK
+27 HostChain retryJob missing pin expected false actual false OK
+28 HostChain retryJob agent as root expected false actual false OK
+29 HostChain retryJob wrong charged root expected false actual false OK
+30 HostChain retryJob no policy expected false actual false OK
+31 HostChain retryJob no batch expected false actual false OK
+32 HostChain task-claim expected true actual true OK
+33 HostChain task-claim missing path expected false actual false OK
+34 HostChain task-claim missing pin expected false actual false OK
+35 HostChain task-claim agent as root expected false actual false OK
+36 HostChain task-claim wrong charged root expected false actual false OK
+37 HostChain task-claim no policy expected false actual false OK
+38 HostChain task-claim no batch expected false actual false OK
+39 HostChain private-claim expected true actual true OK
+40 HostChain private-claim missing path expected false actual false OK
+41 HostChain private-claim missing pin expected false actual false OK
+42 HostChain private-claim agent as root expected false actual false OK
+43 HostChain private-claim wrong charged root expected false actual false OK
+44 HostChain private-claim no policy expected false actual false OK
+45 HostChain session-claim expected true actual true OK
+46 HostChain session-claim missing path expected false actual false OK
+47 HostChain session-claim missing pin expected false actual false OK
+48 HostChain session-claim agent as root expected false actual false OK
+49 HostChain session-claim wrong charged root expected false actual false OK
+50 HostChain session-claim no policy expected false actual false OK
+51 HostChain task-recover expected true actual true OK
+52 HostChain task-recover missing path expected false actual false OK
+53 HostChain task-recover missing pin expected false actual false OK
+54 HostChain task-recover agent as root expected false actual false OK
+55 HostChain task-recover recovery wrong pin expected false actual false OK
+56 HostChain task-recover no batch expected false actual false OK
+57 HostChain private-recover expected true actual true OK
+58 HostChain private-recover missing path expected false actual false OK
+59 HostChain private-recover missing pin expected false actual false OK
+60 HostChain private-recover agent as root expected false actual false OK
+61 HostChain private-recover recovery wrong pin expected false actual false OK
+62 HostChain session-recover expected true actual true OK
+63 HostChain session-recover missing path expected false actual false OK
+64 HostChain session-recover missing pin expected false actual false OK
+65 HostChain session-recover agent as root expected false actual false OK
+66 HostChain session-recover recovery wrong pin expected false actual false OK
+67 HostChain task-wake expected true actual true OK
+68 HostChain task-wake missing path expected false actual false OK
+69 HostChain task-wake missing pin expected false actual false OK
+70 HostChain task-wake agent as root expected false actual false OK
+71 HostChain task-wake wrong charged root expected false actual false OK
+72 HostChain task-wake no policy expected false actual false OK
+73 HostChain task-wake no batch expected false actual false OK
+74 HostChain private-wake expected true actual true OK
+75 HostChain private-wake missing path expected false actual false OK
+76 HostChain private-wake missing pin expected false actual false OK
+77 HostChain private-wake agent as root expected false actual false OK
+78 HostChain private-wake wrong charged root expected false actual false OK
+79 HostChain private-wake no policy expected false actual false OK
+80 HostChain session-wake expected true actual true OK
+81 HostChain session-wake missing path expected false actual false OK
+82 HostChain session-wake missing pin expected false actual false OK
+83 HostChain session-wake agent as root expected false actual false OK
+84 HostChain session-wake wrong charged root expected false actual false OK
+85 HostChain session-wake no policy expected false actual false OK
+86 HostChain broken link expected false actual false OK
+87 HostChain unselected private recipient expected false actual false OK
+88 DispatchInput model asserts root expected false actual false OK
+89 HostChain source key disagreement expected false actual false OK
+90 HostChain source key disagreement expected false actual false OK
+91 HostChain retry path vs delivery chain root expected false actual false OK
+92 HostChain retry path vs delivery chain mid expected false actual false OK
+93 HostChain retry path vs delivery chain leaf expected false actual false OK
+94 HostChain private trigger B dispatch A expected false actual false OK
+95 HostChain private trigger B batch A wake expected false actual false OK
+96 HostChain private trigger B batch A claim expected false actual false OK
+97 HostChain private trigger B batch A recover expected false actual false OK
+98 HostChain private trigger B batch A retry expected false actual false OK
+99 UniqueRows mixed before expected true actual true OK
+100 UniqueRows mixed after expected true actual true OK
+101 RetryCommit mixed retry local expected true actual true OK
+102 AutomaticCommit private trigger local expected true actual true OK
+103 WorkPrecondition retry precondition expected true actual true OK
+104 WorkPrecondition dispatch precondition expected true actual true OK
+105 HostChain unrelated chain in snapshot expected true actual true OK
+106 HostChain dispatch empty mentions admin expected true actual true OK
+107 OwnerCommit valid private root B expected true actual true OK
+R3 checks 107 mismatches 0
+exit 0
+matches implementation results section: True
+r3 matches after: True
+r3 before matches prior review section: True
+before/after lengths 109/109, all deltas
+- 92 HostChain retry path vs delivery chain mid expected false actual true MISMATCH
++ 92 HostChain retry path vs delivery chain mid expected false actual false OK
+- 94 HostChain private trigger B dispatch A expected false actual true MISMATCH
++ 94 HostChain private trigger B dispatch A expected false actual false OK
+- 95 HostChain private trigger B batch A wake expected false actual true MISMATCH
++ 95 HostChain private trigger B batch A wake expected false actual false OK
+- 96 HostChain private trigger B batch A claim expected false actual true MISMATCH
++ 96 HostChain private trigger B batch A claim expected false actual false OK
+- 97 HostChain private trigger B batch A recover expected false actual true MISMATCH
++ 97 HostChain private trigger B batch A recover expected false actual false OK
+- 98 HostChain private trigger B batch A retry expected false actual true MISMATCH
++ 98 HostChain private trigger B batch A retry expected false actual false OK
+- R3 checks 107 mismatches 6
++ R3 checks 107 mismatches 0
+- exit 1
++ exit 0
+Final R4 (local RetryCommit already rejects mixed batch chains, both originals failed for identical two-row retry snapshots)
+node tests/review/G0-r4-probes.mjs
+1 HostChain multi-hop dispatch expected true actual true OK
+2 HostChain multi-hop wake expected true actual true OK
+3 HostChain multi-hop claim expected true actual true OK
+4 HostChain multi-hop recover expected true actual true OK
+5 HostChain multi-hop retry expected true actual true OK
+6 HostChain no mentions dispatch expected true actual true OK
+7 HostChain no mentions wake expected true actual true OK
+8 HostChain no mentions claim expected true actual true OK
+9 HostChain no mentions recover expected true actual true OK
+10 HostChain no mentions retry expected true actual true OK
+11 HostChain private A dispatch expected true actual true OK
+12 HostChain private A wake expected true actual true OK
+13 HostChain private A claim expected true actual true OK
+14 HostChain private A recover expected true actual true OK
+15 HostChain private A retry expected true actual true OK
+16 HostChain private B dispatch expected false actual false OK
+17 HostChain private B wake expected false actual false OK
+18 HostChain private B claim expected false actual false OK
+19 HostChain private B recover expected false actual false OK
+20 HostChain private B retry expected false actual false OK
+21 HostChain public B dispatch expected false actual false OK
+22 HostChain public B wake expected false actual false OK
+23 HostChain public B claim expected false actual false OK
+24 HostChain public B recover expected false actual false OK
+25 HostChain public B retry expected false actual false OK
+26 HostChain public A dispatch expected true actual true OK
+27 HostChain public A wake expected true actual true OK
+28 HostChain public A claim expected true actual true OK
+29 HostChain public A recover expected true actual true OK
+30 HostChain public A retry expected true actual true OK
+31 HostChain paused dispatch expected false actual false OK
+32 HostChain paused retry expected false actual false OK
+33 HostChain paused wake expected false actual false OK
+34 HostChain paused claim expected false actual false OK
+35 HostChain paused recover expected true actual true OK
+36 HostChain pending_rebind dispatch expected false actual false OK
+37 HostChain pending_rebind retry expected false actual false OK
+38 HostChain pending_rebind wake expected false actual false OK
+39 HostChain pending_rebind claim expected false actual false OK
+40 HostChain pending_rebind recover expected true actual true OK
+41 HostChain deleted dispatch expected false actual false OK
+42 HostChain deleted retry expected false actual false OK
+43 HostChain deleted wake expected false actual false OK
+44 HostChain deleted claim expected false actual false OK
+45 HostChain deleted recover expected false actual false OK
+46 HostChain row start wrong chainId expected false actual false OK
+47 HostChain row via wrong chainId expected false actual false OK
+48 HostChain row end wrong chainId expected false actual false OK
+49 HostChain row start wrong groupId expected false actual false OK
+50 HostChain row via wrong groupId expected false actual false OK
+51 HostChain row end wrong groupId expected false actual false OK
+52 HostChain wrong root expected false actual false OK
+53 HostChain session root expected false actual false OK
+54 HostChain branch break expected false actual false OK
+55 HostChain stale worker expected false actual false OK
+56 HostChain old admin expected false actual false OK
+57 HostChain nonowner retry expected false actual false OK
+58 HostChain wrong intermediate recipient expected false actual false OK
+59 HostChain unrelated chain expected true actual true OK
+60 HostChain partial notification expected false actual false OK
+61 HostChain partial inbox expected false actual false OK
+62 HostChain stale second target expected false actual false OK
+63 HostChain ordinary caller expected false actual false OK
+64 HostChain missing policy expected false actual false OK
+65 HostChain undercharge expected false actual false OK
+66 HostChain early wake expected false actual false OK
+67 HostChain claim rejoin expected false actual false OK
+68 HostChain claim private trigger disclosed expected false actual false OK
+69 HostChain recover rejoin expected false actual false OK
+70 HostChain recover private trigger disclosed expected false actual false OK
+71 LifecycleEvent tombstone [] expected true actual true OK
+72 LifecycleEvent tombstone ["revision"] expected false actual false OK
+73 LifecycleEvent tombstone ["groupId"] expected false actual false OK
+74 LifecycleEvent tombstone ["transition"] expected false actual false OK
+75 LifecycleEvent tombstone ["transition"] expected false actual false OK
+76 LifecycleEvent tombstone ["transition"] expected false actual false OK
+77 SelfCheckOutput extra members expected false actual false OK
+78 SelfCheckOutput extra messages expected false actual false OK
+79 SelfCheckOutput extra memory expected false actual false OK
+80 SelfCheckOutput extra location expected false actual false OK
+81 SelfCheckOutput extra private expected false actual false OK
+82 OwnerCommit mentions=["A","B"] rows=2 expected true actual true OK
+83 HostChain mentions=["A","B"] rows=2 retry A expected true actual true OK
+84 HostChain mentions=["A","B"] rows=2 retry B expected true actual true OK
+85 OwnerCommit mentions=[] rows=1 expected true actual true OK
+86 HostChain mentions=[] rows=1 retry A expected true actual true OK
+87 OwnerCommit mentions=[] rows=2 expected false actual false OK
+88 UniqueRows mentions=[] rows=2 index=0 before expected true actual true OK
+89 UniqueRows mentions=[] rows=2 index=0 after expected true actual true OK
+90 WorkPrecondition mentions=[] rows=2 index=0 precondition expected true actual true OK
+91 RetryCommit mentions=[] rows=2 index=0 local expected true actual true OK
+92 HostChain mentions=[] rows=2 retry A expected false actual true MISMATCH
+93 UniqueRows mentions=[] rows=2 index=1 before expected true actual true OK
+94 UniqueRows mentions=[] rows=2 index=1 after expected true actual true OK
+95 WorkPrecondition mentions=[] rows=2 index=1 precondition expected true actual true OK
+96 RetryCommit mentions=[] rows=2 index=1 local expected true actual true OK
+97 HostChain mentions=[] rows=2 retry B expected false actual true MISMATCH
+98 HostChain B1 + B1 dispatch expected true actual true OK
+99 HostChain B1 + B1 task 0 wake expected true actual true OK
+100 HostChain B1 + B1 task 0 claim expected true actual true OK
+101 HostChain B1 + B1 task 0 recover expected true actual true OK
+102 HostChain B1 + B1 task 0 retry expected true actual true OK
+103 HostChain B1 + B1 task 1 wake expected true actual true OK
+104 HostChain B1 + B1 task 1 claim expected true actual true OK
+105 HostChain B1 + B1 task 1 recover expected true actual true OK
+106 HostChain B1 + B1 task 1 retry expected true actual true OK
+107 HostChain B1 + B2 dispatch expected false actual false OK
+108 HostChain B1 + B2 task 0 wake expected false actual true MISMATCH
+109 HostChain B1 + B2 task 0 claim expected false actual true MISMATCH
+110 HostChain B1 + B2 task 0 recover expected false actual true MISMATCH
+111 UniqueRows B1 + B2 index=0 before expected true actual true OK
+112 UniqueRows B1 + B2 index=0 after expected true actual true OK
+113 WorkPrecondition B1 + B2 index=0 precondition expected true actual true OK
+114 RetryCommit B1 + B2 index=0 local expected true actual true OK
+115 HostChain B1 + B2 task 0 retry expected false actual true MISMATCH
+116 HostChain B1 + B2 task 1 wake expected false actual true MISMATCH
+117 HostChain B1 + B2 task 1 claim expected false actual true MISMATCH
+118 HostChain B1 + B2 task 1 recover expected false actual true MISMATCH
+119 UniqueRows B1 + B2 index=1 before expected true actual true OK
+120 UniqueRows B1 + B2 index=1 after expected true actual true OK
+121 WorkPrecondition B1 + B2 index=1 precondition expected true actual true OK
+122 RetryCommit B1 + B2 index=1 local expected true actual true OK
+123 HostChain B1 + B2 task 1 retry expected false actual true MISMATCH
+124 UniqueRows job1 binding before expected true actual true OK
+125 UniqueRows job1 binding after expected true actual true OK
+126 WorkPrecondition job1 binding precondition expected true actual true OK
+127 RetryCommit job1 binding local expected true actual true OK
+128 HostChain job1 binding expected false actual true MISMATCH
+129 UniqueRows job1 recipient before expected true actual true OK
+130 UniqueRows job1 recipient after expected true actual true OK
+131 WorkPrecondition job1 recipient precondition expected true actual true OK
+132 RetryCommit job1 recipient local expected true actual true OK
+133 HostChain job1 recipient expected false actual true MISMATCH
+134 UniqueRows job1 task before expected true actual true OK
+135 UniqueRows job1 task after expected true actual true OK
+136 WorkPrecondition job1 task precondition expected true actual true OK
+137 RetryCommit job1 task local expected true actual true OK
+138 HostChain job1 task expected false actual true MISMATCH
+139 UniqueRows job1 chain before expected true actual true OK
+140 UniqueRows job1 chain after expected true actual true OK
+141 WorkPrecondition job1 chain precondition expected true actual true OK
+142 RetryCommit job1 chain local expected false actual false OK
+143 HostChain job1 chain expected false actual false OK
+144 UniqueRows extra job0 recipient before expected true actual true OK
+145 UniqueRows extra job0 recipient after expected true actual true OK
+146 WorkPrecondition extra job0 recipient precondition expected true actual true OK
+147 RetryCommit extra job0 recipient local expected true actual true OK
+148 HostChain extra job0 recipient expected false actual true MISMATCH
+R4 checks 148 mismatches 14
+exit 1
+Final scope
+HEAD
+e5c571512923adebcca5588e2823363789e41478
+git diff HEAD --name-status
+git diff --cached --name-status
+git status --short -uall
+?? evidence/v04/M0.2/README.md
+?? evidence/v04/M0.2/files.txt
+?? evidence/v04/M0.2/r3-after.txt
+?? evidence/v04/M0.2/r3-before.txt
+?? evidence/v04/M0.2/results.txt
+?? evidence/v04/M0.2/rr-after.txt
+?? evidence/v04/M0.2/rr-before.txt
+?? packages/contracts/README.md
+?? packages/contracts/contracts.test.js
+?? packages/contracts/generate.js
+?? packages/contracts/index.d.ts
+?? packages/contracts/index.js
+?? packages/contracts/package.json
+?? packages/contracts/schema.js
+?? reviews/v04/G0-final-review.md
+?? reviews/v04/G0-r4-review.md
+?? reviews/v04/G0-rereview.md
+?? reviews/v04/G0.md
+?? tests/review/G0-final-probes.mjs
+?? tests/review/G0-final-results.txt
+?? tests/review/G0-probes.mjs
+?? tests/review/G0-r4-probes.mjs
+?? tests/review/G0-r4-results.txt
+?? tests/review/G0-rereview-probes.mjs
+?? tests/review/G0-rereview-results.txt
+?? tests/review/G0-results.txt
+0DA910897C9D3F4D9F0B8685992D17683F3F40764F182B38CEB24A2C15D939FA  packages/contracts/contracts.test.js
+6393F01D7E284B715D1FA1E396D8B72785811764113713033DDB20D9E402C840  packages/contracts/generate.js
+33CC6D860430CE410499C68C96B686C6DC7B4CDF1C4A71DF21D8163958ACD849  packages/contracts/index.d.ts
+B3F25E0B0672B556A9ED10C3B9817C7EF21443606FA4A8AE49C8A8CFF54CE916  packages/contracts/index.js
+B4DCB944D1B37AC04810AA778DFDD697805AD72FE4302616A4B4E15DDBB7459F  packages/contracts/package.json
+B24E573B858518041C0BBD1C48F0CA759C83663D1EF7FE11C96661FF9950DC81  packages/contracts/README.md
+52FAE625452A208DAC2107EB1668E0AA19F858A34CA6ABE4EE64FC1730AF2763  packages/contracts/schema.js
+evidence/v04/M0.2/files.txt
+evidence/v04/M0.2/r3-after.txt
+evidence/v04/M0.2/r3-before.txt
+evidence/v04/M0.2/README.md
+evidence/v04/M0.2/results.txt
+evidence/v04/M0.2/rr-after.txt
+evidence/v04/M0.2/rr-before.txt
+manifest exact including evidence paths: True
+SHA256 inputs
+9515E0AB04C2C41B6333190CC83EB1D2832BF53687F62A6D83CE5444BFF71E54 \docs\v0.4\process\execution-plan.md
+CF2931FC8069A71F5FC4CAF1F57D290AAC55FD9A9F7CF5817C2C6346B6927F14 \docs\v0.4\spec\v0.4-spec.md
+8829757228F9D8C0FD6E3950CAFC5DD18A4C2B1995AA820A601C71C8BFAE71C6 \evidence\v04\M0.2\files.txt
+A9C39381CC2220E21248911611B28087E7DC10C3B24A14C49C5030E7517ADC8E \evidence\v04\M0.2\r3-after.txt
+293D6FF27EA6E09E8FFC5558F79A754E8A4A22597C27F5305F0F327EF85C3C60 \evidence\v04\M0.2\r3-before.txt
+1FDF4E959CF47F8E1022F3124D6C6CA70B4765E34A3D26B1199840476318634F \evidence\v04\M0.2\README.md
+9694C1822682190AD20E8824540E87302142F11F2CDC0EDA5F279C6F3D5D4F7A \evidence\v04\M0.2\results.txt
+DC2A01B7DB255E857BB2772A9F0DA6943F651D1E89A10B7B9D8A604BFB41DD3C \evidence\v04\M0.2\rr-after.txt
+47F1316CE9459D412B7383AEC63B781C08309798090433E3EF3317CC91301529 \evidence\v04\M0.2\rr-before.txt
+66C307C10B123E86FFDAB88EFF1DDD23FC94346056B61A08692F97FAA6099126 \reviews\v04\G0-final-review.md
+B153DD9FCEDFAD56A7C1FC605D7B29B04B7448A18C2CA11DC6E41B86A0C6314C \reviews\v04\G0-rereview.md
+3B40A7E4DE58BDC0DACF99B0563E816DA00783F4A66D5D5887F87364B13D4448 \reviews\v04\G0.md
+412047E1068D5EA721DEB6D19B3C2A010C043C299D47E932D1F14764A7C93AD5 \tests\review\G0-final-probes.mjs
+6F67680168E97676D39B3271AEE62833278EF1AEDE263B76EAB595EDD5524B18 \tests\review\G0-final-results.txt
+9D2D4883A1785F20DAE4A778DA8147616F34C26FC8870B743B7BDB0D8C0AD6EF \tests\review\G0-probes.mjs
+CEBC1BC9B16427FCDFA1495C0B1B713AA6A72A2731DAA1EA7A729F295B07C2F1 \tests\review\G0-rereview-probes.mjs
+14E75D2103B449E287220977C6513F0041C8484AF68A08D600CCF32E38815FA5 \tests\review\G0-rereview-results.txt
+9852D7E882C242574E0F49412A073BEA0904A1056A35399671BF8961D3F0B030 \tests\review\G0-results.txt
+SHA256 input differences: 0
+R4 rerun matches output: True
+exit 1

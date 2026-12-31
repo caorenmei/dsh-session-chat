@@ -1,0 +1,88 @@
+G0 independent rerun | 2026-12-31 | PowerShell from repository root
+No pnpm/pnpm.cmd or standalone tsc resolved. Used existing Node and VS Code TypeScript.
+generate.js imported only by drift test. No generation to disk. Probe exit indicates execution only.
+Commands
+[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Command pnpm,pnpm.cmd,tsc -ErrorAction SilentlyContinue | Select-Object Source
+git rev-parse HEAD
+git status --short -uall
+$manifest=Get-Content evidence/v04/M0.2/files.txt
+Get-ChildItem packages/contracts -File | ForEach-Object { $h=(Get-FileHash -LiteralPath $_.FullName).Hash; "$($_.Name) manifest match: "+($manifest -contains "$h  packages/contracts/$($_.Name)") }
+$ts=(Get-ChildItem "$env:LOCALAPPDATA\Programs\Microsoft VS Code\*\resources\app\extensions\node_modules\typescript\lib\typescript.js" | Select-Object -First 1).FullName
+$ts
+Set-Location packages/contracts
+node --version
+node --test --test-reporter=spec
+"test exit $LASTEXITCODE"
+node -e "const ts=require(process.argv[1]);console.log('TypeScript',ts.version);const p=ts.createProgram(['index.d.ts'],{strict:true,noEmit:true,target:ts.ScriptTarget.ES2022});const d=ts.getPreEmitDiagnostics(p);console.log('diagnostics',d.length);for(const e of d) console.log(e.messageText);process.exitCode=Number(d.length>0)" "$ts"
+"ts exit $LASTEXITCODE"
+node --input-type=module -e "import {names} from './index.js'; console.log('Named validators',names.length)"
+node ../../tests/review/G0-probes.mjs
+"probe execution exit $LASTEXITCODE"
+
+Output
+e5c571512923adebcca5588e2823363789e41478
+?? evidence/v04/M0.2/README.md
+?? evidence/v04/M0.2/files.txt
+?? evidence/v04/M0.2/results.txt
+?? packages/contracts/README.md
+?? packages/contracts/contracts.test.js
+?? packages/contracts/generate.js
+?? packages/contracts/index.d.ts
+?? packages/contracts/index.js
+?? packages/contracts/package.json
+?? packages/contracts/schema.js
+?? tests/review/G0-probes.mjs
+contracts.test.js manifest match: True
+generate.js manifest match: True
+index.d.ts manifest match: True
+index.js manifest match: True
+package.json manifest match: True
+README.md manifest match: True
+schema.js manifest match: True
+C:\Users\caoren\AppData\Local\Programs\Microsoft VS Code\5333c1dd67\resources\app\extensions\node_modules\typescript\lib\typescript.js
+v25.9.0
+✔ generated declarations match registry (2.1833ms)
+✔ closed identity documents and exact Host locators (0.8879ms)
+✔ canonical UTF-8 bytes cover protected header and payload independently of key order (1.0941ms)
+✔ unknown is never none, verified or a pending admin (0.1857ms)
+✔ only verified permanent absence can enter pending, archive pauses (0.273ms)
+✔ owner group-mode creation and rebind require new admin and original directory (0.2347ms)
+✔ terminal group deletion retains sessions and binds both tombstones (0.3114ms)
+✔ runtime caller stays outside every model argument (0.4711ms)
+✔ sender key, delivery authorization and first terminal result are unique (0.6985ms)
+✔ message recipients, wake privacy and budget limits (0.5705ms)
+✔ batch commits require all task, delivery and notification links (0.4045ms)
+✔ self-check, icon, pane and switch disclose only closed fields (0.5644ms)
+✔ default is newest verified ordinary member in canonical directory or room empty state (0.3559ms)
+✔ same key reuses only matching content, including dispatch replay (0.2397ms)
+✔ charges cannot replace human root, reset counters or raise ceilings (0.3163ms)
+✔ room entries exclude private data and internal calls (0.1454ms)
+✔ paused and pending retain existing results without admitting new work (0.155ms)
+✔ manual retries need a linked earlier attempt and separate delivery (0.1923ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138.4076
+test exit 0
+TypeScript 6.0.3
+diagnostics 0
+ts exit 0
+Named validators 92
+P1 session private reply to another session Commit true
+P2 session private reply to owner (control) Commit true
+P3 session reply with no parent (control) Message false
+P4 session root in room PublicRoomEntry true
+R0 control UniqueRows true
+R1 switched binding UniqueRows true
+R2 switched chain UniqueRows true
+R3 switched session (control) UniqueRows false
+R4 retry receipt points at original UniqueRows true
+U1 mixed active and pending for one group DefaultSelection true
+A1 lookup only, session requesting owner operation AuthorizationRequest true
+A2 session delete command (control) LifecycleCommand false
+I1 embedded C1 control Identifier true
+probe execution exit 0

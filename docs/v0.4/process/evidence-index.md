@@ -6,11 +6,11 @@
 
 | 任务 | 状态 | 证据/产物 |
 |---|---|---|
-| M0.1 v0.4 规格 | 已落盘，待 Gate 0 复核 | [`../spec/v0.4-spec.md`](../spec/v0.4-spec.md) |
-| M0.2 接口契约 | Codex 实现中 | `packages/contracts/`、`evidence/v04/M0.2/` |
+| M0.1 v0.4 规格 | 完成，Gate 0 通过 | [`../spec/v0.4-spec.md`](../spec/v0.4-spec.md) |
+| M0.2 接口契约 | 完成，独立 Gate 0 R6 通过，冻结为 M1 基线 | `packages/contracts/`、`evidence/v04/M0.2/`、[`G0-r6-review.md`](../../reviews/v04/G0-r6-review.md) |
 | M0.3 Git 仓库基线 | 已完成 | 提交 `ef75368`（v0.4 规格、执行计划、历史可行性资料与探针） |
 
-## M1 探针（待 Gate 0 后启动）
+## M1 探针（Gate 0 已通过，待启动）
 
 - M1.1 文件身份、签名绑定、运行时 caller、`group_self_check` 最小披露：`spikes/v04/identity/`。
 - M1.2 管理员句柄、删除失败、启动屏障、Desktop/HMR/禁用、浏览器保留：`spikes/v04/lifecycle/`。
@@ -22,7 +22,7 @@
 - [Round 1](../../feasibility/round-1.md) 至 [Round 6](../../feasibility/round-6.md)：源码与隔离 DSH 运行探针结果。
 - [Round 2 原始输出](../../feasibility/evidence/round-2-live-attempt.json)、[Round 3 插件自有句柄](../../feasibility/evidence/round-3-plugin-owned-handle.json)、[Round 4 重启竞态](../../feasibility/evidence/round-4-resume-race.json)、[Round 5 启动屏障](../../feasibility/evidence/round-5-startup-result.json)。
 
-## Gate 复核（待写）
+## Gate 复核
 
-- Gate 0：`reviews/v04/G0.md`，独立 Codex 复核 M0.2 与规格一致性。
+- Gate 0：**PASS**，[最终裁决 `G0-r6-review.md`](../../reviews/v04/G0-r6-review.md)。此前五轮 FAIL 与修复证据保留：[初审](../../reviews/v04/G0.md)、[复审](../../reviews/v04/G0-rereview.md)、[R3](../../reviews/v04/G0-final-review.md)、[R4](../../reviews/v04/G0-r4-review.md)、[R5](../../reviews/v04/G0-r5-review.md)。M1 运行时、签名、UI、安装仍未验证。
 - Gate 1–6：按 [`execution-plan.md`](execution-plan.md) 逐门产出。

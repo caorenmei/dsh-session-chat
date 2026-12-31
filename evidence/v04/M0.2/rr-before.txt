@@ -1,0 +1,139 @@
+1 OwnerCommit single expected true actual true OK
+2 OwnerCommit agent caller expected false actual false OK
+3 OwnerCommit stale binding expected false actual false OK
+4 OwnerCommit wrong/extra 1 expected false actual false OK
+5 OwnerCommit wrong/extra 2 expected false actual false OK
+6 AutomaticCommit private expected true actual true OK
+7 AutomaticCommit missing expected false actual false OK
+8 AutomaticCommit binding expected false actual false OK
+9 AutomaticCommit endpoint expected false actual false OK
+10 AutomaticCommit thread expected false actual false OK
+11 AutomaticCommit visibility expected false actual false OK
+12 AutomaticCommit mentions expected false actual false OK
+13 AutomaticCommit source expected false actual false OK
+14 AutomaticCommit private root mismatch expected false actual false OK
+15 AutomaticCommit public control expected true actual true OK
+16 AutomaticCommit public owner m but root other expected false actual true MISMATCH
+17 AutomaticCommit public new agent answer itself as root expected false actual true MISMATCH
+18 AutomaticCommit agent parent m root m expected false actual true MISMATCH
+19 AutomaticCommit agent parent m root earlier expected true actual true OK
+20 RetryCommit failed expected true actual true OK
+21 RetryCommit unknown expected true actual true OK
+22 RetryCommit succeeded expected false actual false OK
+23 RetryCommit owner message m but root other expected false actual true MISMATCH
+24 RetryCommit warning expected false actual false OK
+25 RetryCommit actor expected false actual false OK
+26 RetryCommit rejoin expected false actual false OK
+27 RetryCommit chain expected false actual false OK
+28 RetryCommit source expected false actual false OK
+29 RetryCommit pending expected false actual false OK
+30 RetryCommit duplicate expected false actual false OK
+31 UniqueRows retry expected true actual true OK
+32 UniqueRows missing/duplicate/dangling 1 expected false actual false OK
+33 UniqueRows missing/duplicate/dangling 3 expected false actual false OK
+34 UniqueRows missing/duplicate/dangling 2 expected false actual false OK
+35 UniqueRows cycle expected false actual false OK
+36 WorkPrecondition reply expected true actual true OK
+37 WorkPrecondition reply missing expected false actual false OK
+38 WorkPrecondition reply expired expected false actual false OK
+39 WorkPrecondition reply undercharge expected false actual false OK
+40 WorkPrecondition reply paused expected false actual false OK
+41 WorkPrecondition reply pending_rebind expected false actual false OK
+42 WorkPrecondition retry expected true actual true OK
+43 WorkPrecondition retry missing expected false actual false OK
+44 WorkPrecondition retry expired expected false actual false OK
+45 WorkPrecondition retry undercharge expected false actual false OK
+46 WorkPrecondition retry paused expected false actual false OK
+47 WorkPrecondition retry pending_rebind expected false actual false OK
+48 WorkPrecondition dispatch expected true actual true OK
+49 WorkPrecondition dispatch missing expected false actual false OK
+50 WorkPrecondition dispatch expired expected false actual false OK
+51 WorkPrecondition dispatch undercharge expected false actual false OK
+52 WorkPrecondition dispatch paused expected false actual false OK
+53 WorkPrecondition dispatch pending_rebind expected false actual false OK
+54 WorkPrecondition wake expected true actual true OK
+55 WorkPrecondition wake missing expected false actual false OK
+56 WorkPrecondition wake expired expected false actual false OK
+57 WorkPrecondition wake undercharge expected false actual false OK
+58 WorkPrecondition wake paused expected false actual false OK
+59 WorkPrecondition wake pending_rebind expected false actual false OK
+60 WorkPrecondition claim expected true actual true OK
+61 WorkPrecondition claim missing expected false actual false OK
+62 WorkPrecondition claim expired expected false actual false OK
+63 WorkPrecondition claim undercharge expected false actual false OK
+64 WorkPrecondition claim paused expected false actual false OK
+65 WorkPrecondition claim pending_rebind expected false actual false OK
+66 ClaimRead first expected true actual true OK
+67 ClaimRead wrong endpoint expected false actual false OK
+68 ClaimAccess removed first expected false actual false OK
+69 ClaimAccess first paused expected false actual false OK
+70 ClaimRead recover paused expected true actual true OK
+71 ClaimAccess recover_claim paused expected true actual true OK
+72 ClaimAccess recover_claim paused wrong existingClaimId expected false actual false OK
+73 ClaimAccess recover_claim paused wrong current expected false actual false OK
+74 ClaimAccess recover_claim paused wrong followOn expected false actual false OK
+75 ClaimAccess recover_claim paused wrong state expected false actual false OK
+76 ClaimAccess recover_claim paused wrong item expected false actual false OK
+77 ClaimAccess submit_result paused expected true actual true OK
+78 ClaimAccess submit_result paused wrong existingClaimId expected false actual false OK
+79 ClaimAccess submit_result paused wrong current expected false actual false OK
+80 ClaimAccess submit_result paused wrong followOn expected false actual false OK
+81 ClaimAccess submit_result paused wrong state expected false actual false OK
+82 ClaimAccess submit_result paused wrong item expected false actual false OK
+83 ClaimAccess first pending_rebind expected false actual false OK
+84 ClaimRead recover pending_rebind expected true actual true OK
+85 ClaimAccess recover_claim pending_rebind expected true actual true OK
+86 ClaimAccess recover_claim pending_rebind wrong existingClaimId expected false actual false OK
+87 ClaimAccess recover_claim pending_rebind wrong current expected false actual false OK
+88 ClaimAccess recover_claim pending_rebind wrong followOn expected false actual false OK
+89 ClaimAccess recover_claim pending_rebind wrong state expected false actual false OK
+90 ClaimAccess recover_claim pending_rebind wrong item expected false actual false OK
+91 ClaimAccess submit_result pending_rebind expected true actual true OK
+92 ClaimAccess submit_result pending_rebind wrong existingClaimId expected false actual false OK
+93 ClaimAccess submit_result pending_rebind wrong current expected false actual false OK
+94 ClaimAccess submit_result pending_rebind wrong followOn expected false actual false OK
+95 ClaimAccess submit_result pending_rebind wrong state expected false actual false OK
+96 ClaimAccess submit_result pending_rebind wrong item expected false actual false OK
+97 RequestReplay reordered expected true actual true OK
+98 RequestReplay equal digest different send expected false actual false OK
+99 RequestReplay conflict send expected true actual true OK
+100 RequestReplay equal digest different retry expected false actual false OK
+101 RequestReplay conflict retry expected true actual true OK
+102 MemoryVersions undefined expected true actual true OK
+103 MemoryVersions null expected true actual true OK
+104 MemoryVersions empty-revision expected true actual true OK
+105 MemoryVersions  expected false actual false OK
+106 CleanupUpdate pending to pending expected true actual true OK
+107 CleanupUpdate pending to complete expected true actual true OK
+108 CleanupUpdate complete to pending expected false actual false OK
+109 CleanupUpdate complete to complete expected true actual true OK
+110 DefaultSelection paused expected true actual true OK
+111 DefaultSelection pending_rebind expected true actual true OK
+112 DefaultSelection skip {"identity":{"role":"none","reason":"removed","state":"active","evidence":"file_only"}} expected true actual true OK
+113 DefaultSelection wrong newer expected false actual false OK
+114 DefaultSelection skip {"identity":{"role":"none","reason":"archived","state":"active","evidence":"file_only"}} expected true actual true OK
+115 DefaultSelection wrong newer expected false actual false OK
+116 DefaultSelection skip {"identity":{"role":"unknown","state":"unknown","reason":"missing_key","evidence":"unknown"}} expected true actual true OK
+117 DefaultSelection wrong newer expected false actual false OK
+118 DefaultSelection skip {"location":{"directoryId":"D","executionHostId":"else"}} expected true actual true OK
+119 DefaultSelection wrong newer expected false actual false OK
+120 DefaultSelection mixed ineligible expected false actual false OK
+121 PublicRoomEntry human expected true actual true OK
+122 PublicRoomEntry session undefined expected false actual false OK
+123 PublicRoomEntry session m expected false actual false OK
+124 PublicRoomEntry session prior expected true actual true OK
+Identifier of 65 controls accepted []
+SessionId of 65 controls accepted []
+BindingId of 65 controls accepted []
+ChainId of 65 controls accepted []
+IdempotencyKey of 65 controls accepted []
+125 WorkPrecondition claim shape only expected true actual true OK
+126 ClaimAccess claim route only expected true actual true OK
+127 ClaimRead first private owner m but root other expected false actual true MISMATCH
+128 ClaimRead first public agent m as human root expected false actual true MISMATCH
+129 WorkPrecondition reply policy only expected true actual true OK
+130 Commit reply rows only expected true actual true OK
+131 WorkPrecondition retry policy only expected true actual true OK
+132 UniqueRows retry before only expected true actual true OK
+Mismatches 6
+exit 1
