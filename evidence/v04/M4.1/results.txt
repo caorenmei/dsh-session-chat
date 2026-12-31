@@ -1,0 +1,35 @@
+Node v25.9.0 win32 SQLite 3.51.3
+node --test --test-reporter=spec tests/host/messaging
+✔ owner routing, public projection and untrusted input (346.1717ms)
+✔ private endpoints, human thread only and zero fan-out reply (438.0808ms)
+✔ public explicit multi-hop and durable concurrent replay (356.6052ms)
+✔ hint-only handoff, concurrent claim, first terminal and unknown (401.9703ms)
+✔ paused retains grant and queue without new activity (379.7335ms)
+✔ pending_rebind retains grant and queue without new activity (438.9841ms)
+✔ removal serialized with claim, removal first = true (486.9776ms)
+✔ removal serialized with claim, removal first = false (490.3674ms)
+✔ late SQLite callback failure rolls back receipt, counters, fan-out and hints (283.4886ms)
+✔ no defaults and policy drift cannot create work or prevent existing recovery (342.5161ms)
+✔ atomic budget boundary {"hops":1} (310.7725ms)
+✔ atomic budget boundary {"deliveries":2} (323.4998ms)
+✔ atomic budget boundary {"quota":5} (336.673ms)
+✔ atomic budget boundary {"rate":1} (381.763ms)
+✔ no preemption, fresh grant IDs, no charge on failure or recovery (386.2492ms)
+✔ memory read versions match actual M3.3 observations and cannot be replaced (386.6346ms)
+✔ a wrong target context or missing binding file rejects every recipient (300.7336ms)
+✔ missing immutable ancestry blocks all effects including recovery (357.8893ms)
+✔ clock rollover during authorization and exhausted notification quota fail closed (306.6053ms)
+✔ dispatch lookup requires original exact admin route including direct private (400.0029ms)
+✔ stored request comparison spans operations and preserves optional fields (340.7049ms)
+✔ revocation denies even terminal replay and prior private reply receipts (499.101ms)
+✔ a lost transport response spends one attempt and never resends content (336.7564ms)
+✔ overdrawn stored counter cannot be reset by window rollover or a reply (334.3559ms)
+✔ worker restart recovers the same grant and terminal response without new authority (313.1141ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9430.8338
