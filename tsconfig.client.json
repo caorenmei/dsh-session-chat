@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "newLine": "lf",
+    "module": "ESNext",
+    "moduleDetection": "legacy",
+    "moduleResolution": "Bundler",
+    "types": [],
+    "strict": true,
+    "noImplicitAny": false,
+    "noEmitOnError": true
+  },
+  "include": ["src/client/**/*.ts"]
+}

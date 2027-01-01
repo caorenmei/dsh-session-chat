@@ -1,6 +1,6 @@
 # @dsh-groups/contracts 0.4.0
 
-M0.2 review candidate for [v0.4](../../docs/v0.4/spec/v0.4-spec.md). This package contains data contracts only. No storage, signing, authorization service, transport or UI implementation. ESM with no dependencies. Run from this folder with Node 22.18+.
+M0.2 review candidate for [v0.4](../../docs/v0.4/spec/v0.4-spec.md). This package contains data contracts only. No storage, signing, authorization service, transport or UI implementation. ESM with no runtime dependencies. First run `npm ci` and `npm run build` from the repository root to compile the TypeScript validators. Then run from this folder with Node 22.18+.
 
 ```sh
 node generate.js
@@ -17,7 +17,7 @@ if (!is(tools.group_self_check[0], check)) throw Error('INVALID_INPUT')
 function bytes(input: SignatureInput) { return canonicalBytes(input) }
 ```
 
-Consumers can also import a relative path to index.js. `names` lists guards. `is(name, value)` checks a **decoded plain JSON value** and narrows its TS type. Decode strictly first, rejecting duplicate keys, lossy integers and invalid UTF-8. Do not pass live objects, accessors or proxies. Objects are closed. String fields are nonblank Unicode scalar sequences. Identifiers are opaque, case-sensitive, whitespace/control-free strings, never paths or credentials. Numbers are nonnegative safe integers. Only keys marked optional may be absent. TS aliases describe shapes, guards also check refinements. Regenerate index.d.ts after editing index.js or schema.js. Tests detect drift. Contract changes require a reviewed diff before consumption. Pin the package for internal records and tools. Signed payloads additionally require exact wire version "0.4". Reject unsupported versions without mutation.
+Consumers can also import a relative path to index.js. `names` lists guards. `is(name, value)` checks a **decoded plain JSON value** and narrows its TS type. Decode strictly first, rejecting duplicate keys, lossy integers and invalid UTF-8. Do not pass live objects, accessors or proxies. Objects are closed. String fields are nonblank Unicode scalar sequences. Identifiers are opaque, case-sensitive, whitespace/control-free strings, never paths or credentials. Numbers are nonnegative safe integers. Only keys marked optional may be absent. TS aliases describe shapes, guards also check refinements. After editing validator.ts or schema.ts, rebuild and regenerate index.d.ts. Tests detect drift. Contract changes require a reviewed diff before consumption. Pin the package for internal records and tools. Signed payloads additionally require exact wire version "0.4". Reject unsupported versions without mutation.
 
 ## Identity and files · UC-02/03/06/15
 

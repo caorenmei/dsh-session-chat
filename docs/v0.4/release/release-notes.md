@@ -1,12 +1,12 @@
 # DSH 群组插件 v0.4.0 发布说明
 
-**v0.4.0 已发布**：[GitHub Release v0.4.0](https://github.com/caorenmei/dsh-ai-group/releases/tag/v0.4.0)。构件 `dsh-groups-plugin-0.4.0.tgz` 含 42 个文件，采用 MIT 许可证，Copyright (c) 2026 caorenmei。未发布 npm 包。
+**v0.4.0 已发布**：[GitHub Release v0.4.0](https://github.com/caorenmei/dsh-session-chat/releases/tag/v0.4.0)。构件 `dsh-groups-plugin-0.4.0.tgz` 含 42 个文件，采用 MIT 许可证，Copyright (c) 2026 caorenmei。未发布 npm 包。
 
 SHA-256 为 `dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da`。
 
 [M7.3 真实 Desktop 隔离验收](../../../evidence/v04/M7.3/README.md)的 8 次启动全部通过，覆盖从下载的 GitHub 发布资产全新安装、群组面板、建群和公开消息、重启持久化、停用与重新启用，以及拒绝无标记存储。解包后的授权与隐私回归通过 9/9。
 
-[公开仓库 dsh-ai-group](https://github.com/caorenmei/dsh-ai-group) 上 `9d6c65e` 的 [Release artifact 工作流](https://github.com/caorenmei/dsh-ai-group/actions/runs/52982208663)已通过。独立复核记录见 [reviews/v04](../../../reviews/v04)。
+[公开仓库 dsh-session-chat](https://github.com/caorenmei/dsh-session-chat) 上 `9d6c65e` 的 [Release artifact 工作流](https://github.com/caorenmei/dsh-session-chat/actions/runs/52982208663)已通过。独立复核记录见 [reviews/v04](../../../reviews/v04)。
 
 ## 本候选提供
 

@@ -7,3 +7,9 @@ test-results/
 *.log
 .DS_Store
 Thumbs.db
+
+# In-place TypeScript output (paths are part of the plugin ABI)
+/src/**/*.js
+/packages/contracts/index.js
+/packages/contracts/validator.js
+/packages/contracts/schema.js

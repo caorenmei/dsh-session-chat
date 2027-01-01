@@ -1,8 +1,8 @@
 # DSH 群组插件用户手册（v0.4.0）
 
-**v0.4.0 已发布**：[GitHub Release v0.4.0](https://github.com/caorenmei/dsh-ai-group/releases/tag/v0.4.0)，构件 SHA-256 为 `dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da`。发布包已在真实的 DeepSeek Harness Desktop `0.4.0-rc.2` 中使用隔离 profile 完成[全新安装、重启、停用与启用验收](../../../evidence/v04/M7.3/README.md)，包括从 GitHub 下载的发布资产。Web 仅用于回归。独立复核记录见 [reviews/v04](../../../reviews/v04)。
+**v0.4.0 已发布**：[GitHub Release v0.4.0](https://github.com/caorenmei/dsh-session-chat/releases/tag/v0.4.0)，构件 SHA-256 为 `dfbf7852655ed9387ad928086a99a754cbb3a24a83edefef77504614ecd1e7da`。发布包已在真实的 DeepSeek Harness Desktop `0.4.0-rc.2` 中使用隔离 profile 完成[全新安装、重启、停用与启用验收](../../../evidence/v04/M7.3/README.md)，包括从 GitHub 下载的发布资产。Web 仅用于回归。独立复核记录见 [reviews/v04](../../../reviews/v04)。
 
-[公开仓库 dsh-ai-group](https://github.com/caorenmei/dsh-ai-group) 采用 MIT 许可证，Copyright (c) 2026 caorenmei。`9d6c65e` 的 [GitHub Actions 构件检查](https://github.com/caorenmei/dsh-ai-group/actions/runs/52982208663)已通过；发布资产已下载并核对哈希。
+[公开仓库 dsh-session-chat](https://github.com/caorenmei/dsh-session-chat) 采用 MIT 许可证，Copyright (c) 2026 caorenmei。`9d6c65e` 的 [GitHub Actions 构件检查](https://github.com/caorenmei/dsh-session-chat/actions/runs/52982208663)已通过；发布资产已下载并核对哈希。
 
 ## 1. 安装与部署前提
 
@@ -10,7 +10,7 @@
 
 1. 打开一次 Desktop，让宿主初始化目标 profile，然后完全退出 Desktop（包括托盘进程）。使用 CLI 添加插件前必须先完成这一步。
 2. 确认 `<profile>/groups-v04` 不存在。预先创建的空目录也不符合要求。将 profile 放在所有已注册工作区和会话工作目录之外，否则启动会报 `unsafe_directory`。
-3. 从 [GitHub Release v0.4.0](https://github.com/caorenmei/dsh-ai-group/releases/tag/v0.4.0) 下载 `dsh-groups-plugin-0.4.0.tgz`，按上述 SHA-256 与随附 `SHA256SUMS`、`manifest.json` 核对。在宿主 CLI 中执行 `plugin --profile <Desktop 配置名> add <tgz 绝对路径> --offline --ignore-scripts`，将占位符换成刚初始化的 profile 名和实际包路径。如需本地复现，可在源码仓库运行 `node tools/release/pack.mjs` 生成相同包并按同目录校验和核对。
+3. 从 [GitHub Release v0.4.0](https://github.com/caorenmei/dsh-session-chat/releases/tag/v0.4.0) 下载 `dsh-groups-plugin-0.4.0.tgz`，按上述 SHA-256 与随附 `SHA256SUMS`、`manifest.json` 核对。在宿主 CLI 中执行 `plugin --profile <Desktop 配置名> add <tgz 绝对路径> --offline --ignore-scripts`，将占位符换成刚初始化的 profile 名和实际包路径。上述校验和仅适用于该发布资产；当前分支的构建步骤见[仓库说明](../../../README.md#从源码构建)。
 4. 在该 profile 写入 `groups-host.json`，首次启动设置 `"provision": true`。所有者必须指定符合 `BudgetPolicy` 的预算。下例的数值仅用于说明，部署时请自行选择。
 
 ```json

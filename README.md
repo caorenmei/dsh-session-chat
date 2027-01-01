@@ -1,8 +1,21 @@
 # DSH 群组插件
 
-面向 DeepSeek Harness Desktop `0.4.0-rc.2` 的群组协作插件，版本 **v0.4.0**。仅验收 Desktop；Web 测试只用于回归。源码与验证证据位于 [github.com/caorenmei/dsh-ai-group](https://github.com/caorenmei/dsh-ai-group)，发布包与校验和见仓库 Releases。
+面向 DeepSeek Harness Desktop `0.4.0-rc.2` 的群组协作插件，版本 **v0.4.0**。仅验收 Desktop；Web 测试只用于回归。源码与验证证据位于 [github.com/caorenmei/dsh-session-chat](https://github.com/caorenmei/dsh-session-chat)，发布包与校验和见仓库 Releases。
 
-仓库名为 `dsh-ai-group`。采用 MIT 许可证，Copyright (c) 2026 caorenmei。完整条款见随包提供的 `LICENSE`。
+仓库名为 `dsh-session-chat`。采用 MIT 许可证，Copyright (c) 2026 caorenmei。完整条款见随包提供的 `LICENSE`。
+
+## 从源码构建
+
+使用 Node.js ≥ 22.13 和 npm，在仓库根目录运行：
+
+```sh
+npm ci
+npm run check
+```
+
+`npm run check` 会编译 TypeScript，校验契约声明和入口，运行离线回归，并验证压缩包的文件清单、哈希和解包加载。仅检查类型用 `npm run typecheck`；仅构建用 `npm run build`。构建后可运行 `node tools/release/pack.mjs` 生成本地包与校验和。当前分支的构建与历史 v0.4.0 发布资产不同。
+
+Host、Web 和契约实现以 TypeScript 为源文件。编译出的 JavaScript 位于原有入口路径，不纳入 Git；请勿直接修改。仓库改名不改变插件 ID `@dsh-groups/plugin`、存储路径或数据格式。
 
 ## 使用前须知
 

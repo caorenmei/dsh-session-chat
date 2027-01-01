@@ -9,7 +9,14 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node: '24'
+          - os: windows-latest
+            node: '22.13.0'
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -17,11 +24,6 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
-      - run: npm run build
+          node-version: ${{ matrix.node }}
+      - run: npm ci --ignore-scripts
       - run: npm run check
-      - run: npm test
-        if: ${{ !cancelled() }}
-      - name: Verify packed contents, hashes and extracted entries
-        if: ${{ !cancelled() }}
-        run: node --test tests/release/pack.test.mjs

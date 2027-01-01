@@ -9,7 +9,9 @@
     "./client": "./src/client/index.js",
     "./package.json": "./package.json"
   },
-  "engines": { "node": ">=22.13.0" },
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "files": [
     "LICENSE",
     "cordis.patch.yml",
@@ -53,12 +55,24 @@
     "packages/contracts/schema.js"
   ],
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
-    "client": { "platform": "web", "inject": [] }
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "test": "node --test tests/bootstrap/bootstrap.test.mjs",
-    "check": "node scripts/build.mjs && node --test tests/bootstrap/bootstrap.test.mjs"
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.client.json --noEmit",
+    "build": "tsc && tsc -p tsconfig.client.json && node scripts/build.mjs",
+    "prepack": "npm run build",
+    "pretest": "npm run build",
+    "test": "node --test packages/contracts/contracts.test.js tests/bootstrap/bootstrap.test.mjs \"tests/client/*.test.mjs\" \"tests/host/*/index.js\" tests/host/dispatch/recovery.test.js \"tests/integration/*.test.js\" tests/e2e/scheduling.test.js",
+    "check": "npm test && node --test tests/release/pack.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
   }
 }

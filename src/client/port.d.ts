@@ -5,7 +5,8 @@ import type {
 // UI integration boundary, never a source of authority. Host owns validation,
 // current-owner checks, selection, scoped dialogs, and transaction results.
 type Slot = {groupId:GroupId} & ({kind:'group'} | {kind:'member';sessionId:SessionId})
-type FileView = {body:string|null;revision:string|null;contentHash:string|null;role?:string
+export type PrivateThread = {messageId:string;sessionId:SessionId;body:string;replies:Array<{messageId:string;body:string}>}
+export type FileView = {body:string|null;revision:string|null;contentHash:string|null;role?:string
   audit:Array<{seq:number;role:string;phase:string;timestamp:string;revision:string}>}
 type Attempt = {deliveryId:string;taskId?:string;batchId?:string;sessionId:SessionId;status:string;retryOf?:string
   reads:Array<{kind:'group'|'member';revision:string|null;contentHash?:string|null}>}
@@ -53,7 +54,7 @@ export interface GroupUiPort {
   navigate(sessionId: SessionId, groupId: GroupId): Promise<void>
   // The picker supplies a target. The Host rechecks eligibility on every command.
   ownerCommand(command: Extract<OwnerCommand,{type:'readPrivate'}>): Promise<{groupId:GroupId
-    threads:Array<{messageId:string;sessionId:SessionId;body:string;replies:Array<{messageId:string;body:string}>}>}>
+    threads:PrivateThread[]}>
   ownerCommand(command: Extract<OwnerCommand,{type:'readMemory'|'correctMemory'}>): Promise<FileView>
   ownerCommand(command: Extract<OwnerCommand,{type:'prepareRetry'}>): Promise<{requestId:string}>
   ownerCommand(command: OwnerCommand): Promise<void>

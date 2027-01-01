@@ -36,9 +36,11 @@ test('private package, entry points, files and one Host patch stay aligned', () 
 })
 
 test('scripts run this suite and validate both production entries', () => {
-  const build = 'node scripts/build.mjs'
-  const suite = 'node --test tests/bootstrap/bootstrap.test.mjs'
-  assert.deepEqual(pkg.scripts, { build, test: suite, check: build + ' && ' + suite })
+  assert.match(pkg.scripts.build, /tsc .*tsconfig\.client\.json .*node scripts\/build\.mjs/)
+  assert.equal(pkg.scripts.pretest, 'npm run build')
+  assert.equal(pkg.scripts.prepack, 'npm run build')
+  assert.ok(pkg.scripts.test.includes('tests/bootstrap/bootstrap.test.mjs'))
+  assert.ok(pkg.scripts.check.includes('npm test'))
   assert.ok(read('scripts/build.mjs').length)
 })
 
